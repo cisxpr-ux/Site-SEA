@@ -767,6 +767,7 @@ const Embleme = ( () => {
 const Site = ( () => {
 	const modules = {}, signaux = {}, images = [], pannes = [], defile = { y: 0, h: 1, l: 1, pas: 0, part: 0 }, calme = matchMedia( '(prefers-reduced-motion: reduce)' ).matches;
 	let lisse = null, avant = 0;
+	if ( 'scrollRestoration' in history ) history.scrollRestoration = 'manual';   // rechargée au milieu, la page repart du haut : la voiture est toujours levée quand on arrive (Clément, 21/12/2026)
 	const essayer = ( nom, f ) => { try { f(); } catch ( e ) { pannes.push( `${ nom } : ${ e.message }` ); console.error( `Module ${ nom }`, e ); return false; } return true; };
 	function tourner( t ) {
 		const dt = Math.min( .05, ( t - avant ) / 1000 || 0 ); avant = t; defile.h = innerHeight; defile.l = innerWidth;
