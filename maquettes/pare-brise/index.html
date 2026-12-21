@@ -19,8 +19,9 @@ button { border: 0; background: none; cursor: pointer; }
 ul, ol { list-style: none; padding: 0; }
 :focus-visible { outline: 3px solid var(--vert-vif); outline-offset: 4px; }
 [hidden] { display: none !important; }
-h1, h2 { font-weight: 800; letter-spacing: -.045em; line-height: .95; text-wrap: balance; }
-h2 { font-size: clamp(44px, 6.4vw, 104px); }
+/* Les titres portent l'écriture de la marque, celle de « PARE-BRISE » ; le texte reste en Geist, qui se lit en petit. */
+h1, h2, .titre { font-family: Audiowide, Geist, sans-serif; font-weight: 400; letter-spacing: -.035em; line-height: 1.02; text-wrap: balance; }
+h2 { font-size: clamp(38px, 5.2vw, 86px); }
 [data-module] { position: relative; z-index: 1; }
 .marque { display: inline-flex; align-items: center; gap: 11px; color: inherit; text-decoration: none; }
 .marque b { display: grid; place-items: center; width: 46px; height: 46px; background: var(--vert); color: #fff; font-weight: 800; font-size: 22px; line-height: 1; letter-spacing: -.04em; border-radius: 4px; }
@@ -32,100 +33,74 @@ h2 { font-size: clamp(44px, 6.4vw, 104px); }
 .appel--blanc { background: var(--blanc); color: #08130e; min-height: 48px; padding: 0 22px; font-size: 16px; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } html { scroll-behavior: auto; } }
 
-/* La scène, fixe derrière la page : le décor, le sol, un mot géant, la voiture, puis ce qui passe devant elle. */
-[data-module=route] { position: fixed; inset: 0; z-index: 0; overflow: hidden; background: var(--nuit); }
-[data-module=route] > * { position: absolute; }
-.route__decor { left: 0; top: 0; width: 120vw; aspect-ratio: 1536 / 1024; background: url(assets/images/decor.webp) center / cover; will-change: transform; -webkit-mask: linear-gradient(#000 60%, #0000 80%); mask: linear-gradient(#000 60%, #0000 80%); }
-[data-module=route] canvas { inset: 0; width: 100%; height: 100%; }
-.route__mot { left: 0; right: 0; top: 11vh; text-align: center; font-weight: 850; font-size: min(29vw, 56vh); line-height: 1; letter-spacing: -.075em; white-space: nowrap; color: var(--vert); opacity: 0; will-change: transform, opacity; }
-.auto { left: 0; top: 0; will-change: transform; }
-.auto__caisse, .auto__reflet { position: absolute; left: 0; bottom: 0; width: 100%; }
-.auto__caisse { transform-origin: 50% 90%; }
-.auto__caisse img { display: block; width: 100%; filter: brightness(.86) contrast(1.05); }
-.auto__reflet { transform-origin: 50% 100%; transform: translateY(99%) scaleY(-.82); transform-origin: 50% 0; opacity: .34; filter: blur(5px) brightness(.8); -webkit-mask: linear-gradient(#0000 25%, #000); mask: linear-gradient(#0000 25%, #000); }
-.auto__roue { position: absolute; border-radius: 50%; background-repeat: no-repeat; will-change: transform; }
-.auto__porte { position: absolute; left: 47.5%; top: 55.5%; translate: -50% 0; font: 400 1.9vw/1 Audiowide, Geist; letter-spacing: -.02em; color: #057a3e; white-space: nowrap; mix-blend-mode: multiply; }
-.auto svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-.auto path { fill: var(--vert-vif); opacity: 0; transition: opacity .45s; filter: drop-shadow(0 0 16px var(--vert-vif)); }
-.auto path.la { opacity: .82; }
-.route__voile { inset: 0; background: var(--nuit); opacity: 0; }
+/* Le film, fixe derrière la page : le défilement choisit l'image. */
+[data-module=film] { position: fixed; inset: 0; z-index: 0; background: #e9eeec; }
+[data-module=film] canvas { display: block; width: 100%; height: 100%; }
 
 /* L'entête, toujours là : la marque, deux liens, un bouton. */
 [data-module=entete] { position: fixed; z-index: 20; inset: 0 0 auto; display: flex; align-items: center; gap: 34px; padding: 26px var(--bord); }
 [data-module=entete]::before { content: ""; position: absolute; inset: 0 0 -30px; z-index: -1; background: linear-gradient(rgba(3, 8, 6, .78), #0000); }
-[data-module=entete] small { margin-left: -14px; padding: 5px 11px; border: 1px solid var(--trait); border-radius: 8px; font-size: 13px; font-weight: 600; color: var(--gris); }
-[data-module=entete] small:empty { display: none; }
 [data-module=entete] nav { display: flex; gap: 30px; margin-left: auto; }
 [data-module=entete] nav a { color: inherit; text-decoration: none; font-weight: 600; font-size: 16px; padding: 10px 0; background: linear-gradient(var(--vert-vif), var(--vert-vif)) 0 100% / 0 2px no-repeat; transition: background-size .4s var(--vague); }
 [data-module=entete] nav a:hover { background-size: 100% 2px; }
 
-/* Le héros : les mots en haut à gauche, la route fait le reste. Il laisse un long défilement à la voiture. */
-[data-module=heros] { min-height: 185vh; padding: 17vh var(--bord) 0; }
-[data-module=heros] h1 { font-size: clamp(56px, 7.4vw, 124px); max-width: 9.2em; }
-[data-module=heros] p { margin: 24px 0 32px; max-width: 25em; font-size: clamp(18px, 1.5vw, 23px); color: #d3e4db; }
-[data-module=heros] .appel { margin-left: 7px; }
-[data-module=heros] > * { animation: heros-la 1s .5s var(--vague) backwards; }
-[data-module=heros] p { animation-delay: .65s; }
-[data-module=heros] .appel { animation-delay: .8s; }
-@keyframes heros-la { from { opacity: 0; translate: 0 34px; } }
+/* Le héros : le film joue derrière, un mot à la fois passe devant. */
+[data-module=heros] { height: 720vh; }
+.heros__cadre { position: sticky; top: 0; height: 100vh; overflow: hidden; }
+.heros__moment { position: absolute; left: var(--bord); top: 15vh; max-width: 62vw; opacity: 0; translate: 0 34px; transition: opacity .5s, translate .8s var(--vague); }
+.heros__moment.la { opacity: 1; translate: 0 0; }
+.heros__titre { font-size: clamp(46px, 5.9vw, 100px); }
+.heros__titre + p { margin-top: 20px; max-width: 24em; font-size: clamp(19px, 1.6vw, 25px); font-weight: 600; line-height: 1.35; }
+.heros__titre + p:empty { display: none; }
+.heros__moment--sombre { color: #0a1a12; }
+.heros__bas { position: absolute; left: var(--bord); right: var(--bord); bottom: 5.5vh; display: flex; align-items: center; justify-content: space-between; }
+.heros__bas .appel { margin-left: 7px; min-height: 72px; padding: 0 40px; font-size: 21px; box-shadow: 0 16px 50px rgba(5, 120, 62, .42); }
+.heros__descendre { font-weight: 650; padding: 11px 17px; border-radius: 10px; background: rgba(4, 14, 9, .55); transition: opacity .4s; }
+.heros__descendre:not(.la) { opacity: 0; }
 
-/* Les prestations : la liste reste, le défilement passe d'une vitre à l'autre et l'allume sur la voiture. */
-[data-module=prestations] { height: 330vh; }
-.prestations__cadre { position: sticky; top: 0; height: 100vh; display: grid; grid-template-columns: 1fr minmax(420px, 36vw); align-content: start; gap: 30px; padding: 17vh var(--bord) 0; }
-[data-module=prestations] li { padding: 1.35vh 0; border-top: 1px solid var(--trait); font-size: clamp(24px, 2.35vw, 38px); font-weight: 700; letter-spacing: -.035em; color: rgba(220, 240, 230, .36); transition: color .4s; }
-[data-module=prestations] li:last-child { border-bottom: 1px solid var(--trait); }
-[data-module=prestations] li.la { color: #fff; text-indent: 26px; background: linear-gradient(90deg, var(--vert), var(--vert)) 0 50% / 8px 46% no-repeat; }
-
-/* Le métier : la voiture de face, collée à l'écran pendant que le défilement fait la pose. */
-[data-module=metier] { height: 640vh; z-index: 2; }
-.metier__cadre { position: sticky; top: 0; height: 100vh; overflow: hidden; background: var(--nuit); opacity: 0; }
-.metier__decor { position: absolute; inset: 0; background: url(assets/images/decor.webp) 50% 100% / 118% auto no-repeat; opacity: .5; -webkit-mask: linear-gradient(#000 40%, #0000 82%); mask: linear-gradient(#000 40%, #0000 82%); }
-.plateau { position: absolute; left: 50%; perspective: 1400px; will-change: transform; }
-.plateau > img { position: absolute; inset: 0; width: 100%; height: 100%; -webkit-mask: linear-gradient(#0000 18%, #000 42%), linear-gradient(90deg, #0000, #000 14% 86%, #0000); mask: linear-gradient(#0000 18%, #000 42%), linear-gradient(90deg, #0000, #000 14% 86%, #0000); -webkit-mask-composite: source-in; mask-composite: intersect; }
-.plateau .plateau__allumee { opacity: 0; }
-.plateau .plateau__ouverte { opacity: 0; -webkit-mask: none; mask: none; clip-path: polygon(29.6% 44.2%, 50.2% 43.75%, 70.4% 44.2%, 74.4% 48.2%, 78.4% 53.1%, 50.2% 53.2%, 22% 53.1%, 26% 48.2%); }
-.immat { position: absolute; container-type: size; left: 40.35%; top: 67.4%; width: 19.5%; height: 3.1%; display: flex; border-radius: 3%/13%; overflow: hidden; background: linear-gradient(#f6faf8, #d3ddd8); color: #0d1512; }
-.immat b { display: grid; place-items: center; width: 21%; background: var(--vert); color: #fff; font-weight: 800; font-size: 48cqh; letter-spacing: -.04em; }
-.immat span { flex: 1; display: grid; place-items: center; font-weight: 800; font-size: 52cqh; letter-spacing: -.01em; }
-.verre { position: absolute; will-change: transform, opacity; opacity: 0; }
-.verre img, .verre canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-.verre--neuf { filter: drop-shadow(0 0 16px rgba(40, 230, 140, .7)); }
-.verre--neuf::after { content: ""; position: absolute; inset: 0; clip-path: polygon(11% 0, 89% 0, 100% 100%, 0 100%); background: linear-gradient(105deg, #0000 40%, rgba(255,255,255,.95) 49%, rgba(255,255,255,.3) 54%, #0000 62%) var(--reflet, -130%) 0 / 100% 100% no-repeat; }
-.caillou { position: absolute; width: 20px; height: 17px; margin: -9px; border-radius: 46% 54% 58% 42% / 52% 44% 56% 48%; background: radial-gradient(circle at 34% 28%, #cfcabd, #6a655b 52%, #1d1b18); opacity: 0; }
-.metier__mots h2 { position: absolute; inset: 11.5vh 0 auto; text-align: center; font-size: min(6vw, 11vh); opacity: 0; translate: 0 26px; transition: opacity .45s, translate .6s var(--vague); }
-.metier__mots h2.la { opacity: 1; translate: 0 0; }
-
-/* La vitre : on est derrière le volant, l'écran est le pare-brise. Juste après le métier, elle se glisse sous sa plongée. */
-[data-module=vitre] { height: 240vh; z-index: 3; pointer-events: none; }
-[data-module=metier] + [data-module=vitre] { margin-top: -150vh; }
-.vitre__cadre { position: sticky; top: 0; height: 100vh; overflow: hidden; opacity: 0; user-select: none; -webkit-user-select: none; }
-.vitre__cadre.la { pointer-events: auto; }
-.vitre__cadre > img, .vitre__cadre > canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.vitre__cadre > canvas { cursor: crosshair; }
-.vitre__cadre--choc { animation: vitre-choc .38s linear; }
-@keyframes vitre-choc { 20% { translate: -7px 4px; } 40% { translate: 6px -5px; } 60% { translate: -4px 3px; } 80% { translate: 2px -1px; } }
-.vitre__reflet { position: absolute; inset: -20% -60%; pointer-events: none; opacity: 0; background: linear-gradient(112deg, transparent 42%, rgba(255,255,255,.7) 49%, rgba(255,255,255,.12) 53%, transparent 60%); }
-.vitre__cadre--neuve .vitre__reflet { animation: vitre-reflet 1.1s var(--vague); }
-@keyframes vitre-reflet { from { translate: -60% 0; opacity: 1; } to { translate: 60% 0; opacity: 1; } }
-.vitre__mots { position: absolute; left: var(--bord); right: var(--bord); top: 16vh; pointer-events: none; }
-.vitre__mots h2 { position: absolute; max-width: 7em; font-size: clamp(56px, 7.4vw, 124px); opacity: 0; translate: 0 24px; transition: opacity .45s, translate .6s var(--vague); }
-.vitre__mots h2.la { opacity: 1; translate: 0 0; }
-.vitre__bord { position: absolute; left: var(--bord); right: calc(var(--bord) + 6px); bottom: 4.4vh; display: flex; align-items: center; justify-content: space-between; min-height: 62px; pointer-events: none; }
-.vitre__bord p { font-weight: 600; }
-.vitre__bord .appel { pointer-events: auto; }
-
-/* Les offres : le montant passe en géant derrière la voiture ; ici, la phrase. Le montant reste écrit pour qui lit la page sans la route. */
-[data-module=offres] { padding-top: 40vh; }
-.offre { height: 150vh; }
-.offre h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-body:not(:has([data-module=route])) .offre h2 { position: sticky; top: 24vh; width: auto; height: auto; clip-path: none; text-align: center; font-size: min(26vw, 50vh); color: var(--vert); }
-.offre p { position: sticky; top: 87vh; padding: 0 var(--bord); font-size: clamp(24px, 2.3vw, 38px); font-weight: 700; letter-spacing: -.03em; line-height: 1.12; text-align: center; text-shadow: 0 2px 22px #000; }
-[data-module=offres] small { display: block; padding: 0 var(--bord); text-align: center; font-size: 15px; color: var(--gris); }
+/* La collection : un seul garage, vide ; les voitures y glissent et se posent sur leurs pneus. Le sol est la base, tout s'y rapporte. */
+[data-module=collection] { background: #eef2f0; color: #0b1812; z-index: 2; }
+.collection__scene { position: relative; width: 100%; aspect-ratio: 16 / 8.1; max-height: 84vh; overflow: hidden; }
+.collection__decor { position: absolute; left: 0; bottom: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 78%; }
+.collection__piste { position: absolute; inset: 0; }
+.collection__voiture { position: absolute; left: 0; top: 0; will-change: transform; transition: transform .95s var(--vague), opacity .5s; }
+.collection__voiture img { display: block; width: 100%; }
+.collection__voiture img + img { position: absolute; left: 0; top: 0; opacity: .2; filter: blur(3px); transform-origin: 0 0; -webkit-mask: linear-gradient(#0000 45%, #000); mask: linear-gradient(#0000 45%, #000); }
+/* L'ombre serrée où chaque pneu touche : c'est elle qui dit que la voiture pèse sur le sol */
+.collection__voiture i { position: absolute; z-index: -1; width: 15%; height: 5.4%; translate: -50% -58%; border-radius: 50%; background: radial-gradient(closest-side, rgba(4, 12, 8, .95), rgba(4, 12, 8, .55) 55%, #0000); }
+.collection__ombre { position: absolute; border-radius: 50%; background: radial-gradient(closest-side, rgba(10, 24, 18, .62), rgba(10, 24, 18, .34) 55%, #0000); transition: width .6s var(--vague), left .6s var(--vague); }
+.collection__marques { position: absolute; z-index: 2; left: 50%; top: 19%; display: flex; translate: -50% 0; border-radius: 16px; overflow: hidden; background: #0b1812; color: #fff; transform: skewX(var(--pente)); box-shadow: 0 18px 44px rgba(10, 40, 26, .2); }
+.collection__marques button { display: flex; align-items: center; height: 66px; padding: 0 22px; transition: background .35s; }
+.collection__marques button + button { border-left: 1px solid rgba(255, 255, 255, .15); }
+.collection__marques button > * { transform: skewX(calc(var(--pente) * -1)); }
+.collection__marques svg { width: 38px; height: 38px; fill: currentColor; }
+.collection__marques span { max-width: 0; overflow: hidden; font-family: Audiowide, Geist; font-size: 21px; letter-spacing: -.01em; white-space: nowrap; opacity: 0; transition: max-width .6s var(--vague), opacity .35s, margin .6s var(--vague); }
+.collection__marques button[aria-pressed=true] { background: var(--vert); }
+.collection__marques button[aria-pressed=true] span { max-width: 240px; margin-left: 14px; opacity: 1; }
+.collection__fleche { position: absolute; top: 58%; width: 62px; height: 62px; border-radius: 14px; background: #fff; color: #0b1812; font-size: 38px; line-height: 1; padding-bottom: 7px; transform: skewX(var(--pente)); box-shadow: 0 10px 30px rgba(10, 40, 26, .14); }
+.collection__fleche--avant { left: var(--bord); }
+.collection__fleche--apres { right: var(--bord); }
+.collection__fiche { max-width: 1320px; margin: 0 auto; padding: 34px var(--bord) 110px; }
+.collection__tete { display: flex; align-items: baseline; justify-content: space-between; gap: 20px; }
+.collection__tete h2 { font-size: clamp(36px, 4.2vw, 66px); }
+.collection__tete h2 small { margin-left: 12px; font-size: .38em; font-weight: 600; letter-spacing: 0; color: #5a6c63; }
+.collection__tete strong { font-size: 24px; letter-spacing: -.03em; }
+[data-module=collection] dl { display: grid; grid-template-columns: repeat(5, 1fr); margin: 26px 0; border-radius: 18px; overflow: hidden; background: #0b1812; color: #fff; }
+[data-module=collection] dl div { padding: 19px 22px 21px; }
+[data-module=collection] dl div + div { border-left: 1px solid rgba(255, 255, 255, .13); }
+[data-module=collection] dt { font-size: 14px; color: #9db4a9; }
+[data-module=collection] dd { margin: 5px 0 0; font-size: 20px; font-weight: 700; letter-spacing: -.025em; }
+.collection__gestes { display: flex; align-items: center; gap: 26px; }
+.collection__gestes .appel { margin-left: 7px; }
+.collection__cartes { display: flex; gap: 14px; margin-top: 34px; }
+.collection__cartes button { width: 200px; padding: 14px 14px 12px; border-radius: 16px; background: #fff; text-align: left; font-size: 16px; font-weight: 650; color: #0b1812; box-shadow: inset 0 0 0 2px #0000; transition: box-shadow .3s; }
+.collection__cartes button[aria-pressed=true] { box-shadow: inset 0 0 0 3px var(--vert); }
+.collection__cartes img { display: block; width: 100%; height: 86px; object-fit: contain; object-position: 50% 100%; margin-bottom: 9px; }
 
 /* La demande : une carte de nuit à droite, la voiture reste à gauche et montre la vitre choisie. */
 [data-module=demande] { min-height: 150vh; display: flex; justify-content: flex-end; align-items: center; padding: 16vh var(--bord) 10vh; }
 .demande__carte { width: min(640px, 100%); padding: 40px 42px 44px; border-radius: 26px; background: rgba(6, 17, 12, .9); border: 1px solid var(--trait); }
-.demande__carte h2 { font-size: clamp(38px, 3.6vw, 56px); margin-bottom: 26px; }
+.demande__carte h2 { font-size: clamp(30px, 2.7vw, 42px); margin-bottom: 26px; }
 .demande__carte h3 { font-size: 19px; font-weight: 700; letter-spacing: -.02em; margin: 28px 0 13px; }
 .choix { display: flex; flex-wrap: wrap; gap: 10px 12px; padding-left: 5px; }
 .choix button { min-height: 48px; padding: 0 19px; border-radius: 10px; background: rgba(210, 240, 225, .1); font-weight: 650; font-size: 17px; transform: skewX(var(--pente)); transition: background .3s; }
@@ -144,32 +119,24 @@ body:not(:has([data-module=route])) .offre h2 { position: sticky; top: 24vh; wid
 
 /* Le pied : la voiture s'en va, il reste la route et un dernier bouton. */
 [data-module=pied] { min-height: 100vh; padding: 20vh var(--bord) 34px; display: flex; flex-direction: column; align-items: flex-start; }
-[data-module=pied] h2 { font-size: min(13vw, 24vh); letter-spacing: -.06em; margin-bottom: 34px; }
+[data-module=pied] h2 { font-size: min(10vw, 20vh); margin-bottom: 34px; }
 [data-module=pied] .appel { margin-left: 7px; }
 [data-module=pied] small { margin-top: auto; max-width: 52em; font-size: 14px; color: var(--gris); }
 </style>
 </head>
 <body>
-<div data-module="route" id="route"><div class="route__decor"></div><canvas class="route__sol"></canvas><p class="route__mot" aria-hidden="true"></p>
-<div class="auto"><img class="auto__reflet" src="assets/images/profil.webp" alt=""><div class="auto__caisse"><img src="assets/images/profil.webp" alt="Un grand SUV coupé blanc roule de nuit sur une route mouillée"><i class="auto__roue"></i><i class="auto__roue"></i><span class="auto__porte">T.S PARE-BRISE</span><svg viewBox="0 0 1508 586" aria-hidden="true"></svg></div></div>
-<canvas class="route__avant"></canvas><div class="route__voile"></div></div>
-<header data-module="entete" id="entete"><a class="marque" href="#heros"><b>T.S</b><span>PARE-BRISE</span></a><small>Maquette</small><nav><a href="#prestations">Vos vitres</a><a href="#offres">Les offres</a></nav><a class="appel appel--blanc" href="#demande"><span>Demander</span></a></header>
-<section data-module="heros" id="heros" data-auto="0.57" data-voile="0"><h1>Pour une route sans surprises.</h1><p>Votre pare-brise remplacé chez vous ou au travail, dans la métropole lilloise.</p><a class="appel" href="#demande"><span>Demander un rendez-vous</span></a></section>
-<section data-module="prestations" id="prestations" data-auto="0.31" data-voile="0.12"><div class="prestations__cadre"><h2>Toutes vos vitres.</h2><ol><li data-vitre="pare-brise">Pare-brise</li><li data-vitre="lunette">Lunette arrière</li><li data-vitre="laterale">Vitre latérale</li><li data-vitre="toit">Toit panoramique</li><li data-vitre="toutes">Tous types de véhicules</li></ol></div></section>
-<section data-module="metier" id="metier" data-auto="0.5" data-voile="0.6"><div class="metier__cadre"><div class="metier__decor"></div>
-<div class="plateau"><img src="assets/images/face-eteinte.webp" alt="La même voiture, de face"><img class="plateau__allumee" src="assets/images/face-allumee.webp" alt=""><img class="plateau__ouverte" src="assets/images/face-ouverte.webp" alt=""><div class="immat"><b>T.S</b><span>PARE-BRISE</span></div>
-<div class="verre verre--vieux"><img src="assets/images/verre.webp" alt=""><canvas aria-hidden="true"></canvas></div><div class="verre verre--neuf"><img src="assets/images/verre.webp" alt=""></div></div>
-<i class="caillou"></i>
-<div class="metier__mots"><h2 data-de=".33" data-a=".455">Un impact.</h2><h2 data-de=".47" data-a=".59">On l'enlève.</h2><h2 data-de=".61" data-a=".745">On pose le neuf.</h2><h2 data-de=".79" data-a=".9">Et ça repart.</h2></div></div></section>
-<section data-module="vitre" id="vitre" data-auto="-0.7" data-voile="0.6"><div class="vitre__cadre"><img src="assets/images/volant-nuit.webp" alt="La route de nuit, vue à travers un pare-brise propre"><canvas aria-label="Cliquez n'importe où sur la vitre"></canvas><div class="vitre__reflet"></div>
-<div class="vitre__mots" aria-live="polite"><h2 data-moment="avant" class="la">À vous. Touchez la vitre.</h2><h2 data-moment="casse">Ça arrive vite.</h2><h2 data-moment="neuve">Comme neuf.</h2></div>
-<div class="vitre__bord"><p>Cliquez n'importe où sur la vitre</p><button class="appel" type="button" hidden><span>Remplacer la vitre</span></button><a class="appel" href="#demande" hidden><span>Demander un rendez-vous</span></a></div></div></section>
-<section data-module="offres" id="offres" data-auto="0.5" data-voile="0"><div class="offre" data-mot="200 €*"><h2>200 €*</h2><p>offerts pour le remplacement de votre pare-brise.</p></div><div class="offre" data-mot="30 €*"><h2>30 €*</h2><p>par proche parrainé, toute l'année.</p></div><small>* Les conditions des deux offres s'écrivent ici, avec T.S Pare-Brise.</small></section>
+<div data-module="film" id="film"><canvas aria-label="Une Audi Q8 blanche sort d'un garage blanc et roule de nuit sous la pluie ; le défilement la conduit"></canvas></div>
+<header data-module="entete" id="entete"><a class="marque" href="#heros"><b>T.S</b><span>PARE-BRISE</span></a><nav><a href="#collection">Votre voiture</a><a href="#demande">Nous écrire</a></nav><a class="appel appel--blanc" href="#demande"><span>Changer mon pare-brise</span></a></header>
+<section data-module="heros" id="heros" data-auto="0.57" data-voile="0"><div class="heros__cadre"><div class="heros__moment heros__moment--clair" data-de="-1" data-a="0.16"><p class="heros__titre titre">Pour une route sans surprises.</p><p>Votre pare-brise remplacé chez vous ou au travail, dans la métropole lilloise.</p></div><div class="heros__moment heros__moment--clair" data-de="0.3" data-a="0.5"><p class="heros__titre titre">On vient à vous.</p><p></p></div><div class="heros__moment heros__moment--clair" data-de="0.58" data-a="0.78"><p class="heros__titre titre">Chez vous. Au travail.</p><p>Pro et particuliers, tous types de véhicules.</p></div><div class="heros__moment heros__moment--clair" data-de="0.84" data-a="2"><p class="heros__titre titre">200 €* offerts.</p><p>Pour le remplacement de votre pare-brise.</p></div><div class="heros__bas"><a class="appel" href="#demande"><span>Changer mon pare-brise</span></a><span class="heros__descendre">Descendez, elle démarre</span></div></div></section>
+<section data-module="collection" id="collection"><div class="collection__scene"><img class="collection__decor" src="assets/images/garage.webp" alt=""><div class="collection__marques" role="group" aria-label="Les marques"></div><div class="collection__ombre"></div><div class="collection__piste"></div>
+<button class="collection__fleche collection__fleche--avant" type="button" aria-label="Voiture précédente">‹</button><button class="collection__fleche collection__fleche--apres" type="button" aria-label="Voiture suivante">›</button></div>
+<div class="collection__fiche"><div class="collection__tete"><h2 aria-live="polite"></h2><strong>Prix sur demande</strong></div><dl></dl>
+<div class="collection__gestes"><a class="appel" href="#demande"><span class="collection__appel"></span></a></div><div class="collection__cartes" role="group" aria-label="Les voitures"></div></div></section>
 <section data-module="demande" id="demande" data-auto="0.2" data-voile="0.1"><div class="demande__carte"><h2>Quelle vitre est cassée ?</h2><div class="choix" data-choix="vitre" role="group" aria-label="Quelle vitre est cassée ?"><button type="button" data-id="pare-brise"><span>Pare-brise</span></button><button type="button" data-id="lunette"><span>Lunette arrière</span></button><button type="button" data-id="laterale"><span>Vitre latérale</span></button><button type="button" data-id="toit"><span>Toit panoramique</span></button></div>
 <h3>Où venir ?</h3><div class="choix" data-choix="lieu" role="group" aria-label="Où venir ?"><button type="button" data-id="domicile"><span>À domicile</span></button><button type="button" data-id="travail"><span>Au travail</span></button></div>
 <div class="champs"><label>Votre ville<select><option>Lille</option><option>Roubaix</option><option>Tourcoing</option><option>Villeneuve-d'Ascq</option><option>Armentières</option><option>Croix</option><option>Halluin</option><option>Hem</option><option>La Madeleine</option><option>Lambersart</option><option>Lomme</option><option>Loos</option><option>Marcq-en-Barœul</option><option>Mons-en-Barœul</option><option>Mouvaux</option><option>Ronchin</option><option>Seclin</option><option>Wasquehal</option><option>Wattignies</option><option>Wattrelos</option><option>Autre ville</option></select></label><label>Votre voiture<input autocomplete="off" maxlength="40" placeholder="Clio 4, Golf 7…"></label></div>
-<h3>Votre message est prêt</h3><p class="lettre"></p><div class="envoi"><a class="appel" target="_blank" rel="noopener"><span>Envoyer sur WhatsApp</span></a><small>Ajoutez une photo de la casse dans la conversation.</small></div></div></section>
-<footer data-module="pied" id="pied" data-auto="1.75" data-voile="0"><h2>Bonne route.</h2><a class="appel" href="#demande"><span>Demander un rendez-vous</span></a><small>Maquette de proposition, faite d'après une affiche de T.S Pare-Brise. Ce n'est pas son site officiel : numéro, mentions légales et conditions viendront avec lui.</small></footer>
+<h3>Votre message est prêt</h3><p class="lettre"></p><div class="envoi"><a class="appel" target="_blank" rel="noopener"><span>Envoyer ma demande sur WhatsApp</span></a><small>Ajoutez une photo de la casse dans la conversation.</small></div></div></section>
+<footer data-module="pied" id="pied" data-auto="1.75" data-voile="0"><h2>Bonne route.</h2><a class="appel" href="#demande"><span>Changer mon pare-brise</span></a><small>* Offres soumises à conditions. Proposition de site conçue pour T.S Pare-Brise.</small></footer>
 <script>
 /**
  * La vitre qui se fissure : on touche l'écran, le verre casse à cet endroit ; on la remplace, elle s'enlève et l'image redevient nette.
@@ -265,123 +232,56 @@ const Site = ( () => {
 const borner = ( v, a = 0, b = 1 ) => Math.min( b, Math.max( a, v ) ), entre = ( p, a, b ) => borner( ( p - a ) / ( b - a ) ), doux = ( t ) => t * t * ( 3 - 2 * t ), melanger = ( a, b, t ) => a + ( b - a ) * t, amortir = ( v, c, k, dt ) => v + ( c - v ) * ( 1 - Math.exp( -k * dt ) );
 
 /**
- * La route : une voiture roule de profil, le défilement est son accélérateur ; on remonte la page, elle recule.
- * Une section dit où elle veut la voiture avec data-auto (0 à gauche, 1 à droite, au-delà elle sort) et combien la nuit tombe avec data-voile (0 à 1).
- * Écoute : « vitre » (le nom d'une vitre à allumer, « toutes » ou rien), « mot » ({ texte, force, x } : un mot géant derrière la voiture).
- * Rien n'est filmé : le décor et la voiture sont des images, le sol, les lampes, les phares et la brume se dessinent à chaque image.
+ * Le film mené par le défilement : descendre l'avance, remonter le recule, s'arrêter l'arrête. Rien ne bouge sans la main.
+ * Il se joue du haut de la page à la fin du module « heros » ; ensuite il reste sur sa dernière image. Émet « film » : l'avancée, de 0 à 1.
+ * Les images sont faites par film.sh ; on charge d'abord une sur huit, pour que tout le film réponde vite, puis les autres.
  */
-Site.module( 'route', ( el, { profil: v } ) => {
-	const $ = ( c ) => el.querySelector( c ), auto = $( '.auto' ), caisse = $( '.auto__caisse' ), decor = $( '.route__decor' ), mot = $( '.route__mot' ), voile = $( '.route__voile' ), roues = [ ...el.querySelectorAll( '.auto__roue' ) ];
-	const fond = $( '.route__sol' ).getContext( '2d' ), avant = $( '.route__avant' ).getContext( '2d' ), sections = [ ...document.querySelectorAll( '[data-auto], [data-voile]' ) ];
-	let l = 0, h = 0, large = 0, sol = 0, route = 0, x = -.75, nuit = 0, penche = 0, temps = 0, sable = null, gouttes = [];
-	$( 'svg' ).innerHTML = Object.entries( v.vitres ).map( ( [ n, d ] ) => `<path data-vitre="${ n }" d="${ d }"/>` ).join( '' );
-	Site.ecouter( 'vitre', ( n ) => el.querySelectorAll( 'path' ).forEach( ( p ) => p.classList.toggle( 'la', n === 'toutes' || p.dataset.vitre === n ) ) );
-	Site.ecouter( 'mot', ( { texte = '', force = 0, x: dx = 0 } = {} ) => { if ( mot.textContent !== texte ) mot.textContent = texte; mot.style.opacity = force; mot.style.transform = `translateX(${ dx }vw)`; } );
-
-	function mesurer() {
-		l = el.clientWidth; h = el.clientHeight; const d = Math.min( 1.5, devicePixelRatio || 1 ); for ( const c of [ fond, avant ] ) { c.canvas.width = l * d; c.canvas.height = h * d; c.setTransform( d, 0, 0, d, 0, 0 ); }
-		large = Math.min( l * .56, h * 1.12 ); sol = h * .845; auto.style.width = `${ large }px`; auto.style.height = `${ large * v.h / v.l }px`; $( '.auto__porte' ).style.fontSize = `${ large * .034 }px`;
-		const k = large / v.l; roues.forEach( ( r, i ) => { const [ a, b, c ] = v.roues[ i ]; r.style.cssText = `left:${ ( a - c ) * k }px;top:${ ( b - c ) * k }px;width:${ 2 * c * k }px;height:${ 2 * c * k }px;background-image:url("${ $( '.auto__caisse img' ).src }");background-size:${ large }px;background-position:${ -( a - c ) * k }px ${ -( b - c ) * k }px;filter:brightness(.86)`; } );
-		// Le grain de l'asphalte mouillé : une bande qu'on fait glisser, peinte une fois
-		sable = Object.assign( document.createElement( 'canvas' ), { width: 1600, height: 260 } ); const s = sable.getContext( '2d' );
-		for ( let i = 0; i < 1500; i++ ) { const y = Math.random() ** 1.5 * 260; s.fillStyle = `rgba(200,235,220,${ Math.random() * .075 })`; s.fillRect( Math.random() * 1600, y, 20 + Math.random() * 130 * ( .3 + y / 260 ), .6 + y / 260 * 1.6 ); }
-	}
-	/** La section au milieu de l'écran commande la place de la voiture et la nuit. */
-	const commande = ( nom, milieu, defaut ) => { let c = defaut; for ( const s of sections ) if ( s.dataset[ nom ] !== undefined && s.offsetTop <= milieu ) c = +s.dataset[ nom ]; return c; };
-	const lueur = ( c, a, b, r, teinte, f ) => { const g = c.createRadialGradient( a, b, 0, a, b, r ); g.addColorStop( 0, `rgba(${ teinte },${ f })` ); g.addColorStop( .35, `rgba(${ teinte },${ f * .32 })` ); g.addColorStop( 1, `rgba(${ teinte },0)` ); c.fillStyle = g; c.fillRect( a - r, b - r, 2 * r, 2 * r ); };
-
-	Site.image( ( dt, defile ) => {
-		if ( l !== el.clientWidth || h !== el.clientHeight ) mesurer(); temps += dt;
-		const milieu = defile.y + h * .5, pas = 330 * dt + defile.pas * 1.15; route += pas; penche = amortir( penche, borner( defile.pas * -.035, -1.1, 1.1 ), 5, dt );
-		x = amortir( x, commande( 'auto', milieu, .5 ), 1.9, dt ); nuit = amortir( nuit, commande( 'voile', milieu, 0 ), 4, dt ); voile.style.opacity = nuit.toFixed( 3 );
-		const k = large / v.l, gx = x * l - large / 2, haut = sol - v.sol * k, chaussee = sol - h * .062, tremble = Math.sin( temps * 23 ) * .5 + Math.sin( temps * 9 ) * .7;
-		decor.style.transform = `translate3d(${ -defile.part * .185 * l - ( 1 - Math.cos( temps * .05 ) ) * .005 * l }px, ${ chaussee - l * .8 * .73 }px, 0)`;
-		auto.style.transform = `translate3d(${ gx }px, ${ haut }px, 0)`; caisse.style.transform = `translateY(${ tremble }px) rotate(${ penche }deg)`; roues.forEach( ( r, i ) => { r.style.transform = `rotate(${ route / ( v.roues[ i ][ 2 ] * k * 1.24 ) }rad)`; } );
-
-		fond.clearRect( 0, 0, l, h ); const g = fond.createLinearGradient( 0, chaussee - h * .05, 0, h ); g.addColorStop( 0, 'rgba(3,8,6,0)' ); g.addColorStop( .22, '#050c09' ); g.addColorStop( .55, '#0a1410' ); g.addColorStop( 1, '#030706' ); fond.fillStyle = g; fond.fillRect( 0, chaussee - h * .05, l, h );
-		const bande = ( h - chaussee ), glisse = ( ( route * 1.05 ) % 1600 + 1600 ) % 1600; for ( let i = -1; i <= Math.ceil( l / 1600 ) + 1; i++ ) fond.drawImage( sable, i * 1600 - glisse, chaussee, 1600, bande );
-		// Le muret et ses lampes, au bord lointain, avec leur traînée sur le sol mouillé
-		fond.fillStyle = 'rgba(190,220,205,.1)'; fond.fillRect( 0, chaussee - h * .022, l, 1.5 ); const ecart = 430, debut = -( ( route * .82 ) % ecart + ecart ) % ecart;
-		fond.globalCompositeOperation = 'lighter';
-		for ( let a = debut - ecart; a < l + ecart; a += ecart ) { const b = chaussee - h * .022; lueur( fond, a, b, h * .1, '255,168,82', .5 ); fond.fillStyle = '#ffe2b8'; fond.fillRect( a - 2, b - 4, 4, 7 ); const t = fond.createLinearGradient( 0, chaussee, 0, h ); t.addColorStop( 0, 'rgba(255,170,84,.34)' ); t.addColorStop( .5, 'rgba(255,150,70,.12)' ); t.addColorStop( 1, 'rgba(255,150,70,0)' ); fond.fillStyle = t; for ( let i = 0; i < 5; i++ ) { const w = 10 + i * 9; fond.globalAlpha = .34; fond.fillRect( a - w / 2 + Math.sin( temps * 3 + i + a * .01 ) * 3, chaussee, w, h - chaussee ); } fond.globalAlpha = 1; }
-		fond.fillStyle = 'rgba(225,245,235,.42)'; fond.fillRect( 0, chaussee + 3, l, 2 );
-		// Les phares : le faisceau, sa tache au sol, et le rouge derrière
-		const px = gx + v.phare[ 0 ] * k, py = haut + v.phare[ 1 ] * k + tremble, fx = gx + v.feu[ 0 ] * k, fy = haut + v.feu[ 1 ] * k, loin = l * .66, f = fond.createLinearGradient( px, 0, px + loin, 0 ); f.addColorStop( 0, 'rgba(226,255,243,.1)' ); f.addColorStop( .22, 'rgba(212,250,233,.042)' ); f.addColorStop( 1, 'rgba(200,245,225,0)' );
-		fond.fillStyle = f; for ( let i = 1; i <= 9; i++ ) { const o = i / 9; fond.beginPath(); fond.moveTo( px - 8, py - 4 * o ); fond.lineTo( px + loin, py + h * ( .05 - .15 * o ) ); fond.lineTo( px + loin, py + h * ( .05 + .19 * o ) ); fond.lineTo( px - 8, py + 6 * o ); fond.fill(); }   // neuf cônes l'un dans l'autre : un bord doux, sans flou à calculer
-		fond.save(); fond.translate( px + large * .3, sol + h * .012 ); fond.scale( 1, .1 ); lueur( fond, 0, 0, large * .52, '222,255,240', .62 ); fond.restore(); fond.save(); fond.translate( fx - large * .02, sol + h * .035 ); fond.scale( 1, .3 ); lueur( fond, 0, 0, large * .2, '255,40,34', .5 ); fond.restore();
-		fond.globalCompositeOperation = 'source-over'; fond.save(); fond.translate( gx + large / 2, sol + 2 ); fond.scale( 1, .045 ); const o = fond.createRadialGradient( 0, 0, large * .2, 0, 0, large * .54 ); o.addColorStop( 0, 'rgba(0,0,0,.95)' ); o.addColorStop( .8, 'rgba(0,0,0,.6)' ); o.addColorStop( 1, 'rgba(0,0,0,0)' ); fond.fillStyle = o; fond.fillRect( -large, -large, large * 2, large * 2 ); fond.restore();
-
-		avant.clearRect( 0, 0, l, h ); avant.globalCompositeOperation = 'lighter'; lueur( avant, px, py, large * .13, '232,255,246', .85 ); lueur( avant, fx, fy, large * .075, '255,52,44', .5 );
-		// L'eau que les roues soulèvent, puis la ligne du premier plan et la brume
-		if ( gouttes.length < 90 && ! Site.calme ) for ( const [ a ] of v.roues ) gouttes.push( { x: gx + a * k - 20, y: sol - 6, vx: -90 - Math.random() * 190, vy: -Math.random() * 95, r: 7 + Math.random() * 20, t: 1 } );
-		gouttes = gouttes.filter( ( q ) => ( q.t -= dt * 1.7 ) > 0 ); for ( const q of gouttes ) { q.x += ( q.vx - defile.pas * 9 ) * dt; q.y += q.vy * dt; q.vy += 120 * dt; q.r += 34 * dt; lueur( avant, q.x, q.y, q.r, '190,220,208', .085 * q.t ); }
-		avant.globalCompositeOperation = 'source-over'; const trait = 560, dt0 = -( ( route * 1.55 ) % trait + trait ) % trait; for ( let a = dt0 - trait; a < l + trait; a += trait ) { const g2 = avant.createLinearGradient( a, 0, a + 340, 0 ); g2.addColorStop( 0, 'rgba(225,242,233,0)' ); g2.addColorStop( .18, 'rgba(225,242,233,.34)' ); g2.addColorStop( .82, 'rgba(225,242,233,.34)' ); g2.addColorStop( 1, 'rgba(225,242,233,0)' ); avant.fillStyle = g2; avant.fillRect( a, h * .958, 340, 6 ); }
-		avant.globalCompositeOperation = 'lighter'; for ( let i = 0; i < 6; i++ ) { const w = l * ( .34 + i % 3 * .1 ), a = ( ( i * l * .31 - route * ( .1 + i * .022 ) ) % ( l + 2 * w ) + l + 2 * w ) % ( l + 2 * w ) - w; avant.save(); avant.translate( a, h * ( .6 + i % 3 * .1 ) ); avant.scale( 1, .26 ); lueur( avant, 0, 0, w, '120,165,148', .1 ); avant.restore(); }
+Site.module( 'film', ( el, t ) => {
+	const toile = el.querySelector( 'canvas' ), c = toile.getContext( '2d' ), images = [], heros = document.querySelector( '[data-module=heros]' ); let peinte = -1, l = 0, h = 0;
+	const ordre = [ ...Array( t.images ).keys() ].sort( ( a, b ) => ( a % 8 ? a % 2 ? 2 : 1 : 0 ) - ( b % 8 ? b % 2 ? 2 : 1 : 0 ) || a - b ); let suivant = 0;
+	const charger = () => { if ( suivant >= ordre.length ) return; const n = ordre[ suivant++ ], i = new Image(); i.decoding = 'async'; i.onload = () => { images[ n ] = i; if ( Math.abs( n - voulue() ) < 9 ) peinte = -1; charger(); }; i.onerror = charger; i.src = t.liste?.[ n ] ?? `${ t.dossier }/${ String( n + 1 ).padStart( 3, '0' ) }.webp`; };
+	let part = 0; const voulue = () => Math.round( part * ( t.images - 1 ) );
+	/** La plus proche image déjà là : le film répond tout de suite, puis se précise. */
+	const proche = ( n ) => { for ( let e = 0; e < t.images; e++ ) { if ( images[ n - e ] ) return n - e; if ( images[ n + e ] ) return n + e; } return -1; };
+	for ( let i = 0; i < 6; i++ ) charger();
+	Site.image( ( dt, { y } ) => {
+		part = heros ? Site.avance( heros ) : 0; if ( heros && y > heros.offsetTop + heros.offsetHeight ) part = 1; Site.emettre( 'film', part );
+		if ( l !== el.clientWidth || h !== el.clientHeight ) { l = el.clientWidth; h = el.clientHeight; const d = Math.min( 1.5, devicePixelRatio || 1 ); toile.width = l * d; toile.height = h * d; peinte = -1; }
+		const n = proche( voulue() ); if ( n < 0 || n === peinte ) return; peinte = n; const i = images[ n ], e = Math.max( toile.width / i.naturalWidth, toile.height / i.naturalHeight ), w = i.naturalWidth * e, b = i.naturalHeight * e; c.imageSmoothingQuality = 'high'; c.drawImage( i, ( toile.width - w ) / 2, ( toile.height - b ) / 2, w, b );
 	} );
 } );
 
 
-
-/** Les prestations : la ligne en cours suit le défilement. Émet « vitre » : qui veut l'allume (ici, la route). */
-Site.module( 'prestations', ( el ) => {
-	const lignes = [ ...el.querySelectorAll( 'li' ) ]; let la = null;
-	Site.image( ( dt, { y, h } ) => {
-		const dedans = y > el.offsetTop - h * .45 && y < el.offsetTop + el.offsetHeight - h * .75, i = dedans ? Math.min( lignes.length - 1, Math.floor( Site.avance( el ) * lignes.length * .999 ) ) : -1;
-		if ( i === la ) return; la = i; lignes.forEach( ( e, j ) => e.classList.toggle( 'la', i === j ) ); Site.emettre( 'vitre', lignes[ i ]?.dataset.vitre ?? '' );
-	} );
+/** Le héros : quel mot est à l'écran suit l'avancée du film. Écoute « film ». Sans film, les mots suivent le défilement du module. */
+Site.module( 'heros', ( el ) => {
+	const mots = [ ...el.querySelectorAll( '[data-de]' ) ], descendre = el.querySelector( '.heros__descendre' ), montrer = ( p ) => { mots.forEach( ( e ) => e.classList.toggle( 'la', p >= +e.dataset.de && p < +e.dataset.a ) ); descendre.classList.toggle( 'la', p < .03 ); }; let film = false;
+	Site.ecouter( 'film', ( p ) => { film = true; montrer( p ); } ); Site.image( () => { if ( ! film ) montrer( Site.avance( el ) ); } );
 } );
 
 /**
- * Le métier, raconté par le défilement : les phares, le caillou, la casse, la dépose, la pose, puis on plonge vers le volant.
- * Trois images de la même voiture se superposent (éteinte, allumée, sans vitre) ; le verre est une vraie image à part, qu'on tourne et qu'on déplace.
- * Tout se lit d'une seule valeur, l'avancée p de 0 à 1 : on remonte, l'histoire se rejoue à l'envers. Dépend du moteur vitre.js (fissurer).
+ * La collection : on fait défiler les voitures comme dans un jeu. Chacune est une image détourée ; outils/poser-au-sol.py a relevé où ses pneus touchent.
+ * MARQUES : dans le garage, la place du pneu avant et l'échelle du sol à cet endroit. La taille vient du vrai empattement : une Clio reste plus petite qu'un Q8, et les roues touchent toujours.
  */
-Site.module( 'metier', ( el, { face: v } ) => {
-	const L = 1024, H = 1536, [ VX, VY, VL, VH ] = v.verre, $ = ( c ) => el.querySelector( c ), cadre = $( '.metier__cadre' ), plateau = $( '.plateau' ), vieux = $( '.verre--vieux' ), neuf = $( '.verre--neuf' ), caillou = $( '.caillou' ), toile = $( 'canvas' ), photo = vieux.querySelector( 'img' );
-	const mots = [ ...el.querySelectorAll( '[data-de]' ) ], T = [ 1300, 680 ], feuille = () => Object.assign( document.createElement( 'canvas' ), { width: T[ 0 ], height: T[ 1 ] } ); let k = 1, zoom = 1.75, socle = 0, h = 0, l = 0, casse0 = null, fait = -1;
-	function peindre() { const f = feuille(), c = f.getContext( '2d' ); c.drawImage( fissurer( feuille(), ...T, { x: 800, y: 300, graine: 4127, portee: 980, epais: 2.7 } ), 0, 0 ); c.globalCompositeOperation = 'destination-in'; c.drawImage( photo, 0, 0, ...T ); [ toile.width, toile.height ] = T; casse0 = f; fait = -1; }
-	function mesurer() {
-		l = cadre.clientWidth; h = cadre.clientHeight; const large = Math.min( l * .72, h * 1.24 ); k = large / L; socle = h * .955 - v.sol * k;
-		plateau.style.cssText = `width:${ large }px;height:${ H * k }px;top:${ socle }px;transform-origin:${ v.centre[ 0 ] * k }px ${ v.centre[ 1 ] * k }px`; for ( const e of [ vieux, neuf ] ) Object.assign( e.style, { left: `${ VX * k }px`, top: `${ VY * k }px`, width: `${ VL * k }px`, height: `${ VH * k }px` } ); fait = -1;
+Site.module( 'collection', ( el, t ) => {
+	const $ = ( c ) => el.querySelector( c ), scene = $( '.collection__scene' ), piste = $( '.collection__piste' ), ombre = $( '.collection__ombre' ), MARQUES = { x: .487, y: .885, metre: .078 }; let ici = 0;   // en part de la largeur et de la hauteur de la scène ; un mètre, en part de sa largeur
+	const voitures = t.voitures.map( ( v ) => { const e = document.createElement( 'div' ); e.className = 'collection__voiture'; e.innerHTML = `<img src="${ v.image }" alt=""><img src="${ v.image }" alt="" aria-hidden="true">${ [ v.places.avant, v.places.arriere ].map( ( [ x, y ] ) => `<i style="left:${ x * 100 }%;top:${ y * 100 }%"></i>` ).join( '' ) }`; e.firstChild.alt = v.nom; piste.append( e ); return { ...v, e }; } );
+	const cartes = voitures.map( ( v, i ) => { const b = document.createElement( 'button' ); b.type = 'button'; b.innerHTML = `<img src="${ v.image }" alt="">`; b.append( v.nom ); b.onclick = () => choisir( i ); $( '.collection__cartes' ).append( b ); return b; } );
+	const marques = voitures.map( ( v, i ) => { const b = document.createElement( 'button' ), s = document.createElement( 'span' ); b.type = 'button'; b.setAttribute( 'aria-label', v.marque ); b.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ v.logo }"/></svg>`; s.textContent = v.marque.toUpperCase(); b.append( s ); b.onclick = () => choisir( i ); $( '.collection__marques' ).append( b ); return b; } );
+	function placer() {
+		const l = scene.clientWidth, h = scene.clientHeight;
+		voitures.forEach( ( v, i ) => {
+			const p = v.places, large = MARQUES.metre * l * p.empattement / ( p.arriere[ 0 ] - p.avant[ 0 ] ), haut = large * p.h / p.l, milieu = ( p.avant[ 0 ] + p.arriere[ 0 ] ) / 2, x = l * .565 - large * milieu, y = h * MARQUES.y - haut * p.avant[ 1 ], ecart = i - ici;
+			v.e.style.width = `${ large }px`; v.e.style.transform = `translate3d(${ x + Math.sign( ecart ) * l * 1.05 }px, ${ y }px, 0)`; v.e.style.opacity = ecart ? 0 : 1; v.e.children[ 1 ].style.transform = `translateY(${ haut * 1.955 }px) scaleY(-1)`;
+			if ( ! ecart ) Object.assign( ombre.style, { width: `${ large * 1.04 }px`, left: `${ x - large * .02 }px`, top: `${ h * MARQUES.y - haut * .17 }px`, height: `${ haut * .24 }px` } );
+		} );
 	}
-	/** Une vitre qui vole : t vaut 0 posée, 1 partie du côté `sens`. Elle se redresse en quittant la voiture, on voit alors sa vraie forme. */
-	const voler = ( e, t, sens ) => { e.style.transform = `translate3d(${ sens * t ** 3 * 1250 * k }px, ${ -Math.sin( Math.min( 1, t * 1.5 ) * Math.PI / 2 ) * 96 * k }px, ${ t * 120 }px) rotateX(${ -t * 16 }deg) rotateZ(${ sens * t * t * 16 }deg) scale(1, ${ melanger( 1, 1.3, borner( t * 2 ) ) })`; };
-	function dessiner( p ) {
-		const phares = entre( p, .1, .15 ), approche = doux( entre( p, .18, .31 ) ) * ( 1 - doux( entre( p, .74, .815 ) ) ), plonge = entre( p, .9, 1 ) ** 2.2, casse = entre( p, .345, .385 ), part = doux( entre( p, .46, .6 ) ), pose = doux( entre( p, .6, .725 ) );
-		const place = socle + v.centre[ 1 ] * k, vise = melanger( melanger( 0, h * .6 - place, approche ), h * .5 - place, doux( entre( p, .9, .96 ) ) ), choc = casse > 0 && casse < 1 ? Math.sin( casse * 40 ) * ( 1 - casse ) * 9 : 0;
-		cadre.style.opacity = entre( p, 0, .045 ); plateau.style.transform = `translate(-50%, ${ vise }px) translate(${ choc }px, ${ -choc * .6 }px) scale(${ melanger( 1, zoom, approche ) + plonge * 9 })`;
-		$( '.plateau__allumee' ).style.opacity = phares > 0 && phares < 1 ? ( Math.sin( phares * 25 ) > -.2 ? phares : .1 ) : phares; $( '.plateau__ouverte' ).style.opacity = entre( p, .46, .49 ) * ( 1 - entre( p, .705, .725 ) );
-		const c = toile.getContext( '2d' ); c.clearRect( 0, 0, ...T ); if ( casse > 0 && casse0 ) { c.save(); c.beginPath(); c.arc( 800, 300, ( 1 - ( 1 - casse ) ** 2 ) * 1250, 0, 7 ); c.clip(); c.drawImage( casse0, 0, 0 ); c.restore(); }
-		photo.style.opacity = entre( p, .455, .5 ) * .82; voler( vieux, part, 1 ); vieux.style.opacity = casse ? 1 - entre( p, .59, .605 ) : 0;
-		voler( neuf, 1 - pose, -1 ); neuf.style.opacity = entre( p, .6, .615 ) * ( 1 - entre( p, .745, .79 ) ); neuf.querySelector( 'img' ).style.opacity = melanger( .86, .1, entre( pose, .82, 1 ) ); neuf.style.setProperty( '--reflet', `${ melanger( -130, 130, entre( p, .7, .78 ) ) }%` );
-		const vol = entre( p, .295, .347 ); caillou.style.opacity = vol > 0 && vol < 1 ? 1 : 0; caillou.style.left = `calc(50% + ${ ( VX + VL * .615 - v.centre[ 0 ] ) * k * zoom }px)`; caillou.style.top = `${ h * .6 - 8 * k }px`; caillou.style.transform = `translate(${ ( 1 - vol ) * h * .5 }px, ${ -( 1 - vol ) * h * .42 }px) scale(${ melanger( 8, .25, 1 - ( 1 - vol ) ** 2 ) }) rotate(${ vol * 300 }deg)`;
-		mots.forEach( ( e ) => e.classList.toggle( 'la', p >= +e.dataset.de && p < +e.dataset.a ) );
+	function choisir( i ) {
+		ici = ( i + voitures.length ) % voitures.length; const v = voitures[ ici ]; const titre = $( 'h2' ), an = document.createElement( 'small' ); an.textContent = v.annee; titre.replaceChildren( v.nom, an );
+		$( '.collection__appel' ).textContent = `${ t.appel } ${ v.court }`; $( 'dl' ).replaceChildren( ...t.cases.map( ( c ) => { const d = document.createElement( 'div' ), a = document.createElement( 'dt' ), b = document.createElement( 'dd' ); a.textContent = c.nom; b.textContent = c.valeur; d.append( a, b ); return d; } ) );
+		[ ...cartes, ...marques ].forEach( ( b, j ) => b.setAttribute( 'aria-pressed', j % voitures.length === ici ) ); placer();
 	}
-	photo.complete && photo.naturalWidth ? peindre() : photo.addEventListener( 'load', peindre );
-	Site.image( () => { if ( l !== cadre.clientWidth || h !== cadre.clientHeight ) mesurer(); const p = Site.avance( el ); if ( p !== fait ) { dessiner( p ); fait = p; } } );
-} );
-
-/** La vitre qu'on casse en la touchant, puis qu'on remplace. Trois moments : avant, casse, neuve. Dépend du moteur vitre.js. */
-Site.module( 'vitre', ( el, t ) => {
-	const $ = ( c ) => el.querySelector( c ), cadre = $( '.vitre__cadre' ), toile = $( 'canvas' ), image = $( 'img' ), bouton = $( 'button' ), suite = $( 'a' ), aide = $( 'p' ), rejouer = ( c ) => { cadre.classList.remove( c ); void cadre.offsetWidth; cadre.classList.add( c ); };
-	const moment = ( nom ) => { el.querySelectorAll( '[data-moment]' ).forEach( ( e ) => e.classList.toggle( 'la', e.dataset.moment === nom ) ); bouton.hidden = nom !== 'casse'; suite.hidden = nom !== 'neuve'; aide.textContent = { avant: t.aide, casse: t.fissure, neuve: '' }[ nom ]; };
-	const monter = () => {
-		const verre = vitre( toile, image );
-		toile.onclick = ( e ) => { if ( verre.toucher( e.offsetX, e.offsetY ) ) { moment( 'casse' ); rejouer( 'vitre__cadre--choc' ); } };
-		bouton.onclick = async () => { bouton.hidden = true; aide.textContent = t.travail; await verre.remplacer(); rejouer( 'vitre__cadre--neuve' ); moment( 'neuve' ); };
-	};
-	image.complete && image.naturalWidth ? monter() : image.addEventListener( 'load', monter );
-	Site.image( () => { const p = Site.avance( el ), f = entre( p, .04, .3 ) * ( 1 - entre( p, .86, 1 ) ); cadre.style.opacity = f; cadre.classList.toggle( 'la', f > .9 ); } );
-} );
-
-/** Les offres : chaque montant traverse l'écran derrière la voiture. Émet « mot » ; sans la route, le montant s'affiche ici. */
-Site.module( 'offres', ( el ) => {
-	const offres = [ ...el.querySelectorAll( '.offre' ) ]; let vide = true;
-	Site.image( ( dt, { y, h } ) => {
-		const la = offres.map( ( e ) => ( y + h - ( el.offsetTop + e.offsetTop ) ) / ( e.offsetHeight + h ) ), i = la.findIndex( ( p ) => p > .2 && p < .8 ); offres.forEach( ( e, j ) => { e.querySelector( 'p' ).style.opacity = entre( la[ j ], .36, .46 ) * ( 1 - entre( la[ j ], .66, .76 ) ); } );
-		if ( i < 0 ) { if ( ! vide ) Site.emettre( 'mot', {} ); vide = true; return; }
-		vide = false; const p = la[ i ]; Site.emettre( 'mot', { texte: offres[ i ].dataset.mot, force: entre( p, .22, .36 ) * ( 1 - entre( p, .66, .8 ) ), x: ( .5 - p ) * 46 } );
-	} );
+	$( '.collection__fleche--avant' ).onclick = () => choisir( ici - 1 ); $( '.collection__fleche--apres' ).onclick = () => choisir( ici + 1 );
+	new ResizeObserver( placer ).observe( scene ); choisir( 0 );
 } );
 
 /**
@@ -401,7 +301,7 @@ Site.module( 'demande', ( el, t ) => {
 } );
 
 
-Site.demarrer( {"route":{"profil":{"l":1508,"h":586,"roues":[[291,443,109],[1228,443,109]],"sol":582,"phare":[1432,262],"feu":[70,219],"vitres":{"pare-brise":"M860 38 892 42 988 96 1088 168 1052 168 972 112 884 54Z","toit":"M318 32Q590-6 856 32L856 42Q590 8 318 44Z","lunette":"M214 76 262 72 92 160 66 160Z","laterale":"M243 150 316 82 410 50 636 35 676 37 786 43 886 86 968 142 910 134 898 170 346 158Z"}},"face":{"verre":[231,679,566,136],"centre":[514,747],"sol":1238}},"entete":{"etat":"Maquette","liens":[{"vers":"#prestations","mot":"Vos vitres"},{"vers":"#offres","mot":"Les offres"}],"appel":"Demander"},"heros":{"titre":"Pour une route sans surprises.","phrase":"Votre pare-brise remplacé chez vous ou au travail, dans la métropole lilloise.","appel":"Demander un rendez-vous"},"prestations":{"titre":"Toutes vos vitres.","liste":[{"vitre":"pare-brise","nom":"Pare-brise"},{"vitre":"lunette","nom":"Lunette arrière"},{"vitre":"laterale","nom":"Vitre latérale"},{"vitre":"toit","nom":"Toit panoramique"},{"vitre":"toutes","nom":"Tous types de véhicules"}]},"metier":{"impact":"Un impact.","enleve":"On l'enlève.","pose":"On pose le neuf.","fin":"Et ça repart.","profil":{"l":1508,"h":586,"roues":[[291,443,109],[1228,443,109]],"sol":582,"phare":[1432,262],"feu":[70,219],"vitres":{"pare-brise":"M860 38 892 42 988 96 1088 168 1052 168 972 112 884 54Z","toit":"M318 32Q590-6 856 32L856 42Q590 8 318 44Z","lunette":"M214 76 262 72 92 160 66 160Z","laterale":"M243 150 316 82 410 50 636 35 676 37 786 43 886 86 968 142 910 134 898 170 346 158Z"}},"face":{"verre":[231,679,566,136],"centre":[514,747],"sol":1238}},"vitre":{"avant":"À vous. Touchez la vitre.","casse":"Ça arrive vite.","neuve":"Comme neuf.","aide":"Cliquez n'importe où sur la vitre","fissure":"Un impact devient une fissure","travail":"On s'en occupe","remplacer":"Remplacer la vitre","appel":"Demander un rendez-vous"},"offres":{"liste":[{"mot":"200 €*","phrase":"offerts pour le remplacement de votre pare-brise."},{"mot":"30 €*","phrase":"par proche parrainé, toute l'année."}],"note":"* Les conditions des deux offres s'écrivent ici, avec T.S Pare-Brise."},"demande":{"titre":"Quelle vitre est cassée ?","lieu":"Où venir ?","ville":"Votre ville","voiture":"Votre voiture","exemple":"Clio 4, Golf 7…","pret":"Votre message est prêt","appel":"Envoyer sur WhatsApp","aide":"Ajoutez une photo de la casse dans la conversation.","bonjour":"Bonjour T.S Pare-Brise,","numero":"","vitres":[{"id":"pare-brise","nom":"Pare-brise","dit":"mon pare-brise est à remplacer"},{"id":"lunette","nom":"Lunette arrière","dit":"ma lunette arrière est cassée"},{"id":"laterale","nom":"Vitre latérale","dit":"une vitre latérale est cassée"},{"id":"toit","nom":"Toit panoramique","dit":"mon toit panoramique est cassé"}],"lieux":[{"id":"domicile","nom":"À domicile","dit":"à domicile"},{"id":"travail","nom":"Au travail","dit":"sur mon lieu de travail"}],"villes":["Lille","Roubaix","Tourcoing","Villeneuve-d'Ascq","Armentières","Croix","Halluin","Hem","La Madeleine","Lambersart","Lomme","Loos","Marcq-en-Barœul","Mons-en-Barœul","Mouvaux","Ronchin","Seclin","Wasquehal","Wattignies","Wattrelos","Autre ville"]},"pied":{"titre":"Bonne route.","appel":"Demander un rendez-vous","note":"Maquette de proposition, faite d'après une affiche de T.S Pare-Brise. Ce n'est pas son site officiel : numéro, mentions légales et conditions viendront avec lui."}} );
+Site.demarrer( {"film":{"dossier":"assets/film","images":67,"dit":"Une Audi Q8 blanche sort d'un garage blanc et roule de nuit sous la pluie ; le défilement la conduit"},"entete":{"liens":[{"vers":"#collection","mot":"Votre voiture"},{"vers":"#demande","mot":"Nous écrire"}],"appel":"Changer mon pare-brise"},"heros":{"appel":"Changer mon pare-brise","descendre":"Descendez, elle démarre","moments":[{"de":-1,"a":0.16,"encre":"clair","titre":"Pour une route sans surprises.","phrase":"Votre pare-brise remplacé chez vous ou au travail, dans la métropole lilloise."},{"de":0.3,"a":0.5,"encre":"clair","titre":"On vient à vous.","phrase":""},{"de":0.58,"a":0.78,"encre":"clair","titre":"Chez vous. Au travail.","phrase":"Pro et particuliers, tous types de véhicules."},{"de":0.84,"a":2,"encre":"clair","titre":"200 €* offerts.","phrase":"Pour le remplacement de votre pare-brise."}]},"collection":{"precedente":"Voiture précédente","suivante":"Voiture suivante","prix":"Prix sur demande","appel":"Changer le pare-brise de","cases":[{"nom":"Vitre","valeur":"Pare-brise"},{"nom":"On vient","valeur":"Domicile ou travail"},{"nom":"Zone","valeur":"Métropole lilloise"},{"nom":"Pour","valeur":"Pro et particuliers"},{"nom":"Offre","valeur":"200 €* offerts"}],"voitures":[{"nom":"Audi Q8","annee":"2018","image":"assets/images/collection/audi-q8.webp","places":{"l":1400,"h":633,"avant":[0.4757,0.9984],"arriere":[0.9018,0.9194],"empattement":2.995},"court":"mon Q8","marque":"Audi","logo":"M19.848,7.848c-0.992,0-1.902,0.348-2.616,0.928c-0.714-0.58-1.624-0.928-2.616-0.928 c-0.992,0-1.902,0.348-2.616,0.928c-0.714-0.58-1.624-0.928-2.616-0.928c-0.992,0-1.902,0.348-2.616,0.928 c-0.714-0.58-1.624-0.928-2.616-0.928C1.859,7.848,0,9.707,0,12s1.859,4.152,4.152,4.152c0.992,0,1.902-0.348,2.616-0.928 c0.714,0.58,1.624,0.928,2.616,0.928c0.992,0,1.902-0.348,2.616-0.928c0.714,0.58,1.624,0.928,2.616,0.928 c0.992,0,1.902-0.348,2.616-0.928c0.714,0.58,1.624,0.928,2.616,0.928C22.141,16.152,24,14.293,24,12S22.141,7.848,19.848,7.848z M17.232,13.866c-0.376-0.526-0.598-1.17-0.598-1.866c0-0.696,0.222-1.34,0.598-1.866c0.376,0.526,0.598,1.17,0.598,1.866 C17.83,12.696,17.608,13.34,17.232,13.866z M12,13.866c-0.376-0.526-0.598-1.17-0.598-1.866c0-0.696,0.222-1.34,0.598-1.866 c0.376,0.526,0.598,1.17,0.598,1.866C12.598,12.696,12.376,13.34,12,13.866z M6.768,13.866C6.392,13.34,6.17,12.696,6.17,12 c0-0.696,0.222-1.34,0.598-1.866C7.144,10.66,7.366,11.304,7.366,12C7.366,12.696,7.144,13.34,6.768,13.866z M0.938,12 c0-1.775,1.439-3.214,3.214-3.214c0.736,0,1.414,0.248,1.956,0.665C5.56,10.154,5.232,11.039,5.232,12 c0,0.961,0.328,1.846,0.876,2.549c-0.542,0.416-1.22,0.665-1.956,0.665C2.377,15.214,0.938,13.775,0.938,12z M7.428,14.549 C7.976,13.846,8.304,12.961,8.304,12c0-0.961-0.328-1.846-0.876-2.549c0.542-0.416,1.22-0.665,1.956-0.665 c0.736,0,1.414,0.248,1.956,0.665c-0.549,0.704-0.876,1.588-0.876,2.549c0,0.961,0.328,1.846,0.876,2.549 c-0.542,0.416-1.22,0.665-1.956,0.665C8.648,15.214,7.97,14.966,7.428,14.549z M12.66,14.549c0.549-0.704,0.876-1.588,0.876-2.549 c0-0.961-0.328-1.846-0.876-2.55c0.542-0.416,1.22-0.665,1.956-0.665s1.414,0.248,1.956,0.665 c-0.549,0.704-0.876,1.588-0.876,2.549c0,0.961,0.328,1.846,0.876,2.549c-0.542,0.416-1.22,0.665-1.956,0.665 C13.88,15.214,13.202,14.966,12.66,14.549z M19.848,15.214c-0.736,0-1.414-0.248-1.956-0.665c0.548-0.704,0.876-1.588,0.876-2.549 c0-0.961-0.328-1.846-0.876-2.549c0.542-0.416,1.22-0.665,1.956-0.665c1.775,0,3.214,1.439,3.214,3.214 S21.623,15.214,19.848,15.214z"},{"nom":"Renault Clio","annee":"2019","image":"assets/images/collection/renault-clio.webp","places":{"l":1400,"h":662,"avant":[0.4732,0.9985],"arriere":[0.9214,0.8988],"empattement":2.583},"court":"ma Clio","marque":"Renault","logo":"M17.463 11.99l-4.097-7.692-.924 1.707 3.213 5.985-5.483 10.283L4.69 11.99 11.096 0H9.27L2.882 11.99 9.269 24h1.807zm3.655 0L14.711 0h-1.807L6.517 11.99l4.117 7.712.904-1.707-3.193-6.005 5.463-10.263L19.29 11.99 12.904 24h1.807Z"},{"nom":"Volkswagen Golf","annee":"2020","image":"assets/images/collection/volkswagen-golf.webp","places":{"l":1400,"h":668,"avant":[0.5364,0.9985],"arriere":[0.9246,0.8847],"empattement":2.619},"court":"ma Golf","marque":"Volkswagen","logo":"M12 0C5.36 0 0 5.36 0 12S5.36 24 12 24 24 18.64 24 12 18.64 0 12 0M12 1.41C13.2 1.41 14.36 1.63 15.43 2L12.13 9.13C12.09 9.17 12.09 9.26 12 9.26S11.91 9.17 11.87 9.13L8.57 2C9.64 1.63 10.8 1.42 12 1.42M6.9 2.74L10.72 10.97C10.8 11.14 10.89 11.19 11 11.19H13C13.12 11.19 13.2 11.14 13.29 10.97L17.06 2.74C18.64 3.64 20 4.93 20.96 6.47L15.6 16.84C15.56 16.93 15.5 16.97 15.47 16.97C15.39 16.97 15.39 16.89 15.34 16.84L13.29 12.3C13.2 12.13 13.12 12.09 13 12.09H11C10.89 12.09 10.8 12.13 10.71 12.3L8.66 16.84C8.61 16.89 8.62 16.97 8.53 16.97C8.44 16.97 8.44 16.89 8.4 16.84L3 6.47C3.94 4.93 5.32 3.64 6.9 2.74M2.06 8.53L8.23 20.53C8.31 20.7 8.4 20.83 8.62 20.83C8.83 20.83 8.91 20.7 9 20.53L11.87 14.14C11.91 14.06 11.96 14 12 14C12.09 14 12.09 14.1 12.13 14.14L15.04 20.53C15.13 20.7 15.21 20.83 15.43 20.83C15.64 20.83 15.73 20.7 15.81 20.53L22 8.53C22.37 9.6 22.59 10.76 22.59 12C22.54 17.79 17.79 22.59 12 22.59C6.21 22.59 1.46 17.79 1.46 12C1.46 10.8 1.67 9.65 2.06 8.53Z"}],"groupe":"Les voitures","marques":"Les marques"},"demande":{"titre":"Quelle vitre est cassée ?","lieu":"Où venir ?","ville":"Votre ville","voiture":"Votre voiture","exemple":"Clio 4, Golf 7…","pret":"Votre message est prêt","appel":"Envoyer ma demande sur WhatsApp","aide":"Ajoutez une photo de la casse dans la conversation.","bonjour":"Bonjour T.S Pare-Brise,","numero":"","vitres":[{"id":"pare-brise","nom":"Pare-brise","dit":"mon pare-brise est à remplacer"},{"id":"lunette","nom":"Lunette arrière","dit":"ma lunette arrière est cassée"},{"id":"laterale","nom":"Vitre latérale","dit":"une vitre latérale est cassée"},{"id":"toit","nom":"Toit panoramique","dit":"mon toit panoramique est cassé"}],"lieux":[{"id":"domicile","nom":"À domicile","dit":"à domicile"},{"id":"travail","nom":"Au travail","dit":"sur mon lieu de travail"}],"villes":["Lille","Roubaix","Tourcoing","Villeneuve-d'Ascq","Armentières","Croix","Halluin","Hem","La Madeleine","Lambersart","Lomme","Loos","Marcq-en-Barœul","Mons-en-Barœul","Mouvaux","Ronchin","Seclin","Wasquehal","Wattignies","Wattrelos","Autre ville"]},"pied":{"titre":"Bonne route.","appel":"Changer mon pare-brise","note":"* Offres soumises à conditions. Proposition de site conçue pour T.S Pare-Brise."}} );
 </script>
 </body>
 </html>
