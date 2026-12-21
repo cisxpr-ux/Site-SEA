@@ -35,11 +35,19 @@ h2 { font-size: clamp(38px, 5.2vw, 86px); }
 .marque { display: inline-flex; align-items: center; gap: 11px; color: inherit; text-decoration: none; }
 .marque b { display: grid; place-items: center; width: 46px; height: 46px; background: var(--vert); color: #fff; font-weight: 800; font-size: 22px; line-height: 1; letter-spacing: -.04em; border-radius: 4px; }
 .marque span { font: 400 18px/1 Audiowide, Geist; letter-spacing: -.02em; }
-.appel { display: inline-flex; align-items: center; justify-content: center; min-height: 62px; padding: 0 32px; background: var(--vert); color: #fff; font-weight: 700; text-decoration: none; border-radius: 12px; transform: skewX(var(--pente)); transition: scale .35s var(--vague); }
-.appel > span { transform: skewX(calc(var(--pente) * -1)); }
-@media (hover: hover) { .appel:hover { scale: 1.035; } }   /* au doigt, le survol resterait collé après le toucher */
+/* Le bouton de demande a la forme d'un pare-brise (Clément, 21/12/2026 : « notre direction artistique, mais avec une autre forme ») : bords bombés, plus large en bas, deux reflets sur le verre. Au survol, la lumière glisse et les essuie-glaces passent une fois.
+   Sa couleur est --verre, son encre --mot : un module change ces deux-là, jamais son fond. */
+.appel { --verre: var(--vert); --mot: #fff; --forme: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M10.4 4C36 0 64 0 89.6 4Q91.9 4.5 92.7 15L99.6 81Q100.4 93.5 97 95C70 101 30 101 3 95Q-.4 93.5 .4 81L7.3 15Q8.1 4.5 10.4 4Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat; position: relative; isolation: isolate; display: inline-flex; align-items: center; justify-content: center; min-height: 62px; padding: 0 44px; border: 0; background: none; color: var(--mot); font-weight: 700; white-space: nowrap; text-decoration: none; transition: scale .35s var(--vague); -webkit-tap-highlight-color: transparent; }
+.appel::before, .appel::after { content: ""; position: absolute; inset: 0; z-index: -2; -webkit-mask: var(--forme); mask: var(--forme); pointer-events: none; }
+.appel::before { background: var(--verre); }
+.appel::after { z-index: -1; background: linear-gradient(112deg, #0000 47%, rgba(255, 255, 255, .15) 47.1% 50.6%, #0000 50.7% 51.4%, rgba(255, 255, 255, .1) 51.5% 52.3%, #0000 52.4%) 29% 0 / 300% 100% no-repeat; transition: background-position .9s var(--vague); }
+.appel > span::before, .appel > span::after { content: ""; position: absolute; z-index: -1; left: 34%; bottom: 7%; width: 3px; height: 78%; border-radius: 3px; background: var(--mot); opacity: 0; transform-origin: 50% 100%; rotate: -76deg; pointer-events: none; }
+.appel > span::after { left: 62%; }
+.appel:focus-visible { outline: 3px solid var(--vert-vif); outline-offset: 4px; border-radius: 14px; }
+@keyframes essuyer { 0% { rotate: -76deg; opacity: 0; } 12% { opacity: .5; } 50% { rotate: 58deg; } 88% { opacity: .5; } 100% { rotate: -76deg; opacity: 0; } }
+@media (hover: hover) { .appel:hover { scale: 1.025; } .appel:hover::after { background-position: 71% 0; } .appel:hover > span::before, .appel:hover > span::after { animation: essuyer 1.25s cubic-bezier(.45, 0, .4, 1); } }   /* au doigt, le survol resterait collé après le toucher */
 .appel:active { scale: .97; }
-.appel--blanc { background: var(--blanc); color: #08130e; min-height: 48px; padding: 0 22px; font-size: 16px; }
+.appel--blanc { --verre: var(--blanc); --mot: #08130e; min-height: 50px; padding: 0 34px; font-size: 16px; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } html { scroll-behavior: auto; } }
 
 
