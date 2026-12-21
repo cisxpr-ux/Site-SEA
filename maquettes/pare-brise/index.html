@@ -12,7 +12,7 @@
 @font-face { font-family: Audiowide; src: url(assets/polices/Audiowide-latin.woff2) format("woff2"); font-display: swap; }
 :root { --vert: #0ba356; --vert-vif: #21e085; --nuit: #030806; --ambre: #ffb35c; --blanc: #f4faf7; --clair: #eef2f0; --encre: #0b1812; --gris: #9fb3a9; --trait: rgba(220, 245, 232, .17); --pente: -11deg; --bord: clamp(24px, 5vw, 84px); --vague: cubic-bezier(.32, .72, 0, 1); }
 * { box-sizing: border-box; margin: 0; -webkit-tap-highlight-color: transparent; }
-html { background: var(--nuit); scroll-behavior: smooth; }
+html { scrollbar-width: none; background: var(--nuit); scroll-behavior: smooth; }
 body { font: 500 18px/1.5 Geist, system-ui, sans-serif; color: var(--blanc); -webkit-font-smoothing: antialiased; overflow-x: clip; }
 button, input, select { font: inherit; color: inherit; }
 button { border: 0; background: none; }
@@ -158,7 +158,7 @@ h2 { font-size: clamp(38px, 5.2vw, 86px); }
 <script>
 /**
  * Le garage : un décor vide, et une voiture détourée qui s'y pose toute seule, sur ses pneus, à sa vraie taille. Aucun serveur : tout se calcule dans la page.
- *   Garage.analyser( image )              → { toile, places, plaque } : recadrée, ses deux pneus trouvés, sa plaque blanche trouvée ; lève une erreur ({ quoi: 'fond' | 'angle' }) si elle ne peut pas se poser
+ *   Garage.analyser( image )              → { toile, places, plaque } : recadrée, ses trois pneus au sol trouvés, sa plaque blanche trouvée ; lève une erreur ({ quoi: 'fond' | 'angle' }) si elle ne peut pas se poser
  *                                         un fond uni et vif (vert, magenta) est enlevé : tous les générateurs ne savent pas faire un fond transparent
  *   Garage.ecrire( toile, coins, texte )  le nom sur la plaque, dans sa perspective ; il se multiplie sur le blanc et garde sa lumière
  *   Garage.voiture( v ), Garage.poser( el, ombre, v, l, h, cote )   son élément (reflet, ombre sous chaque pneu), puis sa place dans une scène de l × h
@@ -169,7 +169,7 @@ h2 { font-size: clamp(38px, 5.2vw, 86px); }
  */
 const Garage = ( () => {
 	const SOL = { x: .565, y: .885, metre: .078 };   // dans la scène : le milieu de la voiture (part de la largeur), la ligne du pneu avant (part de la hauteur), un mètre (part de la largeur)
-	const PENTE = .085, TOLERANCE = .06, OPAQUE = 110, LARGEUR = 1400;   // montée du sol entre les deux roues sur le modèle ; au-delà de l'écart, une roue s'enfonce ou flotte ; sous cette opacité, c'est le bord flou du détourage
+	const PENTE = .085, TOLERANCE = .07, ESSIEU = [ .02, .095 ], OPAQUE = 110, LARGEUR = 1400;   // montée du sol entre les deux roues sur le modèle ; au-delà de l'écart, une roue s'enfonce ou flotte ; ESSIEU : la montée vers l'autre roue avant, de 0,05 à 0,08 sur nos voitures ; plus haut, la voiture est posée en diagonale (Clément, 21/12/2026) ; sous cette opacité, c'est le bord flou du détourage
 	const PLAQUE = { l: 1040, h: 220 };
 	const toile = ( l, h ) => Object.assign( document.createElement( 'canvas' ), { width: l, height: h } ), refus = ( quoi, dit, mesure ) => Object.assign( new Error( dit ), { quoi, mesure } );
 
@@ -177,7 +177,8 @@ const Garage = ( () => {
 	function pneus( alpha, l, h ) {
 		const bas = Array.from( { length: l }, ( _, x ) => { for ( let y = h - 1; y >= 0; y-- ) if ( alpha( x, y ) > OPAQUE ) return y; return -1; } );
 		const creux = ( de, a ) => { let fond = -1; for ( let x = de; x < a; x++ ) fond = Math.max( fond, bas[ x ] ); let g = -1, d = -1; for ( let x = de; x < a; x++ ) if ( bas[ x ] >= fond - 2 ) { if ( g < 0 ) g = x; d = x; } return [ ( g + d ) / 2, fond ]; };   // un pneu touche sur une petite largeur : on en prend le milieu
-		const avant = creux( 0, l ), arriere = creux( Math.min( l - 2, Math.floor( avant[ 0 ] + l * .25 ) ), l ); return { avant, arriere, pente: ( avant[ 1 ] - arriere[ 1 ] ) / ( arriere[ 0 ] - avant[ 0 ] ) };
+		const avant = creux( 0, l ), arriere = creux( Math.min( l - 2, Math.floor( avant[ 0 ] + l * .25 ) ), l ), autre = creux( 0, Math.max( 4, Math.floor( avant[ 0 ] - l * .17 ) ) );   // l'autre roue avant, de l'autre côté de la voiture
+		return { avant, arriere, autre, pente: ( avant[ 1 ] - arriere[ 1 ] ) / ( arriere[ 0 ] - avant[ 0 ] ), essieu: ( avant[ 1 ] - autre[ 1 ] ) / Math.max( 1, avant[ 0 ] - autre[ 0 ] ) };
 	}
 	/** La droite d'un bord, sans les points écartés (une vis, un reflet) : y = a·x + b. */
 	function droite( p ) {
@@ -212,16 +213,18 @@ const Garage = ( () => {
 		const tour = []; for ( let x = 0; x < L; x += 4 ) tour.push( x, ( H - 1 ) * L + x ); for ( let y = 0; y < H; y += 4 ) tour.push( y * L, y * L + L - 1 ); const milieu = ( k ) => tour.map( ( i ) => d[ i * 4 + k ] ).sort( ( a, b ) => a - b )[ tour.length >> 1 ], f = [ 0, 1, 2 ].map( milieu ), loin = ( i ) => Math.hypot( d[ i ] - f[ 0 ], d[ i + 1 ] - f[ 1 ], d[ i + 2 ] - f[ 2 ] );
 		if ( Math.max( ...f ) - Math.min( ...f ) < 120 || tour.filter( ( i ) => loin( i * 4 ) < 60 ).length < tour.length * .95 ) return false;
 		const forts = [ 0, 1, 2 ].filter( ( k ) => f[ k ] > 128 ), faibles = [ 0, 1, 2 ].filter( ( k ) => f[ k ] <= 128 ), trop = ( i ) => Math.min( ...forts.map( ( k ) => d[ i + k ] ) ) - Math.max( ...faibles.map( ( k ) => d[ i + k ] ) ), plein = Math.min( ...forts.map( ( k ) => f[ k ] ) ) - Math.max( ...faibles.map( ( k ) => f[ k ] ) );
-		for ( let i = 0; i < d.length; i += 4 ) { const t = trop( i ); if ( t <= 0 ) continue; const part = Math.min( 1, t / ( plein * .82 ) ); d[ i + 3 ] = part > .12 ? Math.round( 255 * ( 1 - part ) ) : 255; for ( const k of forts ) d[ i + k ] = Math.max( 0, d[ i + k ] - t ); }
-		return true;
+		// Une ombre dessinée sur le fond en garde la teinte, plus sombre : elle reste, noire et douce, mais ce n'est pas la voiture (corps à 0) ; les pneus se mesurent sans elle
+		const corps = new Uint8Array( L * H ).fill( 1 );
+		for ( let i = 0; i < d.length; i += 4 ) { const t = trop( i ); if ( t <= 0 ) continue; const fort = Math.min( ...forts.map( ( k ) => d[ i + k ] ) ), part = Math.min( 1, t / ( plein * .82 ) ); if ( fort > 18 && t / fort > .72 ) corps[ i / 4 ] = 0; d[ i + 3 ] = part > .12 ? Math.round( 255 * ( 1 - part ) ) : 255; for ( const k of forts ) d[ i + k ] = Math.max( 0, d[ i + k ] - t ); }
+		return corps;
 	}
 	function analyser( image ) {
-		const L = image.naturalWidth || image.width, H = image.naturalHeight || image.height, a = toile( L, H ), c = a.getContext( '2d', { willReadFrequently: true } ); c.drawImage( image, 0, 0 ); const v = c.getImageData( 0, 0, L, H ), d = v.data; if ( d[ 3 ] > 250 && detourer( d, L, H ) ) c.putImageData( v, 0, 0 ); let g = L, dr = 0, ha = H, ba = 0, vides = 0;
-		for ( let y = 0; y < H; y++ ) for ( let x = 0; x < L; x++ ) if ( d[ ( y * L + x ) * 4 + 3 ] > OPAQUE ) { if ( x < g ) g = x; if ( x > dr ) dr = x; if ( y < ha ) ha = y; if ( y > ba ) ba = y; } else vides++;
+		const L = image.naturalWidth || image.width, H = image.naturalHeight || image.height, a = toile( L, H ), c = a.getContext( '2d', { willReadFrequently: true } ); c.drawImage( image, 0, 0 ); const v = c.getImageData( 0, 0, L, H ), d = v.data; corps = d[ 3 ] > 250 ? detourer( d, L, H ) : false; if ( corps ) c.putImageData( v, 0, 0 ); let g = L, dr = 0, ha = H, ba = 0, vides = 0;
+		for ( let y = 0; y < H; y++ ) for ( let x = 0; x < L; x++ ) if ( d[ ( y * L + x ) * 4 + 3 ] > OPAQUE && ( ! corps || corps[ y * L + x ] ) ) { if ( x < g ) g = x; if ( x > dr ) dr = x; if ( y < ha ) ha = y; if ( y > ba ) ba = y; } else vides++;
 		if ( vides < L * H * .12 || dr <= g ) throw refus( 'fond', 'L\'image a un fond' );
 		const l = LARGEUR, h = Math.round( ( ba - ha + 1 ) * l / ( dr - g + 1 ) ), t = toile( l, h ), k = t.getContext( '2d', { willReadFrequently: true } ); k.imageSmoothingQuality = 'high'; k.drawImage( a, g, ha, dr - g + 1, ba - ha + 1, 0, 0, l, h );
-		const p = k.getImageData( 0, 0, l, h ).data, r = pneus( ( x, y ) => p[ ( y * l + x ) * 4 + 3 ], l, h ), rond = ( v ) => Math.round( v * 1e4 ) / 1e4, places = { l, h, avant: [ rond( r.avant[ 0 ] / l ), rond( r.avant[ 1 ] / h ) ], arriere: [ rond( r.arriere[ 0 ] / l ), rond( r.arriere[ 1 ] / h ) ] };
-		if ( Math.abs( r.pente - PENTE ) > TOLERANCE ) throw refus( 'angle', 'Une roue ne toucherait pas le sol', { toile: t, places } );
+		const p = k.getImageData( 0, 0, l, h ).data, eu = ( dr - g + 1 ) / l, eh = ( ba - ha + 1 ) / h, dedans = ( x, y ) => ! corps || corps[ ( ha + Math.min( ba - ha, Math.round( ( y + .5 ) * eh - .5 ) ) ) * L + g + Math.min( dr - g, Math.round( ( x + .5 ) * eu - .5 ) ) ], r = pneus( ( x, y ) => dedans( x, y ) ? p[ ( y * l + x ) * 4 + 3 ] : 0, l, h ), rond = ( v ) => Math.round( v * 1e4 ) / 1e4, places = { l, h, avant: [ rond( r.avant[ 0 ] / l ), rond( r.avant[ 1 ] / h ) ], arriere: [ rond( r.arriere[ 0 ] / l ), rond( r.arriere[ 1 ] / h ) ], autre: [ rond( r.autre[ 0 ] / l ), rond( r.autre[ 1 ] / h ) ] };
+		if ( Math.abs( r.pente - PENTE ) > TOLERANCE || r.essieu < ESSIEU[ 0 ] || r.essieu > ESSIEU[ 1 ] ) throw refus( 'angle', 'Une roue ne toucherait pas le sol', { toile: t, places } );
 		const gris = lumiere( p ); return { toile: t, places, plaque: plaque( gris, l, h ), chercher: ( x, y ) => plaque( gris, l, h, [ x, y ] ) };
 	}
 
