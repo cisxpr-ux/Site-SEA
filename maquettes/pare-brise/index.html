@@ -29,7 +29,8 @@ html[data-main], html[data-main] * { cursor: none !important; }
 .main > svg { left: -16px; top: -17px; transform-origin: 50% 53%; transition: scale .28s cubic-bezier(.34, 1.7, .5, 1), opacity .1s; }
 .main:not([data-serre]) > svg { scale: 1.5; opacity: 0; }
 .main[data-serre] > img { scale: .3; opacity: 0; }
-@media (hover: none) { .main { display: none; } }   /* au doigt, c'est le doigt qui tient : pas de main dessinée dessous */
+/* Au doigt (Clément, 22/12/2026 : « sur mobile, on ne doit pas avoir le curseur CIS, on doit avoir que la main au drag ») : pas de flèche CIS, seulement la main quand on attrape */
+@media (hover: none), (pointer: coarse) { html, html * { cursor: auto !important; } .main > img { display: none; } }
 :focus-visible { outline: 3px solid var(--vert-vif); outline-offset: 4px; }
 [hidden] { display: none !important; }
 /* Les titres portent l'écriture de la marque, celle de « PARE-BRISE » ; le texte reste en Geist, qui se lit en petit. */
@@ -1234,6 +1235,8 @@ const Boule = {
 		if ( rr < 0 || rr >= h || ligne <= 0 ) return undefined;
 		const cc = cx + Math.floor( ligne / 2 ); return cc >= 0 && cc < ligne ? rr * l + cc : undefined;
 	},
+	/** Le bloc au milieu de la boule (Clément, 22/12/2026 : « la boule, elle est centrée ») : une rangée paire glisse d'une demi-case à droite, un nombre pair de rangées d'une demi-rangée vers le bas. */
+	decalage: ( r, n ) => { const { l, h } = Boule.bloc( n ), ligne = Math.min( l, n - ( r + Math.floor( h / 2 ) ) * l ); return [ ligne > 0 && ligne % 2 === 0 ? .5 : 0, h % 2 === 0 ? .5 : 0 ]; },
 };
 Site.module( 'boule', ( el, t ) => {
 	const voitures = Garage.stock.tout( t.collection?.voitures ?? [] ).filter( ( v ) => ! v.retiree ); if ( ! voitures.length ) { el.hidden = true; return; }
@@ -1296,7 +1299,7 @@ Site.module( 'boule', ( el, t ) => {
 		const c = 1 - proche, faites = [], mx = Math.ceil( Math.min( BORD / ( PAS.x * Math.max( c, .01 ) ), L.l / 2 / Math.min( L.mur, L.rx * PAS.x ) + 1 ) ), my = Math.ceil( Math.min( BORD / ( PAS.y * Math.max( c, .01 ) ), L.h / Math.min( L.murY, L.ry * PAS.y ) + 1 ) );
 		const c0 = Math.round( centre.x ), r0 = Math.round( centre.y );
 		for ( let r = r0 - my; r <= r0 + my; r++ ) for ( let q = c0 - mx; q <= c0 + mx; q++ ) {
-			const dr = r - centre.y, p = place( q - centre.x, dr, c, v, lancer( q, r, 1 ), lancer( q, r, 2 ) ); if ( ! p ) continue;
+			const [ ex, ey ] = Boule.decalage( r, l.length ), dr = r - centre.y + ey, p = place( q - centre.x + ex, dr, c, v, lancer( q, r, 1 ), lancer( q, r, 2 ) ); if ( ! p ) continue;
 			// la boule a son nombre de rangées ; le mur n'en a pas, il s'efface sous le titre et au-dessus de la barre
 			p.voir *= melanger( 1, 1 - lisser( n + .1, n + .6, Math.abs( dr ) ), c ) * melanger( 1, lisser( L.haut - 10, L.haut + 50, p.y ) * lisser( L.bas + 10, L.bas - 40, p.y ), proche );
 			if ( p.x < -p.large || p.x > L.l + p.large || p.y < -p.large || p.y > L.h + p.large ) continue;

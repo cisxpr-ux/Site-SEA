@@ -26,7 +26,8 @@ html[data-main], html[data-main] * { cursor: none !important; }
 .main > svg { left: -16px; top: -17px; transform-origin: 50% 53%; transition: scale .28s cubic-bezier(.34, 1.7, .5, 1), opacity .1s; }
 .main:not([data-serre]) > svg { scale: 1.5; opacity: 0; }
 .main[data-serre] > img { scale: .3; opacity: 0; }
-@media (hover: none) { .main { display: none; } }   /* au doigt, c'est le doigt qui tient : pas de main dessinée dessous */
+/* Au doigt (Clément, 22/12/2026 : « sur mobile, on ne doit pas avoir le curseur CIS, on doit avoir que la main au drag ») : pas de flèche CIS, seulement la main quand on attrape */
+@media (hover: none), (pointer: coarse) { html, html * { cursor: auto !important; } .main > img { display: none; } }
 :focus-visible { outline: 3px solid var(--vert-vif); outline-offset: 4px; }
 [hidden] { display: none !important; }
 /* Les titres portent l'écriture de la marque, celle de « PARE-BRISE » ; le texte reste en Geist, qui se lit en petit. */
