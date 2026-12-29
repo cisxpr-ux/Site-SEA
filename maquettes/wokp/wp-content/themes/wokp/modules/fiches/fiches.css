@@ -1,0 +1,251 @@
+/**
+ * WoKp — Module fiches : styles des fiches des Wokps.
+ *
+ * La fiche (wokp_fiche(), fiches.php), par-dessus la page sur un voile sombre
+ * (popover, ::backdrop) : une feuille arrachée d'un cahier, petits carreaux
+ * bleus et marge rouge ; son bas arraché, irrégulier, la frange blanche des
+ * fibres à nu, le grain du papier (le filtre kp-fiche-dechire, fiches.php) ;
+ * son haut déchiré, les fibres blanches du papier à nu (kp-fiche__dechirure).
+ * L'ouverture : la feuille apparaît en s'arrachant de bas en haut, par
+ * à-coups (le papier résiste, puis cède) : la déchirure monte
+ * (--kp-fiche-y, de 100 % à 0 de la hauteur de la feuille) ; tout ce qui
+ * est en dessous est visible, rien au-dessus (clip-path qui suit exactement
+ * les dents du haut de la déchirure), jusqu'à ce qu'elle se pose en haut et
+ * devienne le bord de la feuille (kp-fiche-arrache). La croix au feutre
+ * noir se griffonne ensuite trait par trait. La fermeture : la déchirure
+ * redescend et la feuille s'efface, puis le voile (kp-fiche-ferme ; le
+ * popover reste affiché le temps de l'animation : display et overlay en
+ * allow-discrete).
+ * Dedans : la photo à gauche, sur son ombre ; à droite, le nom et le numéro
+ * tapés à la machine (libellés en rouge), la description au stylo bille,
+ * sur les lignes du cahier. Le nom d'un prisonnier de la section Lost :
+ * corrigé au blanco, « ??? » réécrit dessus. Elle s'ouvre centrée dans
+ * l'écran et y tient en entier, sans défiler : tout se règle sur un « point
+ * de fiche » (--kp-fp), 1px quand elle a la place, plus petit sinon.
+ * Téléphone (moins de 720px) : à sa taille, en une colonne, la fiche
+ * défile, sans la barre du navigateur ; elle s'arrache de même.
+ */
+@property --kp-fiche-y {                                   /* la déchirure : animable, et lue par la bande de fibres */
+	syntax: "<length-percentage>";
+	inherits: true;
+	initial-value: 0%;
+}
+
+.kp-fiche {
+	--kp-fiche-encre: #1b1d21;                             /* noir du feutre et de la machine */
+	--kp-fiche-rouge: #c4161c;                             /* les libellés, la marge */
+	--kp-fiche-stylo: #1f3a93;                             /* encre de stylo bille */
+	--kp-fiche-papier: #fbfaf6;                            /* la feuille de cahier */
+	--kp-fiche-carreau: rgba(120, 160, 220, .4);           /* ses petits carreaux */
+	--kp-fiche-fibre: #ffffff;                             /* les fibres blanches de la déchirure */
+	--kp-fiche-blanco: #f7f4ea;                            /* le blanc cassé du blanco */
+	--kp-fiche-machine: "Special Elite", "Courier New", monospace;
+	--kp-fiche-interligne: calc(30 * var(--kp-fp));        /* une ligne d'écriture : deux carreaux */
+	--kp-fp: min(1px, (100dvh - 40px) / 500, (100vw - 32px) / 900);   /* un « point de fiche » : 1px quand la fiche tient en entier ; plus petit, tout se règle à son échelle pour qu'elle tienne dans l'écran, centrée, sans défiler */
+	box-sizing: border-box;                                /* ses marges comprises : la fiche ne dépasse jamais de l'écran */
+	inset: 0;
+	width: calc(900 * var(--kp-fp));
+	max-height: calc(100dvh - 32px);
+	margin: auto;
+	padding: 0;
+	border: 0;
+	background: none;
+	overflow: visible;                                     /* elle tient dans l'écran : rien ne défile */
+	scrollbar-width: none;                                 /* téléphone, où elle défile : sans la barre du navigateur */
+	color: var(--kp-fiche-encre);
+	filter: drop-shadow(calc(6 * var(--kp-fp)) calc(10 * var(--kp-fp)) 0 rgba(0, 0, 0, .3));   /* l'ombre de la feuille sur la table, qui suit sa déchirure */
+	transition: display .7s allow-discrete, overlay .7s allow-discrete;   /* le temps de la fermeture, elle reste affichée */
+}
+.kp-fiche::-webkit-scrollbar { display: none; }
+
+.kp-fiche-filtre {                                         /* le filtre du papier arraché (fiches.php) : défini, jamais affiché */
+	position: absolute;
+	width: 0;
+	height: 0;
+	overflow: hidden;
+}
+.kp-fiche::backdrop {
+	background: rgba(16, 18, 22, .45);
+	opacity: 0;
+	transition: opacity .25s ease .45s, display .7s allow-discrete, overlay .7s allow-discrete;   /* fermeture : le voile s'efface à la fin */
+}
+.kp-fiche:popover-open::backdrop { opacity: 1; transition: opacity .3s ease, display .7s allow-discrete, overlay .7s allow-discrete; }
+@starting-style { .kp-fiche:popover-open::backdrop { opacity: 0; } }
+
+/* La feuille de cahier : son papier dessous (::before), la photo à gauche,
+   le texte à droite. Coupée au-dessus des dents de la déchirure (clip-path),
+   large en bas et sur les côtés pour son ombre et son bas arraché. */
+.kp-fiche__feuille {
+	--kp-fiche-carre: calc(var(--kp-fiche-interligne) / 2);
+	position: relative;
+	isolation: isolate;                                    /* son papier (::before) reste sous la photo et le texte, dans la feuille */
+	display: grid;
+	grid-template-columns: calc(320 * var(--kp-fp)) minmax(0, 1fr);
+	align-items: center;
+	gap: calc(36 * var(--kp-fp));
+	min-height: calc(440 * var(--kp-fp));
+	padding: calc(64 * var(--kp-fp)) calc(56 * var(--kp-fp)) calc(44 * var(--kp-fp)) calc(64 * var(--kp-fp));
+	clip-path: polygon(-12% calc(var(--kp-fiche-y) + -7 * var(--kp-fp)), 0% calc(var(--kp-fiche-y) + -7 * var(--kp-fp)), 1.25% calc(var(--kp-fiche-y) + -5 * var(--kp-fp)), 2.5% calc(var(--kp-fiche-y) + -2 * var(--kp-fp)), 3.75% calc(var(--kp-fiche-y) + -5 * var(--kp-fp)), 5% calc(var(--kp-fiche-y) + -6 * var(--kp-fp)), 6.25% calc(var(--kp-fiche-y) + -6 * var(--kp-fp)), 7.5% calc(var(--kp-fiche-y) + -9 * var(--kp-fp)), 8.75% calc(var(--kp-fiche-y) + -8 * var(--kp-fp)), 10% calc(var(--kp-fiche-y) + -7 * var(--kp-fp)), 11.25% calc(var(--kp-fiche-y) + -5 * var(--kp-fp)), 12.5% calc(var(--kp-fiche-y) + -8 * var(--kp-fp)), 13.75% calc(var(--kp-fiche-y) + -5 * var(--kp-fp)), 15% calc(var(--kp-fiche-y) + -5 * var(--kp-fp)), 16.25% calc(var(--kp-fiche-y) + 0 * var(--kp-fp)), 17.5% calc(var(--kp-fiche-y) + 0 * var(--kp-fp)), 18.75% calc(var(--kp-fiche-y) + -4 * var(--kp-fp)), 20% calc(var(--kp-fiche-y) + 0 * var(--kp-fp)), 21.25% calc(var(--kp-fiche-y) + -2 * var(--kp-fp)), 22.5% calc(var(--kp-fiche-y) + -5 * var(--kp-fp)), 23.75% calc(var(--kp-fiche-y) + -7 * var(--kp-fp)), 25% calc(var(--kp-fiche-y) + -12 * var(--kp-fp)), 26.25% calc(var(--kp-fiche-y) + -14 * var(--kp-fp)), 27.5% calc(var(--kp-fiche-y) + -11 * var(--kp-fp)), 28.75% calc(var(--kp-fiche-y) + -13 * var(--kp-fp)), 30% calc(var(--kp-fiche-y) + -12 * var(--kp-fp)), 31.25% calc(var(--kp-fiche-y) + -11 * var(--kp-fp)), 32.5% calc(var(--kp-fiche-y) + -12 * var(--kp-fp)), 33.75% calc(var(--kp-fiche-y) + -9 * var(--kp-fp)), 35% calc(var(--kp-fiche-y) + -10 * var(--kp-fp)), 36.25% calc(var(--kp-fiche-y) + -8 * var(--kp-fp)), 37.5% calc(var(--kp-fiche-y) + -12 * var(--kp-fp)), 38.75% calc(var(--kp-fiche-y) + -13 * var(--kp-fp)), 40% calc(var(--kp-fiche-y) + -15 * var(--kp-fp)), 41.25% calc(var(--kp-fiche-y) + -15 * var(--kp-fp)), 42.5% calc(var(--kp-fiche-y) + -17 * var(--kp-fp)), 43.75% calc(var(--kp-fiche-y) + -18 * var(--kp-fp)), 45% calc(var(--kp-fiche-y) + -13 * var(--kp-fp)), 46.25% calc(var(--kp-fiche-y) + -11 * var(--kp-fp)), 47.5% calc(var(--kp-fiche-y) + -11 * var(--kp-fp)), 48.75% calc(var(--kp-fiche-y) + -10 * var(--kp-fp)), 50% calc(var(--kp-fiche-y) + -11 * var(--kp-fp)), 51.25% calc(var(--kp-fiche-y) + -11 * var(--kp-fp)), 52.5% calc(var(--kp-fiche-y) + -10 * var(--kp-fp)), 53.75% calc(var(--kp-fiche-y) + -12 * var(--kp-fp)), 55% calc(var(--kp-fiche-y) + -9 * var(--kp-fp)), 56.25% calc(var(--kp-fiche-y) + -11 * var(--kp-fp)), 57.5% calc(var(--kp-fiche-y) + -9 * var(--kp-fp)), 58.75% calc(var(--kp-fiche-y) + -12 * var(--kp-fp)), 60% calc(var(--kp-fiche-y) + -8 * var(--kp-fp)), 61.25% calc(var(--kp-fiche-y) + -7 * var(--kp-fp)), 62.5% calc(var(--kp-fiche-y) + -10 * var(--kp-fp)), 63.75% calc(var(--kp-fiche-y) + -7 * var(--kp-fp)), 65% calc(var(--kp-fiche-y) + -1 * var(--kp-fp)), 66.25% calc(var(--kp-fiche-y) + -2 * var(--kp-fp)), 67.5% calc(var(--kp-fiche-y) + 1 * var(--kp-fp)), 68.75% calc(var(--kp-fiche-y) + -2 * var(--kp-fp)), 70% calc(var(--kp-fiche-y) + -5 * var(--kp-fp)), 71.25% calc(var(--kp-fiche-y) + -3 * var(--kp-fp)), 72.5% calc(var(--kp-fiche-y) + -3 * var(--kp-fp)), 73.75% calc(var(--kp-fiche-y) + -8 * var(--kp-fp)), 75% calc(var(--kp-fiche-y) + -10 * var(--kp-fp)), 76.25% calc(var(--kp-fiche-y) + -9 * var(--kp-fp)), 77.5% calc(var(--kp-fiche-y) + -5 * var(--kp-fp)), 78.75% calc(var(--kp-fiche-y) + -5 * var(--kp-fp)), 80% calc(var(--kp-fiche-y) + -8 * var(--kp-fp)), 81.25% calc(var(--kp-fiche-y) + -7 * var(--kp-fp)), 82.5% calc(var(--kp-fiche-y) + -7 * var(--kp-fp)), 83.75% calc(var(--kp-fiche-y) + -7 * var(--kp-fp)), 85% calc(var(--kp-fiche-y) + -4 * var(--kp-fp)), 86.25% calc(var(--kp-fiche-y) + -9 * var(--kp-fp)), 87.5% calc(var(--kp-fiche-y) + -9 * var(--kp-fp)), 88.75% calc(var(--kp-fiche-y) + -12 * var(--kp-fp)), 90% calc(var(--kp-fiche-y) + -15 * var(--kp-fp)), 91.25% calc(var(--kp-fiche-y) + -13 * var(--kp-fp)), 92.5% calc(var(--kp-fiche-y) + -17 * var(--kp-fp)), 93.75% calc(var(--kp-fiche-y) + -14 * var(--kp-fp)), 95% calc(var(--kp-fiche-y) + -17 * var(--kp-fp)), 96.25% calc(var(--kp-fiche-y) + -14 * var(--kp-fp)), 97.5% calc(var(--kp-fiche-y) + -14 * var(--kp-fp)), 98.75% calc(var(--kp-fiche-y) + -13 * var(--kp-fp)), 100% calc(var(--kp-fiche-y) + -8 * var(--kp-fp)), 112% calc(var(--kp-fiche-y) + -8 * var(--kp-fp)), 112% 140%, -12% 140%);
+	animation: kp-fiche-ferme .7s ease-in both;            /* fermée : la déchirure est redescendue, la feuille effacée */
+}
+.kp-fiche:popover-open .kp-fiche__feuille { animation: kp-fiche-arrache 1.3s linear both; }
+
+/* Son papier : les petits carreaux bleus, la marge rouge à gauche ; son bas arraché (le filtre kp-fiche-dechire : irrégulier, la frange
+   blanche des fibres, le grain), ses côtés droits (coupés au bord de la feuille) */
+.kp-fiche__feuille::before {
+	position: absolute;
+	inset: -12px;                                          /* plus grande que l'écart du filtre (9px) : le bas arraché mord dedans, le haut et les côtés restent pleins */
+	z-index: -1;
+	content: "";
+	background:
+		linear-gradient(90deg, transparent calc(12px + 44 * var(--kp-fp)), var(--kp-fiche-rouge) calc(12px + 44 * var(--kp-fp)) calc(12px + 46 * var(--kp-fp)), transparent calc(12px + 46 * var(--kp-fp))),   /* la marge (à 44 points du bord de la feuille) */
+		repeating-linear-gradient(transparent 0 calc(var(--kp-fiche-carre) - 1px), var(--kp-fiche-carreau) calc(var(--kp-fiche-carre) - 1px) var(--kp-fiche-carre)),
+		repeating-linear-gradient(90deg, transparent 0 calc(var(--kp-fiche-carre) - 1px), var(--kp-fiche-carreau) calc(var(--kp-fiche-carre) - 1px) var(--kp-fiche-carre)),
+		var(--kp-fiche-papier);
+	filter: url("#kp-fiche-dechire");
+	clip-path: polygon(12px 12px, calc(100% - 12px) 12px, calc(100% - 12px) calc(100% + 12px), 12px calc(100% + 12px));   /* le haut et les côtés au bord de la feuille ; le bas arraché, gardé */
+}
+
+/* La bande de fibres : du papier blanc arraché, dents en haut (le bord) et
+   en bas (dans les carreaux) ; elle suit la déchirure et finit en haut de
+   la feuille */
+.kp-fiche__dechirure {
+	position: absolute;
+	z-index: 1;
+	top: calc(var(--kp-fiche-y) - 18 * var(--kp-fp));
+	left: 0;
+	width: 100%;
+	height: calc(44 * var(--kp-fp));
+	background:
+		repeating-linear-gradient(87deg, rgba(200, 205, 215, .35) 0 1px, transparent 1px calc(5 * var(--kp-fp))),   /* les fibres */
+		var(--kp-fiche-fibre);
+	clip-path: polygon(0% calc(11 * var(--kp-fp)), 1.25% calc(13 * var(--kp-fp)), 2.5% calc(16 * var(--kp-fp)), 3.75% calc(13 * var(--kp-fp)), 5% calc(12 * var(--kp-fp)), 6.25% calc(12 * var(--kp-fp)), 7.5% calc(9 * var(--kp-fp)), 8.75% calc(10 * var(--kp-fp)), 10% calc(11 * var(--kp-fp)), 11.25% calc(13 * var(--kp-fp)), 12.5% calc(10 * var(--kp-fp)), 13.75% calc(13 * var(--kp-fp)), 15% calc(13 * var(--kp-fp)), 16.25% calc(18 * var(--kp-fp)), 17.5% calc(18 * var(--kp-fp)), 18.75% calc(14 * var(--kp-fp)), 20% calc(18 * var(--kp-fp)), 21.25% calc(16 * var(--kp-fp)), 22.5% calc(13 * var(--kp-fp)), 23.75% calc(11 * var(--kp-fp)), 25% calc(6 * var(--kp-fp)), 26.25% calc(4 * var(--kp-fp)), 27.5% calc(7 * var(--kp-fp)), 28.75% calc(5 * var(--kp-fp)), 30% calc(6 * var(--kp-fp)), 31.25% calc(7 * var(--kp-fp)), 32.5% calc(6 * var(--kp-fp)), 33.75% calc(9 * var(--kp-fp)), 35% calc(8 * var(--kp-fp)), 36.25% calc(10 * var(--kp-fp)), 37.5% calc(6 * var(--kp-fp)), 38.75% calc(5 * var(--kp-fp)), 40% calc(3 * var(--kp-fp)), 41.25% calc(3 * var(--kp-fp)), 42.5% calc(1 * var(--kp-fp)), 43.75% 0, 45% calc(5 * var(--kp-fp)), 46.25% calc(7 * var(--kp-fp)), 47.5% calc(7 * var(--kp-fp)), 48.75% calc(8 * var(--kp-fp)), 50% calc(7 * var(--kp-fp)), 51.25% calc(7 * var(--kp-fp)), 52.5% calc(8 * var(--kp-fp)), 53.75% calc(6 * var(--kp-fp)), 55% calc(9 * var(--kp-fp)), 56.25% calc(7 * var(--kp-fp)), 57.5% calc(9 * var(--kp-fp)), 58.75% calc(6 * var(--kp-fp)), 60% calc(10 * var(--kp-fp)), 61.25% calc(11 * var(--kp-fp)), 62.5% calc(8 * var(--kp-fp)), 63.75% calc(11 * var(--kp-fp)), 65% calc(17 * var(--kp-fp)), 66.25% calc(16 * var(--kp-fp)), 67.5% calc(19 * var(--kp-fp)), 68.75% calc(16 * var(--kp-fp)), 70% calc(13 * var(--kp-fp)), 71.25% calc(15 * var(--kp-fp)), 72.5% calc(15 * var(--kp-fp)), 73.75% calc(10 * var(--kp-fp)), 75% calc(8 * var(--kp-fp)), 76.25% calc(9 * var(--kp-fp)), 77.5% calc(13 * var(--kp-fp)), 78.75% calc(13 * var(--kp-fp)), 80% calc(10 * var(--kp-fp)), 81.25% calc(11 * var(--kp-fp)), 82.5% calc(11 * var(--kp-fp)), 83.75% calc(11 * var(--kp-fp)), 85% calc(14 * var(--kp-fp)), 86.25% calc(9 * var(--kp-fp)), 87.5% calc(9 * var(--kp-fp)), 88.75% calc(6 * var(--kp-fp)), 90% calc(3 * var(--kp-fp)), 91.25% calc(5 * var(--kp-fp)), 92.5% calc(1 * var(--kp-fp)), 93.75% calc(4 * var(--kp-fp)), 95% calc(1 * var(--kp-fp)), 96.25% calc(4 * var(--kp-fp)), 97.5% calc(4 * var(--kp-fp)), 98.75% calc(5 * var(--kp-fp)), 100% calc(10 * var(--kp-fp)), 100% calc(33 * var(--kp-fp)), 98.75% calc(35 * var(--kp-fp)), 97.5% calc(33 * var(--kp-fp)), 96.25% calc(37 * var(--kp-fp)), 95% calc(29 * var(--kp-fp)), 93.75% calc(30 * var(--kp-fp)), 92.5% calc(28 * var(--kp-fp)), 91.25% calc(35 * var(--kp-fp)), 90% calc(35 * var(--kp-fp)), 88.75% calc(34 * var(--kp-fp)), 87.5% calc(31 * var(--kp-fp)), 86.25% calc(30 * var(--kp-fp)), 85% calc(31 * var(--kp-fp)), 83.75% calc(29 * var(--kp-fp)), 82.5% calc(30 * var(--kp-fp)), 81.25% calc(35 * var(--kp-fp)), 80% calc(38 * var(--kp-fp)), 78.75% calc(35 * var(--kp-fp)), 77.5% calc(37 * var(--kp-fp)), 76.25% calc(40 * var(--kp-fp)), 75% calc(41 * var(--kp-fp)), 73.75% calc(39 * var(--kp-fp)), 72.5% calc(41 * var(--kp-fp)), 71.25% calc(44 * var(--kp-fp)), 70% calc(43 * var(--kp-fp)), 68.75% calc(37 * var(--kp-fp)), 67.5% calc(43 * var(--kp-fp)), 66.25% calc(40 * var(--kp-fp)), 65% calc(38 * var(--kp-fp)), 63.75% calc(40 * var(--kp-fp)), 62.5% calc(43 * var(--kp-fp)), 61.25% calc(43 * var(--kp-fp)), 60% calc(37 * var(--kp-fp)), 58.75% calc(41 * var(--kp-fp)), 57.5% calc(39 * var(--kp-fp)), 56.25% calc(36 * var(--kp-fp)), 55% calc(34 * var(--kp-fp)), 53.75% calc(37 * var(--kp-fp)), 52.5% calc(33 * var(--kp-fp)), 51.25% calc(36 * var(--kp-fp)), 50% calc(29 * var(--kp-fp)), 48.75% calc(36 * var(--kp-fp)), 47.5% calc(35 * var(--kp-fp)), 46.25% calc(32 * var(--kp-fp)), 45% calc(30 * var(--kp-fp)), 43.75% calc(28 * var(--kp-fp)), 42.5% calc(27 * var(--kp-fp)), 41.25% calc(34 * var(--kp-fp)), 40% calc(28 * var(--kp-fp)), 38.75% calc(30 * var(--kp-fp)), 37.5% calc(35 * var(--kp-fp)), 36.25% calc(35 * var(--kp-fp)), 35% calc(31 * var(--kp-fp)), 33.75% calc(31 * var(--kp-fp)), 32.5% calc(38 * var(--kp-fp)), 31.25% calc(39 * var(--kp-fp)), 30% calc(34 * var(--kp-fp)), 28.75% calc(37 * var(--kp-fp)), 27.5% calc(39 * var(--kp-fp)), 26.25% calc(36 * var(--kp-fp)), 25% calc(40 * var(--kp-fp)), 23.75% calc(41 * var(--kp-fp)), 22.5% calc(40 * var(--kp-fp)), 21.25% calc(43 * var(--kp-fp)), 20% calc(40 * var(--kp-fp)), 18.75% calc(44 * var(--kp-fp)), 17.5% calc(44 * var(--kp-fp)), 16.25% calc(42 * var(--kp-fp)), 15% calc(41 * var(--kp-fp)), 13.75% calc(37 * var(--kp-fp)), 12.5% calc(41 * var(--kp-fp)), 11.25% calc(40 * var(--kp-fp)), 10% calc(33 * var(--kp-fp)), 8.75% calc(39 * var(--kp-fp)), 7.5% calc(34 * var(--kp-fp)), 6.25% calc(32 * var(--kp-fp)), 5% calc(35 * var(--kp-fp)), 3.75% calc(35 * var(--kp-fp)), 2.5% calc(29 * var(--kp-fp)), 1.25% calc(33 * var(--kp-fp)), 0% calc(29 * var(--kp-fp)));
+	pointer-events: none;
+}
+
+/* L'ouverture : la déchirure part du bas et monte par à-coups, puis se
+   pose en haut */
+@keyframes kp-fiche-arrache {
+	0%, 12% { --kp-fiche-y: 100%; rotate: 1.5deg; animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
+	34%     { --kp-fiche-y: 70%; animation-timing-function: ease-in; }
+	42%     { --kp-fiche-y: 65%; rotate: .4deg; animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
+	64%     { --kp-fiche-y: 28%; animation-timing-function: ease-in; }
+	72%     { --kp-fiche-y: 23%; rotate: -.5deg; animation-timing-function: cubic-bezier(.2, .6, .3, 1); }
+	100%    { --kp-fiche-y: 0%; rotate: -.8deg; }
+}
+/* La fermeture : la déchirure redescend d'un coup, puis la feuille s'efface */
+@keyframes kp-fiche-ferme {
+	0%   { --kp-fiche-y: 0%; opacity: 1; rotate: -.8deg; }
+	75%  { --kp-fiche-y: 100%; opacity: 1; }
+	100% { --kp-fiche-y: 100%; opacity: 0; }
+}
+
+/* La croix au feutre noir, en haut à droite : d'un trait fin, un peu
+   tordue (celle du mot à STABILO) */
+.kp-fiche__fermer {
+	position: absolute;
+	z-index: 2;
+	top: calc(30 * var(--kp-fp));
+	right: calc(14 * var(--kp-fp));
+	width: calc(36.5 * var(--kp-fp));                      /* une zone de clic confortable… */
+	height: calc(36.5 * var(--kp-fp));
+	padding: calc(10 * var(--kp-fp));                      /* …autour d'une croix de 16,5 points : la taille de celle du mot à STABILO */
+	border: 0;
+	background: none;
+	transition: rotate .2s ease;
+}
+.kp-fiche__fermer svg {
+	display: block;
+	width: 100%;
+	height: 100%;
+	fill: none;
+	stroke: var(--kp-fiche-encre);
+	stroke-width: 1.8;                                     /* le même trait fin que la croix du mot à STABILO */
+	stroke-linecap: round;
+	rotate: -6deg;
+}
+.kp-fiche__fermer path {                                   /* à l'ouverture, une fois la feuille arrachée, elle se griffonne trait par trait */
+	stroke-dasharray: 1;
+	animation: kp-fiche-trait .25s ease 1.3s both;
+}
+.kp-fiche__fermer path + path { animation-delay: 1.5s; }  /* le 2e trait après le 1er */
+@keyframes kp-fiche-trait {
+	from { stroke-dashoffset: 1; }
+	to   { stroke-dashoffset: 0; }
+}
+.kp-fiche__fermer:hover { rotate: 8deg; }
+.kp-fiche__fermer:focus-visible { outline: calc(3 * var(--kp-fp)) dashed var(--kp-fiche-encre); outline-offset: 2px; }
+
+/* La photo, à gauche, posée sur son ombre */
+.kp-fiche__photo {
+	display: block;
+	width: 100%;
+	height: calc(340 * var(--kp-fp));
+	object-fit: contain;
+	filter: drop-shadow(calc(4 * var(--kp-fp)) calc(8 * var(--kp-fp)) 0 rgba(0, 0, 0, .18));
+}
+
+/* Le texte, à droite : le nom et le numéro tapés à la machine, libellés en
+   rouge ; la description au stylo bille, sur les lignes du cahier */
+.kp-fiche__texte {
+	margin: 0;
+	font-family: var(--kp-fiche-machine);
+	font-size: calc(19 * var(--kp-fp));
+	line-height: var(--kp-fiche-interligne);
+	text-transform: uppercase;
+}
+.kp-fiche__ligne { margin: 0; }
+.kp-fiche__ligne dt,
+.kp-fiche__ligne dd { display: inline; margin: 0; }
+.kp-fiche__ligne dt { color: var(--kp-fiche-rouge); }
+.kp-fiche__ligne dt::after { content: " : "; }
+.kp-fiche__ligne--description { margin-top: var(--kp-fiche-interligne); }
+.kp-fiche__ligne--description dt { display: block; }
+.kp-fiche__ligne--description dd {                         /* au stylo bille, une ligne d'écriture par ligne du cahier */
+	display: block;
+	font-family: "Caveat", cursive;
+	font-size: calc(27 * var(--kp-fp));
+	font-weight: 600;
+	text-transform: none;
+	color: var(--kp-fiche-stylo);
+}
+.kp-fiche__note {                                          /* une précision en petit, sous la valeur */
+	display: block;
+	font-size: calc(12 * var(--kp-fp));
+	text-transform: none;
+	opacity: .75;
+}
+.kp-fiche__corrige {                                       /* le nom d'un prisonnier : corrigé au blanco, « ??? » réécrit dessus */
+	display: inline-block;
+	padding: 0 calc(18 * var(--kp-fp));
+	border-radius: calc(6 * var(--kp-fp)) calc(3 * var(--kp-fp)) calc(7 * var(--kp-fp)) calc(4 * var(--kp-fp));
+	background: var(--kp-fiche-blanco);
+	box-shadow: 0 1px 0 rgba(80, 60, 20, .35), inset 0 -2px 0 rgba(0, 0, 0, .06);
+	font-family: "Caveat", cursive;
+	font-size: 1.35em;
+	font-weight: 600;
+	color: var(--kp-fiche-stylo);
+	rotate: -2deg;
+}
+
+@media (max-width: 719px) {
+	.kp-fiche { --kp-fp: 1px; width: calc(100% - 32px); overflow-y: auto; }   /* téléphone : à sa taille, en une colonne qui défile */
+	.kp-fiche__feuille {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 16px;
+		min-height: 0;
+		padding: 64px 20px 32px 60px;
+	}
+	.kp-fiche__photo { justify-self: center; width: min(240px, 80%); height: 240px; }
+	.kp-fiche__texte { font-size: 15px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.kp-fiche__fermer path,
+	.kp-fiche__feuille,
+	.kp-fiche:popover-open .kp-fiche__feuille { animation: none; }
+	.kp-fiche,
+	.kp-fiche::backdrop,
+	.kp-fiche:popover-open::backdrop,
+	.kp-fiche__fermer { transition: none; }
+}

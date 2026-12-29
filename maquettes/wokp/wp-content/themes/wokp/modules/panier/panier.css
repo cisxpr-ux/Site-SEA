@@ -1,78 +1,85 @@
 /**
- * WoKp — Module panier : les lignes, le panier vide, le pied.
+ * WoKp — Module panier : le ticket de caisse, ses lignes, son total, le vide.
  */
 
 .kp-panier__erreur { color: var(--kp-rouge); font-weight: 700; }
-.kp-panier__erreur:not(:empty) { margin-bottom: 12px; }
+.kp-panier__erreur:not(:empty) { margin-bottom: 16px; }
 
-.kp-panier__vide {
-	display: grid;
-	gap: 14px;
-	margin: auto;
-	justify-items: center;
-	text-align: center;
+/* Le ticket : le papier est découpé en dents en haut et en bas, son
+   épaisseur (un aplat décalé) suit la découpe. */
+.kp-panier__ticket { filter: drop-shadow(5px 6px 0 rgba(27, 29, 33, .34)); }
+
+.kp-panier__papier {
+	--dent: 9px;
+	padding: 34px 20px 32px;
+	background: linear-gradient(90deg, rgba(27, 29, 33, .05), transparent 12% 88%, rgba(27, 29, 33, .05)), var(--kp-blanc);
+	-webkit-mask:
+		conic-gradient(from 135deg at 50% 0, #000 90deg, transparent 0) 50% 0 / calc(2 * var(--dent)) var(--dent) repeat-x,
+		conic-gradient(from -45deg at 50% 100%, #000 90deg, transparent 0) 50% 100% / calc(2 * var(--dent)) var(--dent) repeat-x,
+		linear-gradient(#000 0 0) 0 50% / 100% calc(100% - 2 * var(--dent) + 1px) no-repeat;
+	        mask:
+		conic-gradient(from 135deg at 50% 0, #000 90deg, transparent 0) 50% 0 / calc(2 * var(--dent)) var(--dent) repeat-x,
+		conic-gradient(from -45deg at 50% 100%, #000 90deg, transparent 0) 50% 100% / calc(2 * var(--dent)) var(--dent) repeat-x,
+		linear-gradient(#000 0 0) 0 50% / 100% calc(100% - 2 * var(--dent) + 1px) no-repeat;
 }
 
-.kp-panier__vide[hidden] { display: none; }
-.kp-panier__vide img { height: 210px; width: auto; }
-.kp-panier__lignes { display: grid; gap: 12px; align-content: start; flex: 1; }
-.kp-panier__lignes:empty { display: none; }
+.kp-panier__entete,
+.kp-panier__merci { text-align: center; white-space: nowrap; }
+.kp-panier__entete { padding-bottom: 16px; border-bottom: 2px dashed var(--kp-trait); }
+.kp-panier__merci { padding-top: 16px; border-top: 2px dashed var(--kp-trait); color: var(--kp-doux); font-size: 13px; }
 
+/* Une ligne : la photo, le nom et sa croix, le format, la quantité et le prix */
 .kp-panier__ligne {
 	display: grid;
-	grid-template-columns: 92px minmax(0, 1fr) auto;
+	grid-template-columns: 74px minmax(0, 1fr) auto;
 	gap: 4px 14px;
-	padding: 8px 14px 8px 8px;
-	border-radius: var(--kp-r2);
-	background: var(--kp-papier);
+	padding: 16px 0;
 	transition: opacity .2s;
 }
 
+.kp-panier__ligne + .kp-panier__ligne { border-top: 2px dashed var(--kp-trait); }
 .kp-panier__ligne[aria-busy="true"] { opacity: .5; }
-
-.kp-panier__ligne > img {
-	grid-row: 1 / 4;
-	width: 92px;
-	aspect-ratio: 1;
-	object-fit: cover;
-	border-radius: var(--kp-r3);
-}
-
-.kp-panier__nom { padding-top: 4px; font: 400 15px/1.2 "Ultra", serif; text-transform: uppercase; }
-.kp-panier__format { grid-column: 2; color: var(--kp-doux); font-size: 14px; }
-.kp-panier__retirer { padding: 4px; margin: 0 -6px 0 0; justify-self: end; }
+.kp-panier__photo { grid-row: 1 / 4; }
+.kp-panier__photo > * { width: 74px; height: 74px; object-fit: cover; }
+.kp-panier__nom { overflow: hidden; font-size: 17px; text-overflow: ellipsis; text-transform: uppercase; white-space: nowrap; }
+.kp-panier__format { grid-column: 2; min-height: 1.4em; color: var(--kp-doux); font-size: 14px; }
+.kp-panier__retirer { justify-self: end; padding: 6px; margin: -6px; }
 .kp-panier__retirer .kp-icone { width: 18px; height: 18px; }
 
 .kp-panier__nombre {
 	grid-column: 2;
 	display: inline-grid;
-	grid-template-columns: 32px 24px 32px;
+	grid-template-columns: 30px 28px 30px;
 	align-items: center;
 	justify-self: start;
 	height: 32px;
-	border-radius: 16px;
-	background: var(--kp-blanc);
+	border: 2px solid var(--kp-encre);
+	border-radius: 9px 3px 7px 4px;
 	text-align: center;
-	font-weight: 700;
 }
 
 .kp-panier__nombre button { display: grid; place-items: center; height: 100%; }
 .kp-panier__nombre .kp-icone { width: 14px; height: 14px; }
-.kp-panier__prix { align-self: end; padding-bottom: 4px; font-weight: 700; }
+.kp-panier__prix { align-self: end; padding-bottom: 5px; font-size: 17px; }
 
-.kp-panier__pied {
-	position: sticky;
-	bottom: -22px;
-	margin: 20px -22px -22px;
-	padding: 16px 22px 22px;
-	background: var(--kp-blanc);
-}
-
-.kp-panier__pied dl {
+.kp-panier__total {
 	display: flex;
+	align-items: center;
 	justify-content: space-between;
+	padding: 18px 0;
+	border-top: 2px dashed var(--kp-trait);
 	font-size: 20px;
-	font-weight: 700;
+	text-transform: uppercase;
 }
 
-.kp-panier__pied p { margin-bottom: 14px; color: var(--kp-doux); font-size: 14px; }
+.kp-panier__total[hidden] { display: none; }
+.kp-panier__total dd { border-width: 3px; font-size: 24px; }
+
+.kp-panier__pied { display: grid; gap: 14px; margin-top: 28px; text-align: center; }
+.kp-panier__pied[hidden] { display: none; }
+
+/* Vide */
+.kp-panier__vide { display: grid; justify-items: center; gap: 20px; padding: 26px 0 32px; text-align: center; }
+.kp-panier__vide[hidden] { display: none; }
+.kp-panier__croix { width: 170px; rotate: -2deg; }
+.kp-panier__croix > .kp-croix { height: auto; aspect-ratio: 1; }

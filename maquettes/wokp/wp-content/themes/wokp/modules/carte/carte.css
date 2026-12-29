@@ -1,61 +1,44 @@
 /**
- * WoKp — Module carte : la carte d'un produit. Toute la carte mène au
- * produit (le lien du nom la couvre) ; le « + » passe par-dessus.
+ * WoKp — Module carte : ce que porte l'étiquette (.kp-etiquette, page.css).
+ * Toute la carte mène au produit (le lien du nom la couvre) ; le « + » passe
+ * par-dessus.
  */
 
-.kp-carte[hidden] { display: none; }
-
 .kp-carte {
-	position: relative;
 	display: grid;
 	grid-template-columns: minmax(0, 1fr) auto;
-	align-items: baseline;
-	gap: 14px 12px;
+	align-items: center;
+	gap: 12px 10px;
 }
 
-.kp-carte__image { position: relative; grid-column: 1 / -1; }
-
-.kp-carte__image img {
-	width: 100%;
-	aspect-ratio: 1;
-	object-fit: cover;
-	border-radius: var(--kp-r2);
-	background: var(--kp-papier);
-}
+.kp-carte[hidden] { display: none; }
+.kp-carte__image { grid-column: 1 / -1; }
+.kp-carte__image img,
+.kp-carte__image .kp-croix { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; }
 
 .kp-carte__plus {
 	position: absolute;
-	top: 10px;
-	right: 10px;
-	z-index: 1;
+	top: 0;
+	right: 0;
+	z-index: 2;
 	display: grid;
 	place-items: center;
 	width: 42px;
 	height: 42px;
-	border-radius: var(--kp-r3);
-	background: var(--kp-blanc);
-	transition: scale .15s;
+	border: 3px solid var(--kp-encre);
+	border-radius: 0 0 0 14px;
+	background: var(--kp-jaune);
 }
 
-.kp-carte__plus:active { scale: .92; }
-
-.kp-carte__nom {
-	font: 400 clamp(14px, 1.3vw, 18px)/1.2 "Ultra", serif;
-	text-transform: uppercase;
-	overflow: hidden;
-	text-overflow: ellipsis;
-	white-space: nowrap;
-}
-
-.kp-carte__nom a::after { content: ""; position: absolute; inset: 0; border-radius: var(--kp-r2); }
+.kp-carte__plus:active .kp-icone { scale: .8; }
+.kp-carte__nom { overflow: hidden; font: 400 19px/1.3 "Permanent Marker", cursive; text-overflow: ellipsis; white-space: nowrap; }
+.kp-carte__nom a::after { content: ""; position: absolute; inset: 0; }
 .kp-carte__nom a:focus-visible { outline: none; }
-.kp-carte__nom a:focus-visible::after { outline: 2px solid var(--kp-encre); outline-offset: 3px; }
-
-.kp-carte__prix { font-weight: 700; white-space: nowrap; }
+.kp-carte__nom a:focus-visible::after { outline: 3px dashed var(--kp-encre); outline-offset: 4px; }
 
 @media (max-width: 560px) {
-	.kp-carte { grid-template-columns: minmax(0, 1fr); gap: 4px; }
-	.kp-carte__image { margin-bottom: 6px; }
-	.kp-carte__plus { top: 8px; right: 8px; width: 36px; height: 36px; }
-	.kp-carte__prix { justify-self: end; }
+	.kp-carte { padding: 18px 10px 12px; gap: 8px; }
+	.kp-carte__nom { font-size: 16px; }
+	.kp-carte__prix { padding-inline: 6px; font-size: 13px; letter-spacing: 0; }
+	.kp-carte__plus { width: 36px; height: 36px; }
 }

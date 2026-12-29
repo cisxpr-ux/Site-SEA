@@ -1,0 +1,216 @@
+/**
+ * WoKp — Module album : le classeur, ses onglets, ses planches, ses vignettes.
+ * Tout suit la largeur de l'album (@container), pas celle de l'écran.
+ * --pages, sur le classeur, dit à album.js combien de planches sont ouvertes.
+ */
+
+.kp-album-page { padding-block: clamp(36px, 4vw, 60px) var(--kp-air); }
+.kp-album { container-type: inline-size; margin-top: 26px; }
+
+.kp-album__tete { display: flex; align-items: center; gap: 14px 22px; }
+.kp-album__tete .kp-feutre { font-size: clamp(16px, 1.6vw, 21px); }
+.kp-album__total { font-size: 19px; }
+.kp-album__guide { display: flex; gap: 14px; margin-left: auto; }
+
+/* Les onglets : celui d'une planche ouverte dépasse */
+.kp-album__onglets { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); align-items: end; gap: 10px; margin: 26px 26px 0; }
+
+.kp-album__onglets button {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	height: 44px;
+	padding: 0 8px;
+	border: 3px solid var(--kp-encre);
+	border-bottom: 0;
+	border-radius: 14px 6px 0 0;
+	background: var(--teinte);
+	font: 400 14px/1 "Permanent Marker", cursive;
+	white-space: nowrap;
+	transition: height .2s cubic-bezier(.2, .9, .2, 1);
+}
+
+.kp-album__onglets button:nth-child(even) { border-radius: 6px 14px 0 0; }
+.kp-album__onglets [aria-current] { height: 60px; }
+.kp-album__onglets img { width: 30px; height: auto; }
+
+/* Le classeur : la couverture de carton, les planches, les anneaux */
+.kp-album__livre {
+	--pages: 2;
+	position: relative;
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 14px;
+	padding: 18px;
+	border: 4px solid var(--kp-encre);
+	border-radius: 20px 10px 18px 12px;
+	box-shadow: 8px 8px 0 var(--kp-encre);
+	perspective: 2200px;
+}
+
+.kp-album__livre::after {                                  /* quatre anneaux, au milieu */
+	content: "";
+	position: absolute;
+	top: 18px;
+	bottom: 18px;
+	left: calc(50% - 46px);
+	width: 92px;
+	background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 92 44' fill='none' stroke-linecap='round'%3E%3Cg fill='%231b1d21'%3E%3Ccircle cx='14' cy='26' r='9'/%3E%3Ccircle cx='78' cy='26' r='9'/%3E%3C/g%3E%3Cpath d='M14 25C22 8 70 8 78 25' stroke='%231b1d21' stroke-width='12'/%3E%3Cpath d='M14 25C22 8 70 8 78 25' stroke='%23aeb5bc' stroke-width='7'/%3E%3Cpath d='M20 18C32 10 60 10 72 18' stroke='%23f2f4f6' stroke-width='2'/%3E%3C/svg%3E") 0 0 / 92px 25%;
+	pointer-events: none;
+}
+
+/* Une planche */
+.kp-planche {
+	position: relative;
+	display: none;
+	grid-template-columns: minmax(0, 1fr);
+	align-content: start;
+	gap: 26px;
+	padding: 26px 58px 26px 30px;
+	border: 3px solid var(--kp-encre);
+	border-radius: 14px 4px 4px 12px;
+	background: var(--kp-jauni);
+}
+
+.kp-planche:nth-child(even) { padding: 26px 30px 26px 58px; border-radius: 4px 12px 14px 4px; }
+.kp-planche.est-la { display: grid; }
+.kp-planche.arrive-droite { transform-origin: 0 50%; animation: kp-feuille-droite .5s cubic-bezier(.3, .8, .3, 1); }
+.kp-planche.arrive-gauche { transform-origin: 100% 50%; animation: kp-feuille-gauche .5s cubic-bezier(.3, .8, .3, 1); }
+
+@keyframes kp-feuille-droite { from { transform: rotateY(-86deg); } }
+@keyframes kp-feuille-gauche { from { transform: rotateY(86deg); } }
+
+.kp-planche::before {                                      /* la trame imprimée, qui monte du bas */
+	content: "";
+	position: absolute;
+	inset: 40% 0 0;
+	border-radius: 0 0 10px 10px;
+	background: radial-gradient(circle, var(--teinte) 0 3.6px, transparent 4px) 0 0 / 13px 13px;
+	-webkit-mask: linear-gradient(transparent, #000);
+	        mask: linear-gradient(transparent, #000);
+}
+
+.kp-planche > * { position: relative; }
+.kp-planche__tete { display: flex; align-items: center; gap: 16px; }
+.kp-planche__pochon { width: 58px; height: auto; rotate: -6deg; }
+.kp-planche__tete .kp-tampon { margin-left: auto; font-size: 18px; }
+.kp-planche.est-pleine .kp-tampon { border-color: var(--kp-rouge); background: var(--kp-rouge); color: var(--kp-papier); }
+
+.kp-planche__places { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px 20px; }
+
+/* Une place : son cadre imprimé, et la vignette qu'on y colle */
+.kp-place { display: grid; gap: 10px; }
+
+.kp-place button {
+	position: relative;
+	display: block;
+	width: 100%;
+	aspect-ratio: 5 / 6;
+	border: 2px dashed var(--kp-doux);
+	border-radius: 12px 4px 10px 5px;
+	background: var(--kp-jauni);
+}
+
+.kp-place__vignette {
+	position: absolute;
+	inset: 0;
+	display: block;
+	padding: 7px;
+	opacity: .2;
+}
+
+.kp-place__vignette > * { width: 100%; height: 100%; object-fit: cover; }
+
+.kp-place__geste {
+	position: absolute;
+	right: 8px;
+	bottom: 8px;
+	padding: 5px 11px 4px;
+	border: 2px solid var(--kp-encre);
+	border-radius: 9px 3px 8px 4px;
+	background: var(--teinte);
+	font-size: 14px;
+	rotate: -3deg;
+}
+
+.kp-place [aria-pressed="true"] .kp-place__geste { visibility: hidden; }
+
+.kp-place [aria-pressed="true"] .kp-place__vignette {
+	inset: -5px;
+	border: 2px solid var(--kp-encre);
+	border-radius: 5px;
+	background: var(--teinte);
+	box-shadow: 4px 5px 0 rgba(27, 29, 33, .3);
+	opacity: 1;
+	rotate: var(--angle);
+}
+
+.kp-place [aria-pressed="true"] .kp-place__vignette::before {   /* son bout de scotch */
+	content: "";
+	position: absolute;
+	top: -14px;
+	left: 50%;
+	width: 74px;
+	height: 24px;
+	background: var(--kp-scotch);
+	clip-path: var(--kp-scotch-forme);
+	translate: -50% 0;
+	rotate: -4deg;
+}
+
+.kp-place:nth-child(3n) .kp-place__vignette::before { rotate: 7deg; }
+.kp-place .vient-coller .kp-place__vignette { animation: kp-coller .34s cubic-bezier(.2, 1.3, .4, 1); }
+
+@keyframes kp-coller {
+	from { opacity: 0; scale: 1.5; rotate: calc(var(--angle) * -2); }
+}
+
+.kp-place__nom { display: flex; align-items: center; gap: 8px; line-height: 1; white-space: nowrap; }
+
+.kp-place__nom .kp-machine {
+	display: grid;
+	place-items: center;
+	flex: none;
+	width: 24px;
+	height: 24px;
+	padding-top: 3px;
+	border-radius: 7px 3px 6px 4px;
+	background: var(--kp-encre);
+	color: var(--kp-papier);
+	font-size: 14px;
+	line-height: 1;
+}
+
+.kp-place__nom .kp-feutre { overflow: hidden; padding-block: 3px; font-size: 16px; line-height: 1; text-overflow: clip; }
+
+/* Moins de place : les noms des onglets s'en vont, sauf pour les lecteurs d'écran ; le pochon reste sur l'onglet */
+@container (max-width: 1080px) {
+	.kp-album__onglets span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+	.kp-planche__pochon { display: none; }
+	.kp-planche__tete .kp-titre { font-size: 18px; }
+	.kp-planche__places { gap: 18px 14px; }
+}
+
+/* Une seule planche, les anneaux à gauche */
+@container (max-width: 900px) {
+	.kp-album__tete { flex-wrap: wrap; }
+	.kp-album__tete .kp-feutre { width: 100%; }
+	.kp-album__onglets { gap: 5px; margin: 22px 12px 0; }
+	.kp-album__onglets button { padding: 0; border-width: 2px 2px 0; border-radius: 10px 4px 0 0; }
+	.kp-album__onglets img { width: 28px; }
+
+	.kp-album__livre { --pages: 1; grid-template-columns: minmax(0, 1fr); padding: 12px 10px 12px 26px; box-shadow: 5px 5px 0 var(--kp-encre); }
+	.kp-album__livre::after { left: -12px; width: 64px; background-size: 64px 25%; }
+
+	.kp-planche,
+	.kp-planche:nth-child(even) { gap: 20px; padding: 18px 14px 20px 34px; border-radius: 4px 12px 14px 4px; }
+	.kp-planche.est-la ~ .est-la { display: none; }        /* avant album.js, la page en ouvre deux */
+}
+
+@container (max-width: 560px) {
+	.kp-planche__tete { gap: 8px; }
+	.kp-planche__tete .kp-titre { font-size: min(14px, 6cqi - 7.8px); }
+	.kp-planche__tete .kp-tampon { padding-inline: 7px; font-size: 15px; }
+	.kp-planche__places { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 16px; }
+}

@@ -1,0 +1,224 @@
+/**
+ * WoKp — Module MEG (Minis Easter Games) : styles.
+ *
+ * La section MEG : le mur bleu derrière le rideau du header, son ouverture,
+ * et la caméra : la scène en panneaux, ses flèches et l'étoile blanche (les
+ * décors ont leur propre module). Utilise les réglages partagés du header :
+ * --kp-dents (hauteur des vagues), --kp-header-h, --kp-img-beton, .kp-vagues et la craie.
+ */
+
+:root {
+	--kp-meg-fond: url("../../assets/images/matieres/mur-bleu.webp");   /* fond du mur */
+	--kp-mur-max: 182px;                                   /* ouverture maximale du mur (130 x 1,4) */
+	--kp-mur-ouv: 0px;                                     /* ouverture actuelle (meg.js) */
+	--kp-mur-progres: 0;                                   /* 0 à 1 : jauge du rideau (header.css) */
+}
+
+/* Le mur : il monte très haut au-dessus de l'espace réservé, pour que même
+   en tirant fort on ne voie jamais le béton au-dessus. Il laisse dépasser
+   le socle de 3px en bas. */
+.kp-meg {
+	position: absolute;
+	left: 0;
+	right: 0;
+	top: -100vh;
+	height: calc(100% + 100vh);
+	clip-path: inset(0 0 -3px 0);
+	overflow-x: clip;                                      /* les décors qui dépassent n'élargissent pas la page */
+}
+
+/* Le fond bleu s'arrête 4px avant le bas : le béton des vagues le recouvre
+   déjà là, aucun pixel bleu ne passe sous le bord (pas de trait). La caméra
+   le recouvre de son propre fond. */
+.kp-meg::before {
+	content: "";
+	position: absolute;
+	inset: 0 0 4px 0;
+	background: #184a52 var(--kp-meg-fond) 50% 100vh / 500px 500px repeat;
+}
+
+/* Socle : bande de béton sous les vagues, qui dépasse de 3px sous l'espace
+   réservé. Le mur ouvert, tout descend sauf le béton de la page : le socle
+   recouvre la jonction. Texture calée sur celle de la page. */
+.kp-meg__socle {
+	position: absolute;
+	left: 0;
+	right: 0;
+	bottom: -3px;
+	height: 10px;
+	background: #cfcac2 var(--kp-img-beton) 0px calc(7px - var(--kp-header-h, 200px) - var(--kp-mur-ouv)) / 800px 800px repeat;
+}
+
+/* Vagues de béton du mur : elles restent fixes et leur
+   béton reste calé sur celui de la page. */
+.kp-meg__vagues {
+	--kp-vagues-x: 0px;
+	--kp-vagues-y: calc(var(--kp-dents) - var(--kp-header-h, 200px) - var(--kp-mur-ouv));
+}
+
+/* La caméra de la scène, dans la bande du mur. Placée en CSS seulement :
+   elle s'affiche avec la page, déjà en place, sans attendre meg.js.
+   --kp-meg-largeur : largeur d'un panneau, celle de la caméra (100cqw). */
+
+.kp-meg-camera {
+	--kp-meg-largeur: 100cqw;
+
+	position: absolute;
+	inset: 0;
+	overflow: hidden;
+	container-type: inline-size;                           /* référence des unités cqw */
+	touch-action: none;                                    /* au doigt : la caméra, pas le défilement */
+}
+html.kp-scene-ouverte .kp-meg-camera { visibility: hidden; } /* section Lost ouverte : il ne reste que le mur */
+
+/* Le plan de la scène : point d'origine au centre du panneau affiché, au
+   sol. --kp-meg-pp : numéro du panneau affiché (0 au départ), que meg.js fait
+   varier en douceur pour passer d'un panneau à l'autre. */
+.kp-meg-plan {
+	position: absolute;
+	left: calc(50% - var(--kp-meg-pp, 0) * var(--kp-meg-largeur));
+	top: 100%;
+	width: 0;
+	height: 0;
+}
+.kp-meg-panneau {                                             /* un panneau : son centre, au sol, à côté du précédent */
+	position: absolute;
+	left: calc(var(--kp-meg-panneau) * var(--kp-meg-largeur));
+	top: 0;
+}
+.kp-meg-zone-decor {                                          /* la zone de décors d'un panneau (module décors) : */
+	position: absolute;                                    /* toute sa largeur, origine à gauche, au sol ; */
+	left: calc(-.5 * var(--kp-meg-largeur));                  /* les décors y sont placés en % de cette largeur */
+	top: 0;
+	width: var(--kp-meg-largeur);
+	height: 0;
+}
+
+/* Les flèches (seulement s'il y a plusieurs panneaux, wokp_meg_render()),
+   cachées sur les bords de la bande, à mi-hauteur : un rond et une flèche
+   dessinés à main levée au gros feutre noir (wokp_fleche_traces(), header.php). Elles glissent depuis leur bord quand meg.js
+   les montre (est-visible). Dessinées vers la gauche : la droite est
+   retournée. */
+.kp-meg-fleche {
+	position: absolute;
+	z-index: 2;                                            /* devant le décor */
+	bottom: calc(var(--kp-mur-max) / 2);
+	width: 50px;
+	height: 50px;
+	padding: 0;
+	border: 0;
+	background: none;
+	opacity: 0;
+	pointer-events: none;
+	transition: opacity .2s ease, translate .25s cubic-bezier(.3, 1.4, .5, 1);
+}
+.kp-meg-fleche--gauche { left: 14px;  translate: -12px 50%; }
+.kp-meg-fleche--droite { right: 14px; translate: 12px 50%; scale: -1 1; }
+.kp-meg-fleche.est-visible {
+	opacity: 1;
+	pointer-events: auto;
+	translate: 0 50%;
+}
+.kp-meg-fleche svg {
+	display: block;
+	width: 100%;
+	height: 100%;
+	overflow: visible;
+	transition: scale .15s ease;
+}
+.kp-meg-fleche:hover svg  { scale: 1.08; }
+.kp-meg-fleche:active svg { scale: .94; }
+.kp-meg-fleche__trace {                                      /* rond et flèche au gros feutre noir */
+	fill: none;
+	stroke: #111;
+	stroke-width: 5.5px;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+
+/* ==========================================================================
+   Panneau 0 : titre (en px, au centre) et étoile blanche (en % de la largeur
+   du panneau, voir wokp_meg_scene())
+   ========================================================================== */
+
+/* Le titre « LA CABLLECTION » à la craie, au centre (.kp-craie__titre,
+   header.css) : lettres de 68px, ligne d'écriture à 6px du sol, le bas des
+   lettres dans les vagues. Dans le SVG, la ligne d'écriture est à 20 unités
+   du bas, d'où le calcul. */
+.kp-meg__titre {
+	--kp-titre-taille: 68px;
+	--kp-titre-sol: 6px;
+	position: absolute;
+	left: 0;
+	bottom: calc(var(--kp-titre-sol) - 20px);
+	width: 680px;
+	height: auto;
+	translate: -50% 0;
+	overflow: visible;
+	pointer-events: none;
+}
+
+.kp-meg__deco {
+	position: absolute;
+	display: block;
+	width: auto;
+	max-width: none;
+	pointer-events: none;
+	user-select: none;
+	clip-path: inset(2px);                                 /* bords des PNG : pas de trait aux zooms non entiers */
+}
+.kp-meg__deco[hidden] { display: none; }
+
+/* ==========================================================================
+   Ouverture progressive (meg.js) : la page (kp-page, module page : tout
+   ce qui défile, sous le header fixe) descend de --kp-mur-ouv
+   (kp-mur-actif) ; ce qui reste fixe à l'écran (header, indicateur de
+   défilement, fiches des Wokps) est en dehors et ne bouge pas. Et
+   la page ne défile plus tant que le mur est
+   ouvert ou s'ouvre (kp-mur-verrou ; pas pendant le rebond d'un refus, ni
+   à la fin d'une fermeture : meg.js retient alors la molette jusqu'à ce que
+   le mur soit posé). Le décalage n'est posé que pendant l'ouverture : au
+   repos, rien ne change.
+   ========================================================================== */
+
+html.kp-mur-verrou {
+	overflow: hidden;
+	overscroll-behavior: none;
+}
+html.kp-mur-actif .kp-page {
+	translate: 0 var(--kp-mur-ouv);                        /* la douceur vient de meg.js : image par image,
+	                                                         le béton et la page restent calés ensemble */
+}
+html.kp-mur-ferme .kp-page {
+	transition: translate .45s cubic-bezier(.3, 1.3, .5, 1);   /* fermeture d'un coup : petit rebond */
+}
+
+/* Écran plus large qu'un téléphone : la page ne rebondit pas tout en haut
+   (Safari, sur Mac ou tablette, la fait rebondir quand on tire : elle
+   descendait et montrait le mur sous le rideau). Le mur, lui, s'ouvre
+   toujours d'un geste (meg.js : la molette et le doigt sont lus même sans
+   rebond). */
+@media (min-width: 768px) {
+	html:has(.kp-meg) {
+		overscroll-behavior-y: none;
+	}
+}
+
+/* Téléphone (767px ou moins, comme meg.js) : le mur ne s'ouvre pas. Quand
+   le navigateur fait rebondir la page tout en haut (gros geste vers le
+   haut), la page descend un instant : sans le fond bleu ni la caméra, on
+   ne voit que du béton dessous, la collection reste cachée. Les vagues et
+   le socle restent : le bord du rideau ne change pas. */
+@media (max-width: 767px) {
+	.kp-meg::before,
+	.kp-meg-camera { visibility: hidden; }
+}
+
+@media (max-width: 640px) {
+	.kp-meg__titre { width: 440px; }                          /* mobile : titre plus petit */
+	.kp-meg__deco--grand-ecran { display: none; }             /* l'étoile blanche : pas sur téléphone */
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.kp-meg-fleche { transition: none; }
+}

@@ -16,6 +16,7 @@
 	const tiroir = document.getElementById( 'kp-panier' );
 	const lignes = tiroir.querySelector( '.kp-panier__lignes' );
 	const vide = tiroir.querySelector( '.kp-panier__vide' );
+	const total = tiroir.querySelector( '.kp-panier__total' );
 	const pied = tiroir.querySelector( '.kp-panier__pied' );
 	const erreur = tiroir.querySelector( '.kp-panier__erreur' );
 	const lecteur = new DOMParser();
@@ -78,8 +79,14 @@
 		);
 		const nom = el( 'a', 'kp-panier__nom', texte( a.name ) );
 		nom.href = a.permalink;
+		const photo = el( 'span', 'kp-panier__photo' );
+		if ( a.images[ 0 ] ) {
+			photo.append( Object.assign( new Image(), { src: a.images[ 0 ].thumbnail, alt: '' } ) );
+		} else {
+			photo.append( tiroir.querySelector( '.kp-panier__croix svg' ).cloneNode( true ) );   // pas encore de photo : la croix
+		}
 		li.append(
-			Object.assign( new Image(), { src: a.images[ 0 ]?.thumbnail || '', alt: '' } ),
+			photo,
 			nom,
 			bouton( 'kp-panier__retirer', textes.retirer, '<path d="M6 6l12 12M18 6L6 18"/>', changer( 'cart/remove-item', { key: a.key } ) ),
 			el( 'span', 'kp-panier__format', texte( a.variation.map( ( v ) => v.value ).join( ', ' ) ) ),
@@ -92,7 +99,7 @@
 	const dessiner = ( panier ) => {
 		lignes.replaceChildren( ...panier.items.map( ligne ) );
 		vide.hidden = panier.items.length > 0;
-		pied.hidden = ! panier.items.length;
+		total.hidden = pied.hidden = ! panier.items.length;
 		tiroir.querySelector( '[data-panier-total]' ).textContent = prix( panier.totals.total_items * 1 + panier.totals.total_items_tax * 1, panier.totals );
 		document.querySelectorAll( '[data-panier-nombre]' ).forEach( ( n ) => {
 			n.textContent = panier.items_count;

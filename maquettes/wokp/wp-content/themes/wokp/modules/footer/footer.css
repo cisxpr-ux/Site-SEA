@@ -1,35 +1,118 @@
 /**
- * WoKp — Module footer : fond d'encre, bord du haut en vagues.
+ * WoKp — Module footer : styles de la bande de chantier et de la feuille de
+ * papier calque. Balisage : footer.php.
  */
 
-.kp-pied {
-	display: grid;
-	grid-template-columns: minmax(0, 2.4fr) repeat(3, minmax(0, 1fr));
-	gap: 40px clamp(20px, 4vw, 60px);
-	margin-top: calc(-1 * var(--kp-vague));                 /* les vagues du dessus et du footer s'emboîtent */
-	padding: 76px var(--kp-cote) 100px;
-	background: var(--kp-encre);
-	color: var(--kp-blanc);
-	-webkit-mask:
-		url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 18' preserveAspectRatio='none'%3E%3Cpath d='M0 9C20 -3 40 -3 60 9S100 21 120 9V18H0Z'/%3E%3C/svg%3E") 0 0 / 120px var(--kp-vague) repeat-x,
-		linear-gradient(#000 0 0) 0 calc(var(--kp-vague) - 1px) / 100% 100% no-repeat;
-	        mask:
-		url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 18' preserveAspectRatio='none'%3E%3Cpath d='M0 9C20 -3 40 -3 60 9S100 21 120 9V18H0Z'/%3E%3C/svg%3E") 0 0 / 120px var(--kp-vague) repeat-x,
-		linear-gradient(#000 0 0) 0 calc(var(--kp-vague) - 1px) / 100% 100% no-repeat;
+.kp-footer {
+	--kp-footer-rouge: #d21f2c;                            /* rouge de la bande de chantier et de l'adresse */
+	--kp-footer-blanc: #f4f1ea;                            /* blanc cassé de la bande */
+	--kp-footer-encre: #1b1d21;                            /* noir du feutre et des contours */
+	position: relative;
+	z-index: 1;                                            /* la bande passe devant la section du dessus */
+	overflow-x: clip;                                      /* la bande penchée, plus large que l'écran, ne dépasse pas sur les côtés ; */
+	overflow-y: visible;                                   /* en haut, elle monte sur la section du dessus */
+	font-family: "Caveat", cursive;
+	color: var(--kp-footer-encre);
 }
 
-.kp-pied :focus-visible { outline-color: var(--kp-jaune); }
-.kp-pied__marque { max-width: 460px; }
-.kp-pied__marque .kp-feutre { font-size: clamp(17px, 1.5vw, 21px); }
-.kp-pied h2 { margin-bottom: 14px; font: 400 14px/1.2 "Ultra", serif; text-transform: uppercase; white-space: nowrap; }
-.kp-pied__marque h2 { margin-top: 26px; }
-.kp-pied li a { display: block; padding: 6px 0; }
-.kp-pied .kp-bouton { border-color: var(--kp-jaune); background: var(--kp-jaune); color: var(--kp-encre); }
+/* La bande de chantier : rayures en diagonale, blanc, noir, rouge, bords
+   sombres, un peu penchée, plus large que l'écran pour que ses bouts ne se
+   voient pas ; à cheval sur la limite : son milieu sur le bord du bas de la
+   section du dessus (K&D), là où commence le calque */
+.kp-footer__bande {
+	position: relative;
+	z-index: 1;                                            /* par-dessus le haut du calque */
+	width: 106%;
+	height: 58px;
+	margin: -29px -3%;                                     /* une demi-hauteur sur la section du dessus, une sur le calque */
+	rotate: -1.6deg;
+	background: repeating-linear-gradient(-45deg, var(--kp-footer-blanc) 0 22px, var(--kp-footer-encre) 22px 44px, var(--kp-footer-rouge) 44px 66px);
+	border-block: 3px solid var(--kp-footer-encre);
+	box-shadow: 0 6px 10px rgba(0, 0, 0, .3);
+}
 
-.kp-pied__bas { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 6px 28px; font-size: 14px; }
-.kp-pied__droits { flex-basis: 100%; color: #a7a29a; }
+/* La feuille de papier calque : blanche et translucide, le béton se devine
+   flou dessous, fines fibres en travers */
+.kp-footer__calque {
+	position: relative;
+	padding: 56px 24px 34px;                               /* en haut : la moitié de la bande, plus de l'air */
+	background:
+		repeating-linear-gradient(100deg, rgba(255, 255, 255, 0) 0 7px, rgba(255, 255, 255, .22) 7px 8px),
+		rgba(246, 248, 250, .74);
+	-webkit-backdrop-filter: blur(4px) saturate(.7);
+	        backdrop-filter: blur(4px) saturate(.7);
+	box-shadow: inset 0 1px 0 rgba(255, 255, 255, .8);
+}
+.kp-footer__contenu {
+	display: grid;
+	gap: 6px;
+	max-width: 1180px;
+	margin: 0 auto;
+}
 
-@media (max-width: 860px) {
-	.kp-pied { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 20px; }
-	.kp-pied__marque { grid-column: 1 / -1; }
+/* Le club, puis les liens */
+.kp-footer__haut {
+	display: grid;
+	grid-template-columns: minmax(0, 1.7fr) repeat(3, minmax(0, 1fr));
+	gap: 32px 40px;
+	margin-bottom: 26px;
+}
+.kp-footer__haut h2 {
+	margin: 0 0 8px;
+	font: 400 15px/1.3 "Ultra", Georgia, serif;
+	text-transform: uppercase;
+}
+.kp-footer__liens a { display: inline-block; padding: 3px 0; font-size: 22px; }
+
+/* Notre tampon, encre rouge posée de travers ; l'encre un peu inégale :
+   un grain de papier (bruit SVG) mange des points çà et là */
+.kp-footer__tampon {
+	justify-self: start;
+	width: 136px;
+	height: 136px;
+	margin: 0 0 8px;
+	rotate: -12deg;
+	color: var(--kp-footer-rouge);
+	opacity: .88;
+	-webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.4 1.9'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23g)'/%3E%3C/svg%3E") 0 0 / 100% 100%;
+	        mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.4 1.9'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23g)'/%3E%3C/svg%3E") 0 0 / 100% 100%;
+}
+.kp-footer__tampon-trait  { fill: none; stroke: currentColor; }
+.kp-footer__tampon-etoile { fill: currentColor; }
+.kp-footer__tampon-tour {
+	fill: currentColor;
+	font-family: "Ultra", Georgia, serif;
+	font-size: 9px;
+	letter-spacing: .02em;
+	text-transform: uppercase;
+}
+.kp-footer__tampon-milieu {
+	fill: currentColor;
+	font-family: "Ultra", Georgia, serif;
+	font-size: 18px;                                       /* de l'air entre les lettres et le petit cercle */
+}
+
+.kp-footer__texte {
+	margin: 0;
+	font-size: 22px;
+	line-height: 1.25;
+}
+
+/* L'adresse, un lien en rouge, soulignée au survol */
+.kp-footer__adresse {
+	color: var(--kp-footer-rouge);
+	text-decoration: none;
+	overflow-wrap: anywhere;                               /* une longue adresse passe à la ligne sur téléphone */
+}
+.kp-footer__adresse:hover,
+.kp-footer__adresse:focus-visible { text-decoration: underline; }
+
+/* Téléphone : bande et tampon plus petits, texte un peu plus petit */
+@media (max-width: 767px) {
+	.kp-footer__haut { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 20px; }
+	.kp-footer__club { grid-column: 1 / -1; }
+	.kp-footer__bande  { height: 46px; margin-block: -23px; }
+	.kp-footer__calque { padding: 46px 16px 28px; }
+	.kp-footer__tampon { width: 116px; height: 116px; }
+	.kp-footer__texte  { font-size: 19px; }
 }

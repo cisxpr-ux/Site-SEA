@@ -1,41 +1,133 @@
 /**
- * WoKp — Module article : la colonne, le contenu, la liste, l'avis de
- * recherche, les questions.
+ * WoKp — Module article : la feuille de bristol, les fiches de la liste,
+ * l'avis de recherche, le trait de feutre de ce qui n'est pas décidé. Les matières viennent du kit (page.css).
  */
 
-.kp-article { max-width: 1000px; margin: 0 auto; padding: clamp(28px, 4vw, 60px) var(--kp-cote) var(--kp-air); }
-.kp-article > .kp-titre { margin-bottom: 14px; }
-.kp-article__contenu { margin-top: 26px; font-size: 17px; }
-.kp-article__contenu > * + * { margin-top: 18px; }
-.kp-article__contenu > h2,
-.kp-article__contenu > h3 { margin-top: 40px; font: 400 24px/1.25 "Ultra", serif; text-transform: uppercase; }
-.kp-article__contenu > p a { text-decoration: underline; text-underline-offset: 3px; }
-.kp-article__contenu > img { border-radius: var(--kp-r2); }
+.kp-article { overflow-x: clip; max-width: 940px; margin: 0 auto; padding: clamp(44px, 5vw, 70px) clamp(24px, 4vw, 56px) var(--kp-air); }
+.kp-article--liste { max-width: calc(var(--kp-large) + 2 * var(--kp-cote)); }
 
-.kp-article__liste { display: grid; gap: 16px; margin-top: 26px; }
-.kp-article__liste a { display: grid; justify-items: start; gap: 10px; padding: 26px; border-radius: var(--kp-r1); background: var(--kp-papier); }
-.kp-article__liste .kp-titre { white-space: normal; }
-.kp-article__pages { display: flex; gap: 28px; margin-top: 30px; }
+/* La feuille : le titre rétrécit pour tenir sur sa ligne (--signes : sa longueur) */
+.kp-article__feuille,
+.kp-article--liste { container-type: inline-size; }
 
-.kp-avis { display: grid; justify-items: center; gap: 4px; padding: 40px 20px; border-radius: var(--kp-r1); background: var(--kp-jaune); text-align: center; }
-.kp-avis img { width: auto; height: 300px; margin: 18px 0; }
-.kp-avis .kp-bouton { margin-top: 20px; }
-
-.kp-questions { display: grid; gap: 12px; }
-.kp-questions details { padding: 0 24px; border-radius: var(--kp-r2); background: var(--kp-papier); }
-
-.kp-questions summary {
-	display: flex;
-	align-items: center;
-	justify-content: space-between;
-	gap: 16px;
-	min-height: 66px;
-	font: 400 18px/1.3 "Permanent Marker", cursive;
-	list-style: none;
-	cursor: pointer;
+.kp-article .kp-titre {
+	font-size: clamp(13px, calc((100cqi - 4em) / (var(--signes) * .8)), 38px);
+	white-space: normal;                                   /* un titre interminable passe à la ligne, il ne déborde pas */
 }
 
-.kp-questions summary::-webkit-details-marker { display: none; }
-.kp-questions summary .kp-icone { transition: rotate .2s; }
-.kp-questions [open] summary .kp-icone { rotate: 45deg; }
-.kp-questions [open] { padding-bottom: 22px; }
+.kp-article__feuille > .kp-tampon { margin-top: 20px; }
+.kp-article__contenu { margin-top: 30px; font-size: 17px; overflow-wrap: anywhere; }
+.kp-article__contenu > * { margin-bottom: 30px; }
+.kp-article__contenu > :last-child { margin-bottom: 0; }
+.kp-article__contenu :is(h2, h3, h4) { font: 400 25px/30px "Permanent Marker", cursive; }
+.kp-article__contenu :is(h3, h4) { font-size: 21px; }
+.kp-article__contenu > :is(ul, ol) { padding-left: 22px; }
+.kp-article__contenu > ul { list-style: disc; }
+.kp-article__contenu > ol { list-style: decimal; }
+
+/* Un coup de surligneur sous les liens du texte */
+.kp-article__contenu :is(p, li) > a { background: linear-gradient(transparent 55%, rgba(255, 140, 40, .45) 55% 92%, transparent 92%); }
+
+.kp-article__contenu img { padding: 10px 10px 26px; background: var(--kp-blanc); box-shadow: var(--kp-relief-papier); rotate: -1.2deg; }
+
+.kp-article__contenu blockquote {
+	margin-inline: 0;
+	padding-left: 18px;
+	border-left: 3px solid var(--kp-stylo);
+	color: var(--kp-stylo);
+	font: 600 25px/30px "Caveat", cursive;
+}
+
+/* Ce qui n'est pas décidé : un trait de feutre noir, repassé */
+.kp-caviarde {
+	display: inline-block;
+	width: calc(var(--signes) * 1.05em);
+	max-width: 100%;
+	height: .95em;
+	vertical-align: -.12em;
+	background: var(--kp-encre);
+	clip-path: polygon(0 22%, 3% 6%, 24% 12%, 48% 0, 71% 10%, 97% 2%, 100% 34%, 97% 52%, 100% 82%, 90% 94%, 66% 88%, 41% 100%, 17% 90%, 2% 98%, 1% 66%, 3% 46%);
+	rotate: -.8deg;
+}
+
+.kp-caviarde:nth-of-type(even) { rotate: 1deg; }
+
+/* La liste : des fiches scotchées */
+.kp-article__fiches { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap: 44px 30px; margin-top: 50px; }
+.kp-article__fiche { container-type: inline-size; display: grid; align-content: start; justify-items: start; gap: 12px; padding: 32px 26px 24px; }
+.kp-article__fiche h2 { font-size: clamp(15px, calc(100cqi / (var(--signes) * .66)), 23px); line-height: 1.2; }
+.kp-article__fiche h2 a::after { content: ""; position: absolute; inset: 0; }
+.kp-article__fiche .kp-suite { color: var(--kp-stylo); }
+.kp-article__aucun { margin-top: 26px; font-size: 20px; }
+.kp-article__pages { display: flex; flex-wrap: wrap; gap: 18px 30px; margin-top: 50px; }
+.kp-article__pages a { font: 600 27px/1.2 "Caveat", cursive; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
+
+/* L'avis de recherche */
+.kp-article--avis { display: grid; justify-items: center; gap: 44px; }
+
+.kp-avis {
+	position: relative;
+	display: grid;
+	justify-items: center;
+	gap: 6px;
+	width: min(620px, 100%);
+	padding: 58px 48px 48px;
+	background:
+		radial-gradient(ellipse at 30% 20%, rgba(255, 255, 255, .35), transparent 60%),
+		radial-gradient(ellipse at 80% 90%, rgba(120, 80, 20, .18), transparent 55%),
+		#f0dea6;
+	clip-path: polygon(0 1%, 8% 0, 21% 1%, 35% 0, 52% 1%, 67% 0, 83% 1%, 100% 0, 98.5% 22%, 100% 47%, 98.5% 73%, 100% 100%, 84% 98.8%, 66% 100%, 49% 98.8%, 33% 100%, 16% 98.8%, 0 100%, 1.5% 76%, 0 50%, 1.5% 24%);
+	text-align: center;
+	transform-origin: 50% 24px;                            /* il se balance sur sa punaise */
+	animation: kp-avis-balance 5s ease-in-out infinite;
+}
+
+.kp-avis::before {                                         /* la punaise */
+	content: "";
+	position: absolute;
+	top: 14px;
+	left: calc(50% - 11px);
+	width: 22px;
+	height: 22px;
+	border: 2px solid var(--kp-encre);
+	border-radius: 50%;
+	background: radial-gradient(circle at 35% 30%, #ff9a9a 0 3px, var(--kp-rouge) 4px);
+}
+
+.kp-avis__tete { color: var(--kp-rouge); font-size: 25px; rotate: -2deg; }
+.kp-avis .kp-titre { font-size: clamp(22px, 6.2vw, 40px); white-space: nowrap; rotate: 0deg; }
+.kp-avis__photo { position: relative; width: min(270px, 74%); margin: 18px 0 20px; }
+.kp-avis__photo .kp-photo { display: block; }
+.kp-avis__photo .kp-croix { height: auto; aspect-ratio: 1; }
+
+.kp-avis__tampon {
+	position: absolute;
+	right: -54px;
+	bottom: 12px;
+	padding: 2px 16px 4px 20px;
+	border: 6px double currentcolor;
+	border-radius: 6px;
+	background: #f0dea6;
+	color: var(--kp-rouge);
+	font: 400 40px/1.1 "Ultra", Georgia, serif;
+	letter-spacing: 4px;
+	rotate: -9deg;
+}
+
+.kp-avis__recompense { width: 100%; margin-top: 20px; padding-top: 20px; border-top: 2px dashed var(--kp-trait); }
+
+@keyframes kp-avis-balance {
+	0%, 100% { rotate: -1.6deg; }
+	50%      { rotate: 1.2deg; }
+}
+
+@media (max-width: 760px) {
+	.kp-article .kp-tampon { padding-inline: 7px; font-size: 13px; letter-spacing: 0; }
+	.kp-avis { padding-inline: 24px; }
+	.kp-avis__tampon { right: -36px; font-size: 32px; }
+	.kp-avis .kp-stylo { font-size: 22px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.kp-avis { animation: none; }
+}

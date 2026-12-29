@@ -1,0 +1,69 @@
+/**
+ * WoKp — Module défilement : styles de l'indicateur de défilement.
+ *
+ * Remplace la barre de défilement du navigateur, cachée ici : un cercle
+ * régulier au feutre noir, et dedans un cercle de petites barres.
+ */
+
+/* Pas de barre de défilement du navigateur */
+html,
+body { scrollbar-width: none; }                            /* Firefox */
+html::-webkit-scrollbar,
+body::-webkit-scrollbar { display: none; }                 /* Chrome, Edge, Safari (body : si le thème
+                                                              fait défiler le body au lieu de la page) */
+
+/* Le cercle se trace et les barres s'allument selon la progression dans la
+   page (--kp-niveau, de 0 à 1, posé par defilement.js). En bas à droite, à
+   76px du bord : les flèches des carrousels (50px, à 14px du bord) passent
+   dessous sans le toucher. */
+
+.kp-defile {
+	--kp-niveau: 0;
+
+	position: fixed;
+	right: 76px;
+	bottom: 80px;
+	z-index: 90;                                           /* sous le header (100) */
+	width: 38px;
+	height: 38px;
+	opacity: 0;
+	transition: opacity .4s ease;
+	pointer-events: none;
+}
+.kp-defile.is-visible { opacity: 1; }
+
+.kp-defile svg {
+	display: block;
+	width: 100%;
+	height: 100%;
+	overflow: visible;
+}
+
+.kp-defile__rond {                                         /* au gros feutre noir */
+	fill: none;
+	stroke: #111;
+	stroke-width: 5.5px;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+.kp-defile__rond--vide { opacity: .25; }                  /* le cercle entier, en ombre */
+.kp-defile__rond--niveau {                                 /* le cercle tracé jusqu'au niveau */
+	stroke-dasharray: 1;
+	stroke-dashoffset: calc(1 - var(--kp-niveau));
+}
+
+/* Le cercle de barres, au centre, loin du grand cercle : douze barres en ombre ; la barre n°i
+   (--i, posé par defilement.php) s'allume dès que la progression passe
+   (i - 1) / 12, donc la première au premier mouvement, toutes en bas de la
+   page. Calcul : 0 tant que la progression n'y est pas, 1 dès qu'elle y est. */
+.kp-defile__barres line {
+	stroke: #111;
+	stroke-width: 3.5px;
+	stroke-linecap: round;
+	opacity: calc(.2 + .8 * clamp(0, (var(--kp-niveau) * 12 - var(--i) + 1) * 100, 1));
+}
+
+/* Animations coupées si l'utilisateur l'a demandé dans son système */
+@media (prefers-reduced-motion: reduce) {
+	.kp-defile { transition: none; }
+}

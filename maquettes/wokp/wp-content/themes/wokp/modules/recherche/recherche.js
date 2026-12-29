@@ -17,13 +17,15 @@
 	let demande = 0;
 
 	const ligne = ( p ) => {
-		const li = document.createElement( 'li' );
-		const a = Object.assign( document.createElement( 'a' ), { href: p.permalink } );
-		const img = Object.assign( new Image(), { src: p.images[ 0 ]?.thumbnail || '', alt: '' } );
-		const nom = Object.assign( document.createElement( 'span' ), { textContent: wokpBoutique.texte( p.name ) } );
-		const prix = Object.assign( document.createElement( 'span' ), { textContent: wokpBoutique.prix( p.prices.price, p.prices ) } );
-		a.append( img, nom, prix );
-		li.append( a );
+		const el = ( balise, classe, ...contenu ) => {
+			const e = Object.assign( document.createElement( balise ), { className: classe } );
+			e.append( ...contenu );
+			return e;
+		};
+		const visuel = p.images[ 0 ] ? Object.assign( new Image(), { src: p.images[ 0 ].thumbnail, alt: '' } ) : rien.querySelector( 'svg' ).cloneNode( true );   // sans photo : la croix
+		const a = el( 'a', '', el( 'span', 'kp-photo', visuel ), el( 'span', 'kp-recherche__nom kp-feutre', wokpBoutique.texte( p.name ) ), el( 'span', 'kp-tampon', wokpBoutique.prix( p.prices.price, p.prices ) ) );
+		a.href = p.permalink;
+		const li = el( 'li', 'kp-etiquette', a );
 		return li;
 	};
 
@@ -33,13 +35,13 @@
 		idees.hidden = mots.length > 0;
 		if ( ! mots ) {
 			liste.replaceChildren();
-			rien.textContent = '';
+			rien.hidden = true;
 			return;
 		}
 		const trouves = await wokpBoutique.lire( `products?per_page=8&search=${ encodeURIComponent( mots ) }` ).catch( () => [] );
 		if ( moi === demande ) {
 			liste.replaceChildren( ...trouves.map( ligne ) );
-			rien.textContent = trouves.length ? '' : rien.dataset.rien;
+			rien.hidden = trouves.length > 0;
 		}
 	};
 
@@ -50,14 +52,6 @@
 	champ.addEventListener( 'keydown', ( e ) => {
 		if ( e.key === 'Escape' ) {
 			tiroir.close();                                      // le navigateur, lui, viderait d'abord le champ
-		}
-	} );
-	idees.addEventListener( 'click', ( e ) => {
-		const idee = e.target.closest( '[data-idee]' );
-		if ( idee ) {
-			champ.value = idee.dataset.idee;
-			chercher();
-			champ.focus();
 		}
 	} );
 	tiroir.addEventListener( 'kp:ouvert', () => champ.focus() );

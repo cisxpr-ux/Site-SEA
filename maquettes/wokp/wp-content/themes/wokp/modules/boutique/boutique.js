@@ -1,38 +1,73 @@
 /**
- * WoKp — Module boutique : les formats et le tri. Tous les produits sont sur
- * la page (data-tout) : on les cache et on les range ici. Sinon les liens et
- * le formulaire font leur travail auprès de WooCommerce.
+ * WoKp — Module boutique : le format et le tri sans recharger, quand tous
+ * les produits sont sur la page (data-tout). L'adresse suit, pour garder le
+ * réglage au retour. Sinon les plaques sont des liens ordinaires.
+ * Sur un téléphone, chaque rangée s'ouvre sur sa plaque choisie.
+ * Une croix reste tant qu'aucun produit n'a le format demandé.
  */
 ( () => {
 	'use strict';
 
-	const boutique = document.querySelector( '.kp-boutique' );
-	const etal = boutique?.querySelector( '.kp-boutique__cartes' );
-	if ( ! etal ) {
-		return;
-	}
-	const tri = boutique.querySelector( '.kp-reglages__tri select' );
-	if ( boutique.dataset.tout !== '1' ) {
-		tri.addEventListener( 'change', () => tri.form.submit() );
-		return;
-	}
+	document.querySelectorAll( '.kp-reglages__plaque[aria-current]' ).forEach( ( a ) => {
+		a.parentNode.scrollLeft = a.offsetLeft - a.parentNode.offsetLeft - 4;
+	} );
 
-	const cartes = [ ...etal.children ];                          // l'ordre de la boutique
-	const formats = boutique.querySelectorAll( '[data-format]' );
+	const boutique = document.querySelector( '.kp-boutique[data-tout="1"]' );
+	if ( ! boutique ) {
+		return;
+	}
+	const etal = boutique.querySelector( '.kp-boutique__cartes' );
+	const aucun = boutique.querySelector( '.kp-boutique__aucun' );
+	const produits = [ ...etal.querySelectorAll( '[data-formats]' ) ];      // l'ordre de la boutique
+	const croix = [ ...etal.querySelectorAll( '.kp-carte--vide' ) ];
 	const ordres = {
 		date: ( a, b ) => b.dataset.date - a.dataset.date,
 		price: ( a, b ) => a.dataset.prix - b.dataset.prix,
 		'price-desc': ( a, b ) => b.dataset.prix - a.dataset.prix,
 	};
-	formats.forEach( ( f ) => f.addEventListener( 'click', ( e ) => {
-		e.preventDefault();
-		const mis = f.hasAttribute( 'aria-current' );
-		formats.forEach( ( x ) => x.removeAttribute( 'aria-current' ) );
-		if ( ! mis ) {
-			f.setAttribute( 'aria-current', 'true' );
+
+	/** Marque la plaque choisie de sa rangée (aucune : null). */
+	const choisir = ( rangee, plaque ) => rangee.querySelectorAll( 'a' ).forEach( ( a ) => {
+		if ( a === plaque ) {
+			a.setAttribute( 'aria-current', 'true' );
+		} else {
+			a.removeAttribute( 'aria-current' );
 		}
-		cartes.forEach( ( c ) => { c.hidden = ! mis && ! c.dataset.formats.split( ' ' ).includes( f.dataset.format ); } );
-		boutique.querySelector( '.kp-boutique__aucun' ).hidden = cartes.some( ( c ) => ! c.hidden );
-	} ) );
-	tri.addEventListener( 'change', () => etal.append( ...( ordres[ tri.value ] ? [ ...cartes ].sort( ordres[ tri.value ] ) : cartes ) ) );
+	} );
+
+	/** Écrit le réglage dans l'adresse de la page et dans le lien du stock. */
+	const noter = ( cle, valeur ) => {
+		const ecrire = ( adresse ) => {
+			const u = new URL( adresse );
+			u.searchParams.delete( cle );
+			if ( valeur ) {
+				u.searchParams.set( cle, valeur );
+			}
+			return u.href;
+		};
+		history.replaceState( history.state, '', ecrire( location.href ) );
+		boutique.querySelectorAll( '[data-stock]' ).forEach( ( a ) => { a.href = ecrire( a.href ); } );
+	};
+
+	boutique.addEventListener( 'click', ( e ) => {
+		const plaque = e.target.closest( '[data-format], [data-tri]' );
+		if ( ! plaque || e.ctrlKey || e.metaKey || e.shiftKey ) {
+			return;
+		}
+		e.preventDefault();
+		const { format, tri } = plaque.dataset;
+		if ( tri ) {
+			choisir( plaque.parentNode, plaque );
+			etal.prepend( ...( ordres[ tri ] ? [ ...produits ].sort( ordres[ tri ] ) : produits ) );
+			noter( 'orderby', ordres[ tri ] ? tri : '' );
+			return;
+		}
+		const voulu = plaque.hasAttribute( 'aria-current' ) ? '' : format;
+		choisir( plaque.parentNode, voulu ? plaque : null );
+		produits.forEach( ( c ) => { c.hidden = voulu !== '' && ! c.dataset.formats.split( ' ' ).includes( voulu ); } );
+		const trouve = produits.some( ( c ) => ! c.hidden );
+		croix.forEach( ( c ) => { c.hidden = voulu !== '' && trouve; } );
+		aucun.hidden = voulu === '' || trouve;
+		noter( 'filter_format', voulu );
+	} );
 } )();

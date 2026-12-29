@@ -1,0 +1,237 @@
+/**
+ * WoKp — Module décors : styles.
+ *
+ * La position de chaque décor vient de wokp_decors() (decors.php) : x en % de
+ * sa zone, hauteur et distance au sol en px. Ici, seulement la mise en
+ * place commune et les réglages particuliers (classe d'un décor).
+ */
+
+/* Un décor : posé dans sa zone, sans gêner les clics, à sa hauteur, sa
+   largeur suit l'image. 2px coupés tout autour : aux zooms non entiers, les
+   pixels de bord presque transparents des PNG dessinaient un trait. */
+.kp-decor {
+	position: absolute;
+	display: block;
+	width: auto;
+	max-width: none;
+	pointer-events: none;
+	user-select: none;
+	clip-path: inset(2px);
+}
+.kp-decor[hidden] { display: none; }
+
+/* Un Wokp survolable (wokp_decor_perso()) : l'enveloppe, de largeur nulle,
+   placée comme un décor, aligne le corps sur son point (ancre) sans
+   translate, donc sans calque à part ; le corps, à la taille de l'image,
+   reçoit le survol et le clic ; l'image dedans (2px coupés tout autour,
+   comme les décors) */
+.kp-perso {
+	position: absolute;
+	display: flex;
+	width: 0;
+	user-select: none;
+}
+.kp-perso--ancre-gauche { justify-content: flex-start; }
+.kp-perso--ancre-centre { justify-content: center; }
+.kp-perso--ancre-droite { justify-content: flex-end; }
+.kp-perso__corps {
+	position: relative;
+	flex: none;
+	height: 100%;
+	pointer-events: auto;
+}
+.kp-perso__corps:focus { outline: none; }
+.kp-perso__corps:focus-visible { outline: 2px dashed #f3f1ea; outline-offset: 4px; }
+.kp-perso__img {
+	display: block;
+	width: auto;
+	height: 100%;
+	max-width: none;
+	clip-path: inset(2px);
+	pointer-events: none;
+}
+
+/* Au clic (le focus est dans le corps) : la capsule (initiale et numéro) pope en
+   haut, côté gauche (son bord droit à peine passé le milieu), loin de la
+   flèche qui est à droite : elles ne se touchent jamais. Blanche, contour
+   noir, comme les plaques du menu, en grand (22px) : lisible même pour une
+   vue fatiguée ; un clic ailleurs la referme. Si le Wokp a une fiche (module
+   fiches), la capsule est un bouton : elle penche au survol, un clic ouvre
+   la fiche. Devant tous les décors (z-index, l'enveloppe ne formant pas de
+   calque). */
+.kp-perso__numero {
+	position: absolute;
+	z-index: 10;
+	right: 50%;
+	bottom: calc(100% + 6px);
+	padding: 5px 13px;
+	border: 3px solid #1b1d21;
+	border-radius: 11px 4px 10px 6px;                      /* angles irréguliers : découpée à la main */
+	background: #fff8e6;
+	box-shadow: 3px 3px 0 #1b1d21;
+	translate: 25% 0;
+	scale: 0;
+	font-family: "Ultra", Georgia, serif;
+	font-size: 22px;
+	line-height: 1.2;
+	letter-spacing: 1px;
+	color: #1b1d21;
+	white-space: nowrap;
+	pointer-events: none;
+	transition: scale .25s cubic-bezier(.3, 1.6, .5, 1);
+}
+.kp-perso--bulle-bas .kp-perso__numero {                  /* Wokp collé au rideau : la capsule dessous */
+	top: calc(100% + 6px);
+	bottom: auto;
+}
+.kp-perso--bulle-gauche .kp-perso__numero {               /* Wokp près du rideau : la capsule à sa gauche, à mi-hauteur (la flèche est à droite) */
+	right: calc(100% + 8px);
+	top: 50%;
+	bottom: auto;
+	translate: 0 -50%;
+}
+.kp-perso__corps:focus-within .kp-perso__numero { scale: 1; }   /* le focus reste dans le Wokp quand on clique sa capsule */
+.kp-perso__numero--fiche {                                 /* la capsule d'un Wokp qui a une fiche (module fiches) : un bouton qui l'ouvre */
+	margin: 0;
+	font-family: "Ultra", Georgia, serif;
+	transition: scale .25s cubic-bezier(.3, 1.6, .5, 1), rotate .2s ease;
+}
+.kp-perso__corps:focus-within .kp-perso__numero--fiche { pointer-events: auto; }   /* montrée : elle se clique */
+.kp-perso__numero--fiche:hover { rotate: -4deg; }
+.kp-perso__numero--fiche:focus-visible { outline: 2px dashed #f3f1ea; outline-offset: 3px; }
+.kp-perso__initiale { color: #c4161c; }                   /* l'initiale du Wokp, en rouge, avant son numéro */
+
+/* Au survol : la flèche de souris arrive en diagonale en haut à droite, sa
+   pointe pile sur le coin de la boîte du Wokp (la pointe est à 12,4px du
+   bord gauche et 7,5px du haut du dessin) : tout près de lui mais jamais sur
+   lui, le dessin des Wokps ne touchant pas les bords de leur image. Elle
+   clique dans le vide (petit enfoncement, vers sa pointe : elle recule).
+   Devant tous les décors (z-index). */
+.kp-perso__curseur {
+	position: absolute;
+	z-index: 10;
+	left: calc(100% - 12.4px);
+	top: -7.5px;
+	width: 58px;
+	height: auto;
+	aspect-ratio: 70 / 44;
+	overflow: visible;
+	opacity: 0;
+	transform: translate(10px, -10px);
+	pointer-events: none;
+	transition: opacity .2s ease, transform .25s ease;
+}
+.kp-perso__corps:hover .kp-perso__curseur {
+	opacity: 1;
+	transform: translate(0, 0);
+}
+.kp-perso--curseur-bas .kp-perso__curseur { top: calc(45% - 7.5px); }   /* Wokp près du rideau : la pointe sur son bord droit, à mi-hauteur, loin du rideau */
+.kp-perso__fleche {                                        /* le curseur du site (page.css), en grand : le dégradé violet (fill, decors.php), le trait blanc */
+	stroke: #fff;
+	stroke-width: 2.2px;                                   /* comme le curseur, agrandi avec le dessin (scale 1.3) */
+	stroke-linejoin: round;
+	transform-box: fill-box;
+	transform-origin: 0 0;                                 /* la pointe : elle s'enfonce vers elle */
+}
+.kp-perso__corps:hover .kp-perso__fleche { animation: kp-perso-clic .9s ease-in-out .25s infinite; }
+@keyframes kp-perso-clic {
+	0%, 40%, 100% { scale: 1; }
+	55%           { scale: .85; }
+}
+
+/* Point posé sur x (ancre) et retournement */
+.kp-decor--ancre-centre { translate: -50% 0; }
+.kp-decor--ancre-droite { translate: -100% 0; }
+.kp-decor--miroir       { scale: -1 1; }
+
+/* Image entière, sans les 2px coupés : quand le dessin touche le bord de
+   l'image (le museau du serpent) */
+.kp-decor--entier { clip-path: none; }
+
+/* En plein saut */
+.kp-decor--saut { rotate: -10deg; }
+
+/* La petite étoile passerelle : elle se colore (elle est blanche) et
+   change doucement de couleur en brillant (pas de halo autour : juste la
+   couleur, à l'intérieur de sa forme), et se balance tout doucement. */
+.kp-decor--passerelle {
+	rotate: -12deg;
+	animation:
+		kp-decor-passerelle 1.8s ease-in-out infinite,
+		kp-decor-balance 6s ease-in-out infinite;
+	animation-delay: var(--kp-horloge, 0s), var(--kp-horloge, 0s);   /* calées sur l'heure (header.php) :
+	                                                                    reprennent où elles en étaient */
+}
+@keyframes kp-decor-passerelle {
+	0%, 100% { filter: sepia(1) saturate(4) hue-rotate(0deg) brightness(1.05); scale: 1; }
+	33%      { filter: sepia(1) saturate(4) hue-rotate(120deg) brightness(1.3); scale: 1.06; }
+	66%      { filter: sepia(1) saturate(4) hue-rotate(240deg) brightness(1.15); scale: .98; }
+}
+@keyframes kp-decor-balance {
+	0%, 50%, 100% { rotate: -12deg; }
+	25%           { rotate: 0deg; }
+	75%           { rotate: -24deg; }
+}
+
+/* Les barreaux de la cellule : image 2:1 (environ 580px de large à 290px
+   de haut), le haut sous le rideau ; descendus de 15px, ces 15px restent
+   coupés, derrière le béton (et 2px tout autour, trait au zoom). */
+.kp-decor--barreaux { clip-path: inset(2px 2px 15px 2px); }
+
+/* Les coulures de craie : elles partent du haut du mur et ne descendent
+   jamais plus bas que lui (coupées pendant l'ouverture ou la fermeture).
+   Blanches courtes et fines, grises longues et épaisses. */
+.kp-decor--coulures {
+	width: 170px;
+	height: min(130px, 100%);
+	overflow: hidden;
+	clip-path: none;
+}
+.kp-decor__coulures path {
+	fill: none;
+	stroke-width: 3.3px;
+	stroke-linecap: round;
+}
+.kp-decor__coulure--grise {
+	fill: #3a3d41;
+	stroke: #3a3d41;
+}
+.kp-decor__coulures path.kp-decor__coulure--grise { stroke-width: 4.7px; }
+
+/* Kord pendu à sa corde : il se balance doucement autour de ses fesses, là
+   où la corde est attachée (rotate : ne touche pas au placement par l'ancre,
+   qui utilise translate) */
+.kp-decor--pendu {
+	transform-origin: 50% 19%;
+	animation: kp-decor-pendu 2.4s ease-in-out infinite alternate;
+	animation-delay: var(--kp-horloge, 0s);
+}
+@keyframes kp-decor-pendu {
+	from { rotate: -4deg; }
+	to   { rotate: 4deg; }
+}
+
+/* La corde (wokp_decor_corde()) : 8px de large, la hauteur vient de « h » */
+.kp-decor--corde {
+	width: 8px;
+	overflow: visible;
+	clip-path: none;
+}
+.kp-decor__corde { stroke: #5a4022; stroke-width: 1px; }
+
+/* Tablette (768 à 1024px de large) : la bande est plus étroite et les
+   Wokps se rapprochent ; un décor peut s'y décaler de quelques px en plus
+   (dx_tablette dans wokp_decors(), posé en --kp-decor-dx-tablette). Par une
+   marge : ni translate ni calque à part (voir .kp-perso). */
+@media (min-width: 768px) and (max-width: 1024px) {
+	.kp-decor,
+	.kp-perso { margin-left: var(--kp-decor-dx-tablette, 0px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.kp-decor--passerelle,
+	.kp-decor--pendu,
+	.kp-perso__corps:hover .kp-perso__fleche { animation: none; }
+	.kp-perso__numero,
+	.kp-perso__curseur { transition: none; }
+}

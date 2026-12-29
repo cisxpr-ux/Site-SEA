@@ -15,6 +15,7 @@
 		lignes = JSON.parse( localStorage.getItem( CLE ) ) || [];
 	} catch {}                                                // stockage bloqué : le panier dure le temps de la page
 
+	const EUROS = { currency_code: 'EUR', currency_minor_unit: 2 };
 	const reponse = ( donnees, status = 200 ) => new Response( JSON.stringify( donnees ), { status, headers: { 'Content-Type': 'application/json' } } );
 	const sansAccent = ( t ) => t.normalize( 'NFD' ).replace( /\p{M}/gu, '' ).toLowerCase();
 
@@ -24,7 +25,7 @@
 			const p = tous.find( ( x ) => x.id === id );
 			return p ? [ { ...p, key: String( id ), quantity, totals: { ...p.prices, line_total: p.prices.price * quantity, line_total_tax: 0 } } ] : [];
 		} );
-		return { items, items_count: items.reduce( ( n, i ) => n + i.quantity, 0 ), totals: { ...tous[ 0 ].prices, total_items: items.reduce( ( n, i ) => n + i.totals.line_total, 0 ), total_items_tax: 0 } };
+		return { items, items_count: items.reduce( ( n, i ) => n + i.quantity, 0 ), totals: { ...EUROS, total_items: items.reduce( ( n, i ) => n + i.totals.line_total, 0 ), total_items_tax: 0 } };
 	};
 
 	window.fetch = async ( adresse, options = {} ) => {

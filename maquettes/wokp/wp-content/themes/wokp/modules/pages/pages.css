@@ -1,0 +1,597 @@
+/**
+ * WoKp — Module pages : les pages de la boutique. Une mise en scène chacune,
+ * dans l'ordre de pages.php ; les matières viennent du kit (page.css).
+ */
+
+.kp-pages { padding-bottom: var(--kp-air); overflow-x: clip; }
+.kp-pages > :first-child { padding-top: clamp(36px, 4.4vw, 62px); }
+.kp-pages > .kp-decoupe:last-child { margin-bottom: 0; }
+.kp-pages__tete { display: grid; justify-items: start; gap: 6px; margin-bottom: clamp(34px, 4vw, 54px); }
+.kp-pages__tete .kp-titre { margin-bottom: 14px; }
+.kp-pages__fin { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 16px 26px; margin-top: 54px; }
+
+/* Un champ sur un papier : le titre en haut, la ligne à remplir dessous */
+.kp-champ { display: grid; gap: 2px; }
+.kp-champ > span { font: 400 14px/1.4 "Special Elite", "Courier New", monospace; }
+
+.kp-champ :is(input, select) {
+	width: 100%;
+	height: 42px;
+	padding: 0 4px;
+	border: 0;
+	border-bottom: 3px solid var(--kp-encre);
+	border-radius: 0;
+	background: none;
+}
+
+.kp-champ [aria-invalid] { border-bottom-color: var(--kp-rouge); }
+.kp-champ ::placeholder { color: var(--kp-doux); opacity: 1; }
+
+.kp-code-barres {
+	display: block;
+	width: 190px;
+	height: 44px;
+	background: repeating-linear-gradient(90deg, var(--kp-encre) 0 3px, transparent 3px 5px, var(--kp-encre) 5px 6px, transparent 6px 10px, var(--kp-encre) 10px 15px, transparent 15px 17px, var(--kp-encre) 17px 19px, transparent 19px 24px);
+}
+
+/* 1. Les rayons, en casiers de tôle */
+.kp-casiers { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
+.kp-casier { container-type: inline-size; }
+.kp-casier:first-child { grid-column: span 2; }
+.kp-casier > span { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; align-content: space-between; gap: 18px; height: 100%; padding: 34px 26px 30px; }
+
+.kp-casier__fentes {                                       /* les fentes d'aération */
+	width: 84px;
+	height: 26px;
+	background: repeating-linear-gradient(var(--kp-encre) 0 4px, rgba(255, 255, 255, .6) 4px 6px, transparent 6px 11px);
+}
+
+.kp-casier .kp-titre { font-size: clamp(8px, calc((100cqi - 36px) / (var(--signes) * .84 + 2.8)), 17px); padding-inline: 1.3em; }   /* --signes : la longueur du nom, qui tient toujours sur sa plaque */
+.kp-casier__photos { display: flex; gap: 18px; width: 100%; }
+.kp-casier__photos .kp-photo { flex: 1; min-width: 0; }
+.kp-casier__photos .kp-croix { height: clamp(150px, 15vw, 210px); }
+.kp-casier__bas { display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 0 6px; }
+.kp-casier .kp-tampon { background: var(--kp-papier); opacity: 1; }
+
+.kp-casier__serrure {
+	width: 34px;
+	height: 34px;
+	border: 3px solid var(--kp-encre);
+	border-radius: 50%;
+	background:
+		radial-gradient(circle at 50% 40%, var(--kp-encre) 0 4px, transparent 4.5px),
+		linear-gradient(var(--kp-encre) 0 0) 50% 72% / 4px 10px no-repeat,
+		#d6dade;
+}
+
+/* La clôture : une poutre par rangée, les pochons vissés dedans */
+.kp-grille { --rangs: 2; --par: 3; margin-top: var(--kp-air); padding-top: 78px; color: var(--kp-papier); }
+.kp-grille > .kp-titre { margin: 0 auto 14px; }
+.kp-grille > .kp-feutre { padding: 0 var(--kp-cote); text-align: center; }
+
+.kp-grille__cloture {
+	position: relative;
+	margin-top: 40px;
+	padding: 28px 0 42px;
+	background: url("../../assets/images/matieres/grillage-jardin.webp") center top / cover no-repeat;
+}
+
+.kp-grille__poutre {
+	position: absolute;
+	top: calc(12px + var(--n) * (100% - 28px) / var(--rangs));
+	left: 0;
+	right: 0;
+	height: 92px;
+	background: url("../../assets/images/matieres/poutre-bois.webp") center / cover no-repeat;
+}
+
+.kp-grille__poutre:nth-child(3) { display: none; }
+
+.kp-grille__pochons {
+	--kp-acc-encre: var(--kp-encre);
+	position: relative;
+	display: grid;
+	grid-template-columns: repeat(var(--par), minmax(0, 280px));
+	justify-content: center;
+	gap: 58px clamp(18px, 6vw, 90px);
+	padding: 0 var(--kp-cote);
+}
+
+/* Le pochon (wokp_accueil_pochon()) : les mêmes pièces que sur l'accueil */
+.kp-pochon { position: relative; rotate: -1.5deg; }
+.kp-pochon:nth-child(even) { rotate: 1.5deg; }
+
+.kp-pochon__scotch {
+	position: absolute;
+	top: -12px;
+	left: 50%;
+	z-index: 2;
+	width: 96px;
+	height: 32px;
+	translate: -50% 0;
+	rotate: -4deg;
+	background: linear-gradient(rgba(214, 217, 220, .95), rgba(160, 166, 172, .95));
+	clip-path: polygon(0 10%, 5% 0, 9% 14%, 14% 2%, 86% 0, 91% 12%, 95% 1%, 100% 12%, 97% 52%, 100% 90%, 94% 100%, 89% 86%, 84% 100%, 16% 98%, 11% 86%, 6% 100%, 0 88%, 3% 48%);
+}
+
+.kp-pochon__vis {
+	position: absolute;
+	top: calc(50% - 8px);
+	left: calc(50% - 8px);
+	width: 16px;
+	height: 16px;
+	border-radius: 50%;
+	background:
+		linear-gradient(90deg, transparent 42%, #3b4046 42% 58%, transparent 58%) center / 10px 10px no-repeat,
+		linear-gradient(0deg, transparent 42%, #3b4046 42% 58%, transparent 58%) center / 10px 10px no-repeat,
+		radial-gradient(circle at 35% 35%, #f2f4f6, #9aa0a6 55%, #4a4f55);
+	rotate: 30deg;
+}
+
+.kp-pochon:nth-child(even) .kp-pochon__vis { rotate: 15deg; }
+.kp-pochon__sachet { position: relative; aspect-ratio: 600 / 611; }
+.kp-pochon__image { position: absolute; inset: 0; width: 100%; height: 100%; }
+.kp-pochon__carre { position: absolute; top: calc(16% + 10px); left: 16%; width: 68%; aspect-ratio: 1; border: 3px solid var(--kp-encre); background: #fbf8ef; }
+
+.kp-pochon__etiquette {
+	position: absolute;
+	right: 14%;
+	bottom: calc(15% - 17px);
+	left: 14%;
+	padding: 5px 4px;
+	background: #fbf8ef;
+	box-shadow: 2px 3px 0 rgba(27, 29, 33, .28);
+	color: var(--kp-encre);
+	font: 400 clamp(11px, 1.15vw, 16px)/1.15 "Permanent Marker", cursive;
+	text-align: center;
+	white-space: nowrap;
+	rotate: -2.5deg;
+}
+
+.kp-pochon__lien::before { content: ""; position: absolute; inset: 0; z-index: 2; }
+
+/* 2. Les questions : un classeur ouvert, un intercalaire par thème, pris dans les anneaux */
+.kp-classeur {
+	display: grid;
+	gap: 30px;
+	padding: 40px 40px 48px 84px;
+	border: 3px solid var(--kp-encre);
+	border-radius: 14px 26px 22px 12px;
+	background: linear-gradient(90deg, rgba(0, 0, 0, .35) 0 34px, var(--kp-encre) 34px 37px, transparent 37px), #701e2c url("../../assets/images/matieres/carton-bordeaux.webp") 0 0 / 600px repeat;
+	box-shadow: 8px 8px 0 var(--kp-encre);
+}
+
+.kp-intercalaire { --teinte: #ffd93b; --decale: 0; scroll-margin-top: calc(var(--kp-header-h, 180px) + 20px); }
+.kp-intercalaire:nth-child(2) { --teinte: #e3c4ef; --decale: 1; }
+.kp-intercalaire:nth-child(3) { --teinte: #97e3a0; --decale: 2; }
+.kp-intercalaire:nth-child(4) { --teinte: #f3b6b0; --decale: 3; }
+
+.kp-intercalaire__onglet {
+	width: fit-content;
+	margin-left: calc(86px + var(--decale) * 16%);
+	padding: 11px 26px 9px;
+	border-radius: 16px 9px 0 0;
+	background: var(--teinte);
+	font-size: 20px;
+	line-height: 1.2;
+	white-space: nowrap;
+}
+
+.kp-intercalaire__page {
+	position: relative;
+	padding: 18px 36px 24px 86px;
+	background: linear-gradient(rgba(27, 29, 33, .18) 0 0) 68px 0 / 2px 100% no-repeat, var(--teinte);
+}
+
+.kp-intercalaire__page::before {                           /* les anneaux : du dos du classeur au trou de la feuille */
+	content: "";
+	position: absolute;
+	top: 16px;
+	bottom: 16px;
+	left: -62px;
+	width: 112px;
+	background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='112' height='54' fill='none' stroke-linecap='round'%3E%3Ccircle cx='96' cy='34' r='10' fill='%232a2c31'/%3E%3Cpath d='M14 34C20 4 88 2 96 33' stroke='%231b1d21' stroke-width='13'/%3E%3Cpath d='M14 34C20 4 88 2 96 33' stroke='%23c3c9cf' stroke-width='7'/%3E%3Cpath d='M22 23C38 9 70 9 84 18' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E") 0 50% / 112px 54px space;
+}
+
+.kp-intercalaire details { border-bottom: 2px dashed var(--kp-trait); }
+.kp-intercalaire details:last-child { border-bottom: 0; }
+
+.kp-intercalaire summary {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+	min-height: 60px;
+	font-weight: 700;
+	font-size: 18px;
+	line-height: 1.3;
+	list-style: none;
+}
+
+.kp-intercalaire summary::-webkit-details-marker { display: none; }
+.kp-intercalaire summary .kp-icone { transition: rotate .2s; }
+.kp-intercalaire [open] summary .kp-icone { rotate: 45deg; }
+.kp-intercalaire details > div { display: grid; justify-items: start; gap: 6px; padding: 2px 38px 22px 0; font-size: 17px; }
+.kp-intercalaire details p { width: 100%; }
+.kp-intercalaire .kp-suite { margin-top: 6px; }
+
+/* 3. Le contact : une carte postale par avion */
+.kp-poste { padding: 74px var(--kp-cote) 84px; }
+
+.kp-poste__carte {
+	max-width: 1060px;
+	margin: 0 auto;
+	padding: 13px;
+	background: repeating-linear-gradient(-45deg, var(--kp-rouge) 0 20px, var(--kp-papier) 20px 40px, var(--kp-stylo) 40px 60px, var(--kp-papier) 60px 80px);
+	box-shadow: 7px 8px 0 rgba(11, 11, 11, .45);
+	rotate: -.8deg;
+}
+
+.kp-poste__papier {
+	display: grid;
+	grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+	gap: 28px 64px;
+	padding: 34px 38px 30px;
+	background: linear-gradient(var(--kp-trait) 0 0) calc(53.5% - 4px) 34px / 2px calc(100% - 150px) no-repeat, var(--kp-jauni);
+}
+
+.kp-poste__gauche { display: grid; grid-template-rows: auto 1fr; gap: 18px; }
+.kp-poste__message { display: grid; }
+
+.kp-poste__message textarea {                              /* une ligne d'écriture tous les 40 px */
+	width: 100%;
+	min-height: 320px;
+	padding: 0 4px;
+	border: 0;
+	background: repeating-linear-gradient(transparent 0 38px, var(--kp-trait) 38px 40px) local;
+	line-height: 40px;
+	resize: none;
+}
+
+.kp-poste__message ::placeholder { color: var(--kp-stylo); opacity: .75; }
+.kp-poste__message [aria-invalid] { background-image: repeating-linear-gradient(transparent 0 38px, var(--kp-rouge) 38px 40px); }
+.kp-poste__droite { display: grid; align-content: space-between; gap: 14px; }
+.kp-poste__coin { position: relative; display: flex; justify-content: flex-end; }
+
+.kp-timbre {                                               /* ses bords dentelés */
+	width: 104px;
+	padding: 9px;
+	background: var(--kp-blanc);
+	-webkit-mask: radial-gradient(circle, transparent 0 3px, #000 3.5px) -6px -6px / 12px 12px;
+	        mask: radial-gradient(circle, transparent 0 3px, #000 3.5px) -6px -6px / 12px 12px, linear-gradient(#000 0 0) center / calc(100% - 12px) calc(100% - 12px) no-repeat;
+	rotate: 2deg;
+}
+
+.kp-timbre .kp-croix { height: auto; aspect-ratio: 4 / 5; background: #f3b6b0; }
+.kp-cachet { position: absolute; top: 14px; right: 62px; z-index: 1; width: 190px; color: var(--kp-encre); opacity: .72; rotate: -7deg; }
+.kp-cachet text { fill: currentcolor; font: 400 13px "Ultra", Georgia, serif; }
+.kp-poste__pour span { display: block; font: 400 14px/1.4 "Special Elite", "Courier New", monospace; }
+.kp-poste__bas { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+.kp-poste__reponse { min-width: 0; }
+.kp-poste__carte.est-partie .kp-poste__papier { animation: kp-poste-part .7s ease; }
+
+@keyframes kp-poste-part {
+	40% { translate: 0 -14px; rotate: 1deg; }
+}
+
+.kp-autour { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; }
+.kp-autour h2,
+.kp-suites h2 { margin-bottom: 8px; font-size: 21px; }
+
+/* 4. La livraison : le voyage sur sa corde, le carton et son bordereau */
+.kp-voyage { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 34px; padding-top: 22px; }
+
+.kp-voyage::before,
+.kp-fil__photos::before {                                  /* la corde, d'un bord à l'autre de l'écran */
+	content: "";
+	position: absolute;
+	top: 6px;
+	left: 50%;
+	width: 100vw;
+	height: 14px;
+	border-block: 2px solid var(--kp-encre);
+	background: repeating-linear-gradient(58deg, var(--kp-encre) 0 7px, var(--kp-papier) 7px 15px);
+	translate: -50% 0;
+	rotate: -.4deg;
+}
+
+.kp-voyage .kp-etiquette { padding-bottom: 20px; }
+.kp-voyage .kp-photo { display: block; margin-bottom: 14px; }
+.kp-voyage .kp-croix { height: auto; aspect-ratio: 5 / 4; }
+.kp-voyage h2 { font-size: 21px; }
+
+.kp-carton {                                               /* le carton brun, son ruban adhésif au milieu */
+	position: relative;
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 26px;
+	padding: 54px clamp(20px, 5vw, 70px) 60px;
+	border: 3px solid var(--kp-encre);
+	background:
+		linear-gradient(rgba(27, 29, 33, .5) 0 0) 0 26px / 100% 3px no-repeat,
+		linear-gradient(90deg, rgba(222, 196, 140, .75) 0 0) 50% 0 / 96px 100% no-repeat,
+		repeating-linear-gradient(90deg, rgba(90, 55, 20, .12) 0 2px, transparent 2px 9px),
+		#c0935f;
+	box-shadow: 8px 8px 0 var(--kp-encre);
+}
+
+.kp-carton__marques { display: flex; justify-content: space-between; }
+
+.kp-carton__marque {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	padding: 6px 16px 6px 12px;
+	border: 3px solid currentcolor;
+	font: 400 20px/1.1 "Ultra", Georgia, serif;
+	text-transform: uppercase;
+	rotate: -2deg;
+}
+
+.kp-carton__marque--rouge { padding: 6px 16px; border-color: var(--kp-encre); background: var(--kp-rouge); color: var(--kp-papier); rotate: 3deg; }
+
+.kp-bordereau {
+	position: relative;
+	padding: 26px clamp(18px, 3vw, 34px) 28px;
+	border-radius: 4px 12px 6px 10px;
+	background: var(--kp-blanc);
+	box-shadow: var(--kp-relief-papier);
+	rotate: -.6deg;
+}
+
+.kp-bordereau__tete { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 20px; }
+.kp-bordereau__tete .kp-titre { rotate: 0deg; }
+.kp-bordereau__cases { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3px; margin-bottom: 22px; padding: 3px; background: var(--kp-encre); }
+.kp-bordereau__cases > div { padding: 12px 16px 16px; background: var(--kp-blanc); }
+.kp-bordereau__cases dt { margin-bottom: 8px; font: 400 14px/1.4 "Special Elite", "Courier New", monospace; }
+.kp-bordereau__cases dd { font-size: 20px; line-height: 1.3; }
+.kp-suites { display: grid; grid-template-columns: repeat(2, minmax(0, 420px)); justify-content: center; gap: 50px; }
+.kp-suites .kp-bouton { margin-top: 18px; }
+
+/* 5. Le suivi : l'étiquette du colis, le trajet vissé au mur */
+.kp-suivi { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: start; gap: clamp(34px, 5vw, 76px); }
+.kp-colis { position: relative; padding-top: 44px; rotate: -1.2deg; }
+
+.kp-colis::before {                                        /* la ficelle, au clou */
+	content: "";
+	position: absolute;
+	top: -36px;
+	left: calc(50% - 30px);
+	width: 60px;
+	height: 130px;
+	background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 130' fill='none' stroke-linecap='round'%3E%3Cpath d='M30 120C10 90 18 40 30 10M30 120C48 92 42 40 30 10' stroke='%231b1d21' stroke-width='7'/%3E%3Cpath d='M30 120C10 90 18 40 30 10M30 120C48 92 42 40 30 10' stroke='%23e9dfc6' stroke-width='3'/%3E%3Ccircle cx='30' cy='9' r='7' fill='%238d949b' stroke='%231b1d21' stroke-width='3'/%3E%3C/svg%3E") center / contain no-repeat;
+	z-index: 1;
+}
+
+.kp-colis__oeillet {
+	position: absolute;
+	top: 62px;
+	left: calc(50% - 20px);
+	width: 40px;
+	height: 40px;
+	border: 9px solid var(--kp-rouge);
+	border-radius: 50%;
+	outline: 3px solid var(--kp-encre);
+	background: #8d897f;
+}
+
+.kp-colis__papier {
+	display: grid;
+	gap: 24px;
+	padding: 78px clamp(24px, 4vw, 52px) 34px;
+	background: repeating-linear-gradient(90deg, rgba(90, 55, 20, .06) 0 2px, transparent 2px 9px), #dcb985;
+	clip-path: polygon(17% 0, 83% 0, 100% 86px, 100% 100%, 0 100%, 0 86px);
+}
+
+.kp-colis__papier .kp-titre { justify-self: center; rotate: 0deg; }
+.kp-colis__formulaire { display: grid; gap: 22px; }
+.kp-colis__formulaire .kp-bouton { justify-self: start; }
+.kp-colis .kp-code-barres { justify-self: end; }
+
+/* La réponse de WooCommerce, dans la même étiquette */
+.kp-colis .woocommerce { display: grid; gap: 22px; min-width: 0; }
+.kp-colis .woocommerce-notices-wrapper:empty { display: none; }
+.kp-colis :is(.woocommerce-error, .woocommerce-info, .woocommerce-message) { font: 400 17px/1.4 "Permanent Marker", cursive; }
+.kp-colis .woocommerce-error { color: #8f0d12; }
+.kp-colis .order-info { display: grid; gap: 14px; }
+.kp-colis__ligne { display: grid; border-bottom: 3px solid var(--kp-encre); }
+.kp-colis__ligne > span { font: 400 14px/1.4 "Special Elite", "Courier New", monospace; }
+.kp-colis__ligne > strong { font: 400 23px/1.5 "Permanent Marker", cursive; }
+.kp-colis .woocommerce h2 { margin-bottom: 10px; font: 400 19px/1.3 "Permanent Marker", cursive; }
+.kp-colis .woocommerce table { width: 100%; border-collapse: collapse; }
+.kp-colis .woocommerce :is(th, td) { padding: 8px 0; border-bottom: 2px dashed var(--kp-trait); text-align: left; }
+.kp-colis .woocommerce :is(th, td):last-child { text-align: right; }
+
+.kp-trajet > div { padding: 52px clamp(26px, 3vw, 44px) 46px; }
+.kp-trajet ol { position: relative; display: grid; gap: 22px; margin-top: 30px; }
+
+.kp-trajet ol::before {                                    /* le rail, d'une étape à l'autre */
+	content: "";
+	position: absolute;
+	top: 40px;
+	bottom: 40px;
+	left: 40px;
+	width: 10px;
+	border-inline: 3px solid var(--kp-encre);
+	background: var(--kp-jaune);
+}
+
+.kp-trajet li { position: relative; display: grid; grid-template-columns: 90px minmax(0, 1fr); align-items: center; gap: 20px; }
+.kp-trajet .kp-photo { padding: 5px; border: 3px solid var(--kp-encre); }
+.kp-trajet .kp-croix { height: auto; aspect-ratio: 1; }
+.kp-trajet h3 { font-size: 20px; }
+
+/* 6. À propos : le sujet, le fil à linge, la toise, l'escalier, ce qui pend */
+.kp-sujet { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1fr); align-items: center; gap: clamp(36px, 6vw, 90px); }
+.kp-sujet figure { padding: 14px 14px 18px; box-shadow: var(--kp-relief-papier); rotate: -2deg; }
+.kp-sujet .kp-croix { height: auto; aspect-ratio: 6 / 5; }
+.kp-sujet figcaption { margin-top: 14px; font-size: 20px; text-align: center; }
+.kp-sujet .kp-bristol h2 { font-size: 23px; line-height: 30px; }
+.kp-sujet .kp-bristol p + h2 { margin-top: 30px; }
+
+.kp-fil { margin-top: var(--kp-air); padding: 78px var(--kp-cote) 90px; }
+.kp-fil > .kp-titre { margin: 0 auto; }
+.kp-fil__photos { position: relative; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 30px; max-width: var(--kp-large); margin: 46px auto 0; }
+.kp-fil__photos li { position: relative; padding-top: 18px; rotate: -2deg; }
+.kp-fil__photos li:nth-child(even) { padding-top: 26px; rotate: 1.6deg; }
+
+.kp-fil__photos li::before {                               /* la pince à linge */
+	content: "";
+	position: absolute;
+	top: -8px;
+	left: calc(50% - 9px);
+	z-index: 1;
+	width: 18px;
+	height: 52px;
+	border: 2.5px solid var(--kp-encre);
+	border-radius: 5px 7px 3px 4px;
+	background: linear-gradient(transparent 21px, var(--kp-encre) 21px 23px, #aeb5bb 23px 28px, var(--kp-encre) 28px 30px, transparent 30px), linear-gradient(90deg, #dcb277 46%, var(--kp-encre) 46% 54%, #dcb277 54%);
+}
+
+.kp-fil figure { padding: 12px 12px 14px; }
+.kp-fil .kp-croix { height: auto; aspect-ratio: 4 / 5; }
+.kp-fil figcaption { margin-top: 12px; font-size: clamp(12px, 1.05vw, 15px); text-align: center; white-space: nowrap; }
+
+.kp-toise { --u: clamp(7.4px, 1.35vw, 19px); display: flex; align-items: flex-end; justify-content: center; gap: clamp(10px, 4vw, 64px); }
+
+.kp-toise__metre {                                         /* le mètre de couture : un trait par centimètre */
+	position: relative;
+	flex: none;
+	width: clamp(38px, 4.4vw, 58px);
+	height: calc(24 * var(--u));
+	margin-bottom: 86px;
+	border: 3px solid var(--kp-encre);
+	background:
+		repeating-linear-gradient(0deg, transparent 0 calc(5 * var(--u) - 3px), var(--kp-encre) calc(5 * var(--u) - 3px) calc(5 * var(--u))) 0 100% / 60% 100% no-repeat,
+		repeating-linear-gradient(0deg, transparent 0 calc(var(--u) - 2px), var(--kp-encre) calc(var(--u) - 2px) var(--u)) 0 100% / 30% 100% no-repeat,
+		var(--kp-jaune);
+}
+
+.kp-toise__metre span { position: absolute; right: 4px; bottom: calc(var(--cm) * var(--u) + 2px); font: 400 clamp(10px, 1vw, 14px)/1 "Ultra", Georgia, serif; }
+.kp-toise figure { display: grid; justify-items: center; gap: 12px; }
+.kp-toise figure .kp-photo { width: calc(var(--cm) * var(--u) * .74); height: calc(var(--cm) * var(--u)); }
+.kp-toise figcaption { display: grid; justify-items: center; align-content: start; gap: 6px; height: 74px; }
+.kp-toise__note { margin-top: 20px; text-align: center; }
+
+.kp-escalier { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); align-items: end; gap: 16px; }
+
+.kp-escalier li {                                          /* une marche de plus à chaque classe */
+	display: grid;
+	align-content: start;
+	gap: 6px;
+	min-height: calc(170px + var(--rang) * 34px);
+	padding: 20px 18px;
+	border: 3px solid var(--kp-encre);
+	border-radius: 16px 6px 5px 8px;
+	background: var(--kp-papier);
+	box-shadow: var(--kp-relief);
+}
+
+.kp-escalier li:nth-child(even) { border-radius: 6px 16px 8px 5px; }
+.kp-escalier li:last-child { background: var(--kp-orange); }
+.kp-escalier h3 { font-size: clamp(17px, 1.55vw, 21px); white-space: nowrap; }
+.kp-escalier p { line-height: 1.35; }
+.kp-escalier__marches { display: flex; gap: 6px; margin-bottom: 4px; }
+.kp-escalier__marches i { width: 14px; height: 14px; border: 3px solid var(--kp-encre); border-radius: 50%; background: #d6dade; }
+
+.kp-pendu { display: grid; justify-items: center; margin-top: var(--kp-air); padding: 78px var(--kp-cote) 88px; }
+.kp-pendu ul { display: grid; grid-template-columns: repeat(3, minmax(0, 300px)); gap: 40px; margin-top: 52px; }
+.kp-pendu .kp-photo { display: block; margin-bottom: 14px; }
+.kp-pendu .kp-croix { height: auto; aspect-ratio: 1; }
+.kp-pendu h3 { font-size: 21px; }
+.kp-pendu__suite { display: flex; flex-wrap: wrap; justify-content: center; gap: 18px 26px; margin-top: 52px; }
+
+/* 7. Les papiers : une chemise en carton, des pièces tapées à la machine */
+.kp-papiers { max-width: 1000px; margin: 0 auto; }
+.kp-papiers__onglets { display: flex; gap: 10px; padding-left: 34px; }
+
+.kp-papiers__onglets a {
+	padding: 11px 20px 9px;
+	border-radius: 14px 8px 0 0;
+	background: #b58a58;
+	line-height: 1.2;
+	white-space: nowrap;
+}
+
+.kp-papiers__onglets [aria-current] { background: #dcb985; }
+.kp-papiers__chemise { padding: 26px clamp(14px, 3vw, 34px) 34px; border-radius: 6px 22px 8px 18px; background: repeating-linear-gradient(90deg, rgba(90, 55, 20, .06) 0 2px, transparent 2px 9px), #dcb985; box-shadow: var(--kp-relief-papier); }
+
+.kp-papiers__feuille {
+	position: relative;
+	display: grid;
+	gap: 34px;
+	padding: 44px clamp(20px, 5vw, 64px) 54px;
+	background: #fdfbf3;
+	box-shadow: 4px 4px 0 rgba(27, 29, 33, .2), 9px 9px 0 -1px #f4eedb, 12px 12px 0 rgba(27, 29, 33, .2);
+	font-size: 17px;
+	rotate: -.4deg;
+}
+
+.kp-papiers__feuille section { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 4px 20px; }
+.kp-papiers__feuille section > * { grid-column: 2; }
+.kp-papiers__feuille .kp-papiers__piece { grid-column: 1; color: var(--kp-doux); font-size: 14px; line-height: 27px; }
+.kp-papiers__feuille h2 { font: 400 21px/1.3 "Special Elite", "Courier New", monospace; text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 2px; }
+.kp-papiers__tampon { position: absolute; top: 30px; right: clamp(18px, 5vw, 60px); padding: 7px 18px 3px; border-width: 3px; font-size: 22px; rotate: 6deg; }
+
+@media (max-width: 1080px) {
+	.kp-casiers { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+	.kp-voyage { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 46px 30px; }
+	.kp-fil__photos { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 44px 24px; }
+	.kp-escalier { grid-template-columns: minmax(0, 1fr); }
+	.kp-escalier li { min-height: 0; }
+}
+
+@media (max-width: 900px) {
+	.kp-poste__papier { grid-template-columns: minmax(0, 1fr); padding: 26px 20px 26px; background: var(--kp-jauni); }
+	.kp-autour,
+	.kp-suivi,
+	.kp-sujet { grid-template-columns: minmax(0, 1fr); }
+	.kp-autour { gap: 34px; }
+	.kp-bordereau__cases { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+	.kp-bordereau__cases > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
+
+@media (max-width: 760px) {
+	.kp-casiers { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+	.kp-casier > span { gap: 14px; padding: 30px 14px 40px; }
+	.kp-casier__bas { padding: 0 2px; }
+	.kp-casier .kp-tampon { padding-inline: 6px; font-size: 13px; letter-spacing: 0; }
+	.kp-casier__serrure { width: 28px; height: 28px; }
+	.kp-grille { --rangs: 3; --par: 2; }
+	.kp-grille__poutre { height: 62px; }
+	.kp-grille__poutre:nth-child(3) { display: block; }
+	.kp-grille__pochons { gap: 44px 20px; }
+	.kp-pochon__scotch { width: 74px; height: 28px; }
+	.kp-classeur { padding: 26px 14px 30px 30px; background: linear-gradient(90deg, rgba(0, 0, 0, .35) 0 14px, var(--kp-encre) 14px 17px, transparent 17px), #701e2c url("../../assets/images/matieres/carton-bordeaux.webp") 0 0 / 600px repeat; }
+	.kp-intercalaire__onglet { margin-left: calc(40px + var(--decale) * 5%); padding-inline: 16px; font-size: 16px; }
+	.kp-intercalaire__page { padding: 12px 14px 18px 46px; background-position: 38px 0, 0 0; }
+	.kp-intercalaire__page::before { left: -24px; width: 58px; background-size: 58px 28px; }
+	.kp-intercalaire summary { font-size: 16px; }
+	.kp-intercalaire details > div { padding-right: 0; }
+	.kp-poste__bas { flex-wrap: wrap; }
+	.kp-voyage { gap: 40px 16px; }
+	.kp-voyage .kp-etiquette { padding: 18px 12px 16px; font-size: 14px; }
+	.kp-voyage h2 { font-size: 17px; }
+	.kp-carton { padding: 46px 12px 40px; }
+	.kp-carton__marque { font-size: 16px; }
+	.kp-bordereau__cases > div { padding: 10px 11px 14px; }
+	.kp-bordereau__cases dt { font-size: 13px; letter-spacing: -.3px; }
+	.kp-bordereau__cases dd { font-size: 17px; }
+	.kp-suites { grid-template-columns: minmax(0, 1fr); gap: 34px; }
+	.kp-pages__tete .kp-feutre { font-size: 15px; }
+	.kp-suivi { padding-top: 26px; }
+	.kp-sujet { gap: 60px; }
+	.kp-toise { gap: 7px; }
+	.kp-toise figure .kp-photo { width: calc(var(--cm) * var(--u) * .66); padding: 5px; }
+	.kp-toise .kp-titre { padding-inline: .95em; font-size: 13px; }
+	.kp-fil__photos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+	.kp-fil__photos li:last-child { grid-column: 1 / -1; width: calc(50% - 12px); margin: 0 auto; }
+	.kp-pendu ul { grid-template-columns: minmax(0, 250px); }
+	.kp-papiers__onglets { gap: 6px; padding-left: 8px; }
+	.kp-papiers__onglets a { padding: 10px 9px 8px; font-size: 13px; }
+	.kp-papiers__feuille { padding-top: 84px; font-size: 16px; }
+	.kp-papiers__feuille section { grid-template-columns: minmax(0, 1fr); }
+	.kp-papiers__feuille section > *,
+	.kp-papiers__feuille .kp-papiers__piece { grid-column: 1; }
+	.kp-papiers__feuille h2 { font-size: 19px; }
+}

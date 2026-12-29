@@ -4,11 +4,13 @@
  */
 
 .kp-rail {
-	--ecart: 20px;
+	--ecart: 26px;
 	display: grid;
 	grid-auto-flow: column;
 	grid-auto-columns: calc((100% - (var(--par) - 1) * var(--ecart)) / var(--par));
 	gap: var(--ecart);
+	padding: 18px 8px 14px;                                /* la place des scotchs et des reliefs */
+	margin: -18px -8px -14px;
 	overflow-x: auto;
 	overscroll-behavior-x: contain;
 	scroll-snap-type: x mandatory;
@@ -23,6 +25,6 @@
 .kp-rail__fleches:not(:has(button:enabled)) { visibility: hidden; }
 
 @media (max-width: 760px) {
-	.kp-rail { --ecart: 12px; }
+	.kp-rail { --ecart: 16px; }
 	.kp-rail__fleches { display: none; }                   /* au doigt */
 }
