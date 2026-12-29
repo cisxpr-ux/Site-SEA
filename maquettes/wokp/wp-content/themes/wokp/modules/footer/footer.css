@@ -46,23 +46,9 @@
 .kp-footer__contenu {
 	display: grid;
 	gap: 6px;
-	max-width: 1180px;
+	max-width: 900px;
 	margin: 0 auto;
 }
-
-/* Le club, puis les liens */
-.kp-footer__haut {
-	display: grid;
-	grid-template-columns: minmax(0, 1.7fr) repeat(3, minmax(0, 1fr));
-	gap: 32px 40px;
-	margin-bottom: 26px;
-}
-.kp-footer__haut h2 {
-	margin: 0 0 8px;
-	font: 400 15px/1.3 "Ultra", Georgia, serif;
-	text-transform: uppercase;
-}
-.kp-footer__liens a { display: inline-block; padding: 3px 0; font-size: 22px; }
 
 /* Notre tampon, encre rouge posée de travers ; l'encre un peu inégale :
    un grain de papier (bruit SVG) mange des points çà et là */
@@ -109,8 +95,6 @@
 
 /* Téléphone : bande et tampon plus petits, texte un peu plus petit */
 @media (max-width: 767px) {
-	.kp-footer__haut { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 20px; }
-	.kp-footer__club { grid-column: 1 / -1; }
 	.kp-footer__bande  { height: 46px; margin-block: -23px; }
 	.kp-footer__calque { padding: 46px 16px 28px; }
 	.kp-footer__tampon { width: 116px; height: 116px; }

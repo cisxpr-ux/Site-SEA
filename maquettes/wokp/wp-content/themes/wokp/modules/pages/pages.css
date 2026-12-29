@@ -1,6 +1,6 @@
 /**
  * WoKp — Module pages : les pages de la boutique. Une mise en scène chacune,
- * dans l'ordre de pages.php ; les matières viennent du kit (page.css).
+ * dans l'ordre de pages.php ; les matières viennent du kit (kit.css).
  */
 
 .kp-pages { padding-bottom: var(--kp-air); overflow-x: clip; }

@@ -52,7 +52,7 @@
 .kp-header *::after { box-sizing: border-box; }
 
 .kp-header__inner {
-	max-width: 1290px;
+	max-width: 1200px;
 	margin: 0 auto;
 	display: flex;
 	align-items: center;
@@ -252,7 +252,6 @@ html.kp-scene-ouverte .kp-logo__img--rouge { mask-position: 0 0; }
 .kp-header__inner > nav {
 	position: relative;
 	top: -30px;
-	margin-left: auto;
 }
 
 .kp-menu {
@@ -268,7 +267,7 @@ html.kp-scene-ouverte .kp-logo__img--rouge { mask-position: 0 0; }
 	position: relative;
 	overflow: hidden;                                      /* garde le reflet dans la plaque */
 	display: block;
-	padding: 8px 18px 9px;
+	padding: 8px 20px 9px;
 	white-space: nowrap;                                   /* un intitulé sur une seule ligne */
 	background:
 		radial-gradient(circle at 10px 50%, var(--kp-encre) 0 2px, transparent 2.5px),               /* rivet gauche */
@@ -276,7 +275,7 @@ html.kp-scene-ouverte .kp-logo__img--rouge { mask-position: 0 0; }
 		var(--kp-papier);
 	color: var(--kp-encre);
 	font-family: var(--kp-font-slogan);
-	font-size: 12.5px;
+	font-size: 14px;
 	letter-spacing: .5px;
 	text-transform: uppercase;                             /* Ultra : toujours en majuscules */
 	text-decoration: none;
@@ -323,70 +322,6 @@ html.kp-scene-ouverte .kp-logo__img--rouge { mask-position: 0 0; }
 /* La feuille du panneau de menu n'existe que sous 1200px (voir Responsive) */
 .kp-panneau,
 .kp-panneau-fibres { display: none; }
-
-/* ==========================================================================
-   L'annonce et les outils de la boutique
-   ========================================================================== */
-
-.kp-annonce {
-	display: grid;
-	height: 34px;
-	margin: 0 -16px 6px;
-	background: var(--kp-encre);
-	color: var(--kp-papier);
-	font: 400 14px/34px "Permanent Marker", cursive;
-	text-align: center;
-	white-space: nowrap;
-}
-.kp-annonce p {
-	grid-area: 1 / 1;
-	margin: 0;
-	opacity: 0;
-	visibility: hidden;
-	translate: 0 7px;
-	transition: opacity .3s ease, translate .3s ease, visibility .3s;
-}
-.kp-annonce p.est-la { opacity: 1; visibility: visible; translate: 0 0; }
-.kp-annonce a { margin-left: 6px; color: #ffd93b; text-decoration: underline; text-underline-offset: 3px; }
-
-/* Trois petites plaques carrées, vissées à côté du menu */
-.kp-outils {
-	position: relative;
-	top: -30px;                                            /* à la hauteur du menu */
-	display: flex;
-	gap: 10px;
-}
-.kp-outils > * {
-	position: relative;
-	display: grid;
-	place-items: center;
-	width: 42px;
-	height: 42px;
-	padding: 0;
-	border: 3px solid var(--kp-encre);
-	border-radius: 14px 5px 12px 6px;
-	background: var(--kp-papier);
-	color: var(--kp-encre);
-	box-shadow: 3px 3px 0 var(--kp-encre);
-	rotate: -2deg;
-	transition: translate .12s ease, box-shadow .12s ease;
-}
-.kp-outils > :nth-child(even) { rotate: 3deg; border-radius: 5px 14px 6px 12px; }
-.kp-outils > :active { translate: 3px 3px; box-shadow: 0 0 0 var(--kp-encre); }
-.kp-outils__nombre {
-	position: absolute;
-	top: -12px;
-	right: -12px;
-	display: grid;
-	place-items: center;
-	min-width: 24px;
-	height: 24px;
-	border: 3px solid var(--kp-encre);
-	border-radius: 50%;
-	background: #ffd93b;
-	font: 700 12px/1 "Nunito", sans-serif;
-}
-.kp-outils__nombre[hidden] { display: none; }
 
 /* ==========================================================================
    Bouton menu : un carré de carton bordeaux, le même que le panneau du menu
@@ -524,7 +459,7 @@ html.kp-scene-ouverte .kp-logo__img--rouge { mask-position: 0 0; }
 .kp-corde {
 	position: absolute;
 	top: 0;
-	right: 0;                                              /* à côté du panier, pas dessus */
+	right: 48px;
 	z-index: 2;                                            /* devant le contenu du header */
 	width: 120px;                                          /* image en 2 : 3 (objets/cordelette-zygzwag.webp) : 120 x 180 */
 	padding: 0;
@@ -719,7 +654,7 @@ html.kp-scene-ouverte {
    ========================================================================== */
 
 /* Grand écran : logo et menu sur une seule ligne, plaques jamais renvoyées à la ligne */
-@media (min-width: 1280px) {
+@media (min-width: 1200px) {
 	.kp-header__inner,
 	.kp-menu { flex-wrap: nowrap; }
 
@@ -730,11 +665,10 @@ html.kp-scene-ouverte {
 
 /* Sous 1200px (tablette, mobile, zoom 175 %) : logo à gauche, hamburger à droite.
    Le menu devient un panneau qui descend sous le rideau quand on l'ouvre. */
-@media (max-width: 1279px) {
+@media (max-width: 1199px) {
 	.kp-header__inner { flex-wrap: nowrap; }
 
 	.kp-burger { display: block; }
-	.kp-outils { top: 0; margin-left: auto; }
 
 	/* Panneau du menu : une boule de carton bordeaux qui se déplie, puis est scotchée */
 	.kp-header__inner > nav {
@@ -828,12 +762,6 @@ html.kp-scene-ouverte {
 
 /* Mobile : plaques un peu plus serrées (les rivets gardent leur place) */
 @media (max-width: 640px) {
-	.kp-header__inner { gap: 10px; }
-	.kp-outils { gap: 7px; }
-	.kp-outils > * { width: 38px; height: 38px; }
-	.kp-outils > a { display: none; }                      /* le compte : dans le footer */
-	.kp-annonce { font-size: 12px; }
-
 	.kp-menu a { padding: 7px 18px 8px; }
 }
 

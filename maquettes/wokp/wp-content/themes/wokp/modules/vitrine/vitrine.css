@@ -1,9 +1,9 @@
 /**
  * WoKp — Module vitrine : les sections, dans l'ordre de vitrine.php. Les
- * matières viennent du kit (page.css), les cartes du module carte.
+ * matières viennent du kit (kit.css), les cartes du module carte.
  */
 
-.kp-vitrine { position: relative; padding-top: 40px; }
+.kp-vitrine { position: relative; padding-top: 40px; overflow-x: clip; }   /* une affiche qui arrive ne pousse pas la page */
 
 /* 1. Les affiches, collées au mur l'une sur l'autre */
 .kp-affiches__mur { position: relative; display: grid; }
@@ -117,7 +117,6 @@
 .kp-chouchous .kp-rail { --par: 3; min-width: 0; }
 
 /* 6. Tout l'étal */
-.kp-etal { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 42px 26px; }
 
 /* 7. Trouver */
 .kp-trouver { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: clamp(30px, 5vw, 76px); }
@@ -175,7 +174,6 @@
 	.kp-nouveautes { --par: 2.5; }
 	.kp-rayons { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 	.kp-chouchous { grid-template-columns: minmax(0, 1fr); }
-	.kp-etal { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 	.kp-trouver { grid-template-columns: minmax(0, 1fr); }
 }
 
@@ -188,7 +186,6 @@
 	.kp-chouchous .kp-rail { --par: 1.6; }
 	.kp-rayons { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
 	.kp-porte > span { padding: 38px 12px 30px; gap: 16px; }
-	.kp-etal { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 14px; }
 	.kp-trouver__onglets { gap: 6px; margin-left: 6px; }
 	.kp-trouver__onglets button { padding: 0 11px 4px; font-size: 14px; }
 	.kp-trouver__ligne { grid-template-columns: 66px 1fr auto; gap: 12px; }

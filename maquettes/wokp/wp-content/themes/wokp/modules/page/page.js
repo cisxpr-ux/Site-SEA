@@ -89,7 +89,7 @@
 		var remettre = function () {
 			var repere = document.querySelectorAll( REPERES )[ garde.rang ];
 			if ( actif && repere ) {
-				window.scrollTo( { top: repere.getBoundingClientRect().top + window.scrollY + garde.depasse, behavior: 'instant' } );
+				window.scrollTo( 0, repere.getBoundingClientRect().top + window.scrollY + garde.depasse );
 			}
 		};
 		var lacher = function () {

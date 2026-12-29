@@ -4,7 +4,7 @@
  * 1. Mesure la hauteur du header fixe (espace réservé dessous, mur MEG)
  *    et cale le header sous la barre du haut (WordPress ou barre de contrôle
  *    WoKp Core) quand elle est là.
- * 2. Gère le bouton menu (sous 1280px) : ouvrir, fermer (animation à l'envers),
+ * 2. Gère le bouton menu (sous 1200px) : ouvrir, fermer (animation à l'envers),
  *    Échap, fermeture au clic sur un lien ou quand l'écran redevient large.
  * 3. Easter egg : la cordelette ZygZwag, la section Lost, et le logo qui
  *    les referme avec leur animation avant de changer de page.
@@ -136,7 +136,7 @@
 	});
 
 	// Écran redevenu large : le menu reprend sa place normale, fermé
-	window.matchMedia('(min-width: 1280px)').addEventListener('change', function (e) {
+	window.matchMedia('(min-width: 1200px)').addEventListener('change', function (e) {
 		if (e.matches) {
 			basculer(false, true);                    // sans animation : le menu reprend sa place
 		}
@@ -473,22 +473,4 @@
 		var doux = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 		window.scrollTo({ top: 0, behavior: doux ? 'smooth' : 'auto' });
 	});
-})();
-
-// Les annonces : une phrase toutes les six secondes, arrêtées quand on les lit.
-(function () {
-	var bande = document.querySelector('.kp-annonce');
-	if (!bande || matchMedia('(prefers-reduced-motion: reduce)').matches) {
-		return;
-	}
-	var textes = bande.querySelectorAll('p');
-	var rang = 0;
-	setInterval(function () {
-		if (bande.matches(':hover, :focus-within')) {
-			return;
-		}
-		textes[rang].classList.remove('est-la');
-		rang = (rang + 1) % textes.length;
-		textes[rang].classList.add('est-la');
-	}, 6000);
 })();

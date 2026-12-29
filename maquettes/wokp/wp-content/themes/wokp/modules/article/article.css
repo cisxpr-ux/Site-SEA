@@ -1,6 +1,6 @@
 /**
  * WoKp — Module article : la feuille de bristol, les fiches de la liste,
- * l'avis de recherche, le trait de feutre de ce qui n'est pas décidé. Les matières viennent du kit (page.css).
+ * l'avis de recherche, le trait de feutre de ce qui n'est pas décidé. Les matières viennent du kit (kit.css).
  */
 
 .kp-article { overflow-x: clip; max-width: 940px; margin: 0 auto; padding: clamp(44px, 5vw, 70px) clamp(24px, 4vw, 56px) var(--kp-air); }

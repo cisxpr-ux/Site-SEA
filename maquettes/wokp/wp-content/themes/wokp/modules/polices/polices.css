@@ -7,12 +7,12 @@
  * | Police           | Usage                                        |
  * |------------------|----------------------------------------------|
  * | Rye              | logo                                         |
- * | Ultra            | titres, menu, noms                           |
- * | Sancreek         | titres fun                                   |
+ * | Ultra            | menu et slogans                              |
+ * | Sancreek         | craie, titres fun                            |
  * | Nunito           | texte courant (400, 700)                     |
  * | Caveat           | écriture au stylo (600)                      |
- * | Permanent Marker | boutons, liens, notes                        |
- * | Special Elite    | texte tapé à la machine                      |
+ * | Permanent Marker | feutre                                       |
+ * | Special Elite    | texte tapé à la machine (fiches)             |
  */
 
 @font-face { font-family: "Rye";              src: url("../../assets/fonts/rye-400-normal.woff2") format("woff2");              font-weight: 400; font-display: block; }

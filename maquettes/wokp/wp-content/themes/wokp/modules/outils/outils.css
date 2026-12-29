@@ -1,0 +1,97 @@
+/**
+ * WoKp — Module outils : ce que la boutique ajoute autour de ses pages :
+ * l'annonce en haut du rideau, la recherche, le compte et le panier à côté du
+ * menu, le club et les liens au-dessus du tampon du footer.
+ */
+
+.kp-annonce {
+	display: grid;
+	height: 34px;
+	margin: 0 -16px 6px;
+	background: var(--kp-encre);
+	color: var(--kp-papier);
+	font: 400 14px/34px "Permanent Marker", cursive;
+	text-align: center;
+	white-space: nowrap;
+}
+.kp-annonce p {
+	grid-area: 1 / 1;
+	margin: 0;
+	opacity: 0;
+	visibility: hidden;
+	translate: 0 7px;
+	transition: opacity .3s ease, translate .3s ease, visibility .3s;
+}
+.kp-annonce p.est-la { opacity: 1; visibility: visible; translate: 0 0; }
+.kp-annonce a { margin-left: 6px; color: #ffd93b; text-decoration: underline; text-underline-offset: 3px; }
+
+/* Trois petites plaques carrées, vissées à côté du menu */
+.kp-outils {
+	position: relative;
+	top: -30px;                                            /* à la hauteur du menu */
+	display: flex;
+	gap: 10px;
+}
+.kp-outils > * {
+	position: relative;
+	display: grid;
+	place-items: center;
+	width: 42px;
+	height: 42px;
+	padding: 0;
+	border: 3px solid var(--kp-encre);
+	border-radius: 14px 5px 12px 6px;
+	background: var(--kp-papier);
+	color: var(--kp-encre);
+	box-shadow: 3px 3px 0 var(--kp-encre);
+	rotate: -2deg;
+	transition: translate .12s ease, box-shadow .12s ease;
+}
+.kp-outils > :nth-child(even) { rotate: 3deg; border-radius: 5px 14px 6px 12px; }
+.kp-outils > :active { translate: 3px 3px; box-shadow: 0 0 0 var(--kp-encre); }
+.kp-outils__nombre {
+	position: absolute;
+	top: -12px;
+	right: -12px;
+	display: grid;
+	place-items: center;
+	min-width: 24px;
+	height: 24px;
+	border: 3px solid var(--kp-encre);
+	border-radius: 50%;
+	background: #ffd93b;
+	font: 700 12px/1 "Nunito", sans-serif;
+}
+.kp-outils__nombre[hidden] { display: none; }
+
+/* Le menu, serré contre ses outils */
+.kp-outils { margin-left: -12px; }
+
+/* Au-dessus du tampon : le club, puis les liens */
+.kp-pied {
+	display: grid;
+	grid-template-columns: minmax(0, 1.7fr) repeat(3, minmax(0, 1fr));
+	gap: 32px 40px;
+	max-width: 1180px;
+	margin: 0 auto 26px;
+	text-align: left;
+}
+.kp-pied h2 { margin: 0 0 8px; font: 400 15px/1.3 "Ultra", Georgia, serif; text-transform: uppercase; }
+.kp-pied__liens a { display: inline-block; padding: 3px 0; font-size: 22px; }
+
+/* Le menu est replié (header.css) : les outils à la hauteur de son bouton */
+@media (max-width: 1199px) {
+	.kp-outils { top: 0; margin-left: auto; }
+}
+
+@media (max-width: 767px) {
+	.kp-pied { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 20px; }
+	.kp-pied__club { grid-column: 1 / -1; }
+}
+
+@media (max-width: 640px) {
+	.kp-outils { gap: 7px; }
+	.kp-outils > * { width: 38px; height: 38px; }
+	.kp-outils > a { display: none; }                      /* le compte : dans le footer */
+	.kp-annonce { font-size: 12px; }
+}
