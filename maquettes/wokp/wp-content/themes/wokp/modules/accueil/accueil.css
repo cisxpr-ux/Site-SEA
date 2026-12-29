@@ -2781,7 +2781,5 @@ html[data-kp-dessus="4"] .kp-acc-origami:is([data-kp-origami="0"], [data-kp-orig
 	.kp-pochon__etiquette::after { transition: none; }
 }
 
-/* Toute la carte du pochon mène à sa collection */
-.kp-pochon { position: relative; }
-.kp-pochon__lien { color: inherit; text-decoration: none; }
-.kp-pochon__lien::before { content: ""; position: absolute; inset: 0; z-index: 2; }
+/* Tout le pochon mène à sa collection */
+.kp-pochon__lien { position: absolute; inset: 0; z-index: 2; }
