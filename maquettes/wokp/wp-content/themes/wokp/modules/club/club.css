@@ -1,0 +1,78 @@
+/**
+ * WoKp — Module club : la pilule, le formulaire, le mur, la page.
+ */
+
+.kp-pilule {
+	position: fixed;
+	right: clamp(12px, 1.6vw, 24px);
+	bottom: clamp(12px, 1.6vw, 24px);
+	z-index: 15;
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	height: 56px;
+	padding: 0 24px 0 20px;
+	border-radius: 999px;
+	background: var(--kp-encre);
+	color: var(--kp-blanc);
+	font: 400 16px/1 "Permanent Marker", cursive;
+}
+
+.kp-club__wokp { height: 200px; width: auto; margin: 0 auto 20px; }
+.kp-club__avantages { display: grid; gap: 14px; margin-bottom: 24px; }
+.kp-club__avantages dt { font: 400 16px/1.4 "Ultra", serif; text-transform: uppercase; }
+.kp-club__avantages dd { color: var(--kp-doux); }
+
+.kp-club__formulaire { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; margin-top: 16px; }
+.kp-club__piege { position: absolute; left: -9999px; }
+.kp-club__ligne { display: flex; gap: 10px; }
+
+.kp-club__ligne input {
+	flex: 1;
+	min-width: 0;
+	height: 52px;
+	padding: 0 20px;
+	border: 0;
+	border-radius: 999px;
+	background: var(--kp-papier);
+	color: var(--kp-encre);
+}
+
+.kp-club__accord { display: flex; align-items: center; gap: 10px; font-size: 14px; }
+.kp-club__accord input { width: 20px; height: 20px; margin: 0; accent-color: var(--kp-encre); flex: none; }
+.kp-club__accord a { text-decoration: underline; }
+.kp-club__reponse { font-weight: 700; }
+.kp-club__reponse:empty { display: none; }
+
+.kp-mur { position: relative; display: grid; place-items: center; padding: 70px var(--kp-cote); background: var(--kp-papier); overflow: hidden; }
+.kp-mur__fond { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+.kp-mur__carte {
+	position: relative;
+	display: grid;
+	justify-items: center;
+	gap: 4px;
+	width: min(760px, 100%);
+	padding: 30px clamp(18px, 3vw, 40px);
+	border-radius: var(--kp-r1);
+	background: var(--kp-blanc);
+	text-align: center;
+	text-wrap: balance;
+}
+
+.kp-mur__bande { display: flex; align-items: center; justify-content: center; gap: clamp(8px, 1.6vw, 20px); margin-bottom: 14px; }
+.kp-mur__bande img { width: auto; height: clamp(56px, 8vw, 92px); }
+.kp-mur__bande .kp-mur__logo { height: clamp(76px, 11vw, 128px); }
+.kp-mur__carte .kp-suite { margin-top: 14px; }
+
+.kp-club-page { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .8fr); gap: 40px; align-items: center; }
+.kp-club-page .kp-club__avantages { margin-top: 24px; }
+
+@media (max-width: 760px) {
+	.kp-pilule { height: 48px; padding: 0 18px 0 15px; font-size: 15px; }
+	.kp-mur__bande { gap: 6px; }
+	.kp-mur__bande img { height: 44px; }
+	.kp-mur__bande .kp-mur__logo { height: 62px; }
+	.kp-club-page { grid-template-columns: minmax(0, 1fr); }
+	.kp-club-page > img { order: -1; height: 240px; width: auto; margin: 0 auto; }
+}

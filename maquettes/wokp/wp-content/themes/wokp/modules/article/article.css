@@ -1,0 +1,41 @@
+/**
+ * WoKp — Module article : la colonne, le contenu, la liste, l'avis de
+ * recherche, les questions.
+ */
+
+.kp-article { max-width: 1000px; margin: 0 auto; padding: clamp(28px, 4vw, 60px) var(--kp-cote) var(--kp-air); }
+.kp-article > .kp-titre { margin-bottom: 14px; }
+.kp-article__contenu { margin-top: 26px; font-size: 17px; }
+.kp-article__contenu > * + * { margin-top: 18px; }
+.kp-article__contenu > h2,
+.kp-article__contenu > h3 { margin-top: 40px; font: 400 24px/1.25 "Ultra", serif; text-transform: uppercase; }
+.kp-article__contenu > p a { text-decoration: underline; text-underline-offset: 3px; }
+.kp-article__contenu > img { border-radius: var(--kp-r2); }
+
+.kp-article__liste { display: grid; gap: 16px; margin-top: 26px; }
+.kp-article__liste a { display: grid; justify-items: start; gap: 10px; padding: 26px; border-radius: var(--kp-r1); background: var(--kp-papier); }
+.kp-article__liste .kp-titre { white-space: normal; }
+.kp-article__pages { display: flex; gap: 28px; margin-top: 30px; }
+
+.kp-avis { display: grid; justify-items: center; gap: 4px; padding: 40px 20px; border-radius: var(--kp-r1); background: var(--kp-jaune); text-align: center; }
+.kp-avis img { width: auto; height: 300px; margin: 18px 0; }
+.kp-avis .kp-bouton { margin-top: 20px; }
+
+.kp-questions { display: grid; gap: 12px; }
+.kp-questions details { padding: 0 24px; border-radius: var(--kp-r2); background: var(--kp-papier); }
+
+.kp-questions summary {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+	min-height: 66px;
+	font: 400 18px/1.3 "Permanent Marker", cursive;
+	list-style: none;
+	cursor: pointer;
+}
+
+.kp-questions summary::-webkit-details-marker { display: none; }
+.kp-questions summary .kp-icone { transition: rotate .2s; }
+.kp-questions [open] summary .kp-icone { rotate: 45deg; }
+.kp-questions [open] { padding-bottom: 22px; }

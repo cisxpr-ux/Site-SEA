@@ -1,0 +1,647 @@
+<!doctype html>
+<html lang="fr-FR">
+<head>
+<meta name="robots" content="noindex">
+<script>window.WOKP_VITRINE={"racine":"https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp"}</script>
+<script src="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/vitrine.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>World Of K&amp;D Pets</title>
+<script>
+(function () {
+	try {
+		var nav = performance.getEntriesByType('navigation')[0];
+		if (nav && (nav.type === 'reload' || nav.type === 'back_forward') && sessionStorage.getItem('kp-defilement:' + location.pathname)) {
+			document.documentElement.classList.add('kp-reprise');
+			setTimeout(function () {
+				document.documentElement.classList.remove('kp-reprise'); // page.js n'est pas venu : la page se montre quand même
+			}, 3000);
+		}
+	} catch {
+		// stockage bloqué : rien de retenu, la page se montre tout de suite
+	}
+})();
+</script>
+<link rel="preload" href="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/themes/wokp/assets/fonts/ultra-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/themes/wokp/assets/fonts/permanent-marker-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/themes/wokp/assets/fonts/nunito-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel='stylesheet' id='wokp-page-css' href='https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/themes/wokp/modules/page/page.css?ver=1798583124' media='all' />
+<link rel='stylesheet' id='wokp-polices-css' href='https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/themes/wokp/modules/polices/polices.css?ver=1798583781' media='all' />
+<link rel='stylesheet' id='wokp-tiroirs-css' href='https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/themes/wokp/modules/tiroirs/tiroirs.css?ver=1798583124' media='all' />
+<link rel='stylesheet' id='wokp-rail-css' href='https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/themes/wokp/modules/rail/rail.css?ver=1798583501' media='all' />
+<link rel='stylesheet' id='wokp-header-css' href='https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/themes/wokp/modules/header/header.css?ver=1798583501' media='all' />
+<link rel='stylesheet' id='wokp-recherche-css' href='https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/themes/wokp/modules/recherche/recherche.css?ver=1798583631' media='all' />
+<link rel='stylesheet' id='wokp-panier-css' href='https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/themes/wokp/modules/panier/panier.css?ver=1798583124' media='all' />
+<link rel='stylesheet' id='wokp-carte-css' href='https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/themes/wokp/modules/carte/carte.css?ver=1798583501' media='all' />
+<link rel='stylesheet' id='wokp-accueil-css' href='https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/themes/wokp/modules/accueil/accueil.css?ver=1798583501' media='all' />
+<link rel='stylesheet' id='wokp-produit-css' href='https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/themes/wokp/modules/produit/produit.css?ver=1798583423' media='all' />
+<link rel='stylesheet' id='wokp-club-css' href='https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/themes/wokp/modules/club/club.css?ver=1798583631' media='all' />
+<link rel='stylesheet' id='wokp-footer-css' href='https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/themes/wokp/modules/footer/footer.css?ver=1798583423' media='all' />
+	<noscript></noscript>
+	</head>
+<body class="home blog wp-theme-wokp theme-wokp woocommerce-no-js">
+	<a class="kp-saut" href="#contenu">Aller au contenu</a>
+	<div class="kp-annonce" role="region" aria-label="Annonces">
+		<button type="button" data-annonce="-1" aria-label="Annonce précédente"><svg class="kp-icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/></svg></button>
+		<div class="kp-annonce__textes">
+							<p class="est-la">Maquette : prix d’essai, rien n’est en vente</p>
+							<p>Six Wokps à adopter <a href="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/boutique/">Rencontre la bande</a></p>
+							<p>Riese s&#039;est encore évadé <a href="#lost">Va voir sa cellule</a></p>
+					</div>
+		<button type="button" data-annonce="1" aria-label="Annonce suivante"><svg class="kp-icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></button>
+	</div>
+	<header class="kp-barre">
+		<nav class="kp-barre__menu" aria-label="Menu principal">
+			<ul><li><a href="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/famille/wokps/">Les Wokps</a></li><li><a href="#nouveautes">Nouveautés</a></li><li><a href="#collections">Collections</a></li><li><a href="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/famille/goodies/">Goodies</a></li><li><a href="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/club/">Le club</a></li><li><a href="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/questions/">Questions</a></li></ul>
+		</nav>
+		<a class="kp-barre__logo" href="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/"><img src="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/themes/wokp/assets/images/logo/logo.webp" width="888" height="500" alt="World Of K&amp;D Pets" fetchpriority="high"></a>
+		<div class="kp-barre__outils">
+			<button type="button" data-ouvre="kp-recherche" aria-label="Chercher"><svg class="kp-icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button>
+							<a class="kp-barre__compte" href="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/maquette/" aria-label="Mon compte"><svg class="kp-icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c.8-4 3.700-6 7.500-6s6.700 2 7.500 6"/></svg></a>
+				<button type="button" data-ouvre="kp-panier" aria-label="Panier"><svg class="kp-icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 8.500h14l-1 12H6z"/><path d="M8.700 11.500V7a3.300 3.300 0 0 1 6.600 0v4.500"/></svg><span class="kp-barre__compteur" data-panier-nombre hidden></span></button>
+						<button class="kp-barre__bouton-menu" type="button" data-ouvre="kp-menu" aria-label="Menu"><svg class="kp-icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg></button>
+		</div>
+	</header>
+	<div class="kp-page">
+<main id="contenu"><h1 class="kp-cache">World Of K&amp;D Pets</h1>	<section class="kp-heros kp-vagues" aria-roledescription="carrousel" aria-label="À la une">
+					<div class="kp-heros__vue kp-heros__vue--sombre est-la">
+				<picture>
+					<source media="(max-width: 760px)" srcset="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/themes/wokp/contenu/images/scenes/heros-bande-tel.webp">
+					<img src="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/themes/wokp/contenu/images/scenes/heros-bande.webp" width="2200" height="920" alt="" fetchpriority="high">				</picture>
+				<div class="kp-heros__texte">
+					<h2 class="kp-titre">Toute la b@nde</h2>
+											<p class="kp-feutre">Bizarres, cousus de travers, fiers de l&#039;être.</p>
+										<a class="kp-bouton" href="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/famille/wokps/">Rencontre-les<svg class="kp-icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></a>
+				</div>
+			</div>
+					<div class="kp-heros__vue kp-heros__vue--sombre" inert>
+				<picture>
+					<source media="(max-width: 760px)" srcset="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/themes/wokp/contenu/images/scenes/heros-zygzwag-tel.webp">
+					<img src="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/themes/wokp/contenu/images/scenes/heros-zygzwag.webp" width="2200" height="920" alt="" fetchpriority="high">				</picture>
+				<div class="kp-heros__texte">
+					<h2 class="kp-titre">ZygZwag</h2>
+											<p class="kp-feutre">Le tout premier Wokp.</p>
+											<p class="kp-feutre">Il ne réfléchit pas droit.</p>
+										<a class="kp-bouton" href="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/produit/zygzwag/">Découvre-le<svg class="kp-icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></a>
+				</div>
+			</div>
+					<div class="kp-heros__vue kp-heros__vue--sombre" inert>
+				<picture>
+					<source media="(max-width: 760px)" srcset="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/themes/wokp/contenu/images/scenes/heros-purple-tel.webp">
+					<img src="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/themes/wokp/contenu/images/scenes/heros-purple.webp" width="2200" height="920" alt="" fetchpriority="high">				</picture>
+				<div class="kp-heros__texte">
+					<h2 class="kp-titre">Purple</h2>
+											<p class="kp-feutre">Elle prend une pause.</p>
+											<p class="kp-feutre">Puis une pause de sa pause.</p>
+										<a class="kp-bouton" href="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/produit/purple/">Réveille-la<svg class="kp-icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></a>
+				</div>
+			</div>
+					<div class="kp-heros__vue kp-heros__vue--claire" inert>
+				<picture>
+					<source media="(max-width: 760px)" srcset="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/themes/wokp/contenu/images/scenes/heros-minis-tel.webp">
+					<img src="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/themes/wokp/contenu/images/scenes/heros-minis.webp" width="2200" height="920" alt="" fetchpriority="high">				</picture>
+				<div class="kp-heros__texte">
+					<h2 class="kp-titre">Les minis</h2>
+											<p class="kp-feutre">Rush court, Lili atterrit.</p>
+											<p class="kp-feutre">Personne ne s&#039;arrête.</p>
+										<a class="kp-bouton" href="#nouveautes">Attrape-les<svg class="kp-icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></a>
+				</div>
+			</div>
+					<div class="kp-heros__vue kp-heros__vue--claire" inert>
+				<picture>
+					<source media="(max-width: 760px)" srcset="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/themes/wokp/contenu/images/scenes/heros-lost-tel.webp">
+					<img src="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/themes/wokp/contenu/images/scenes/heros-lost.webp" width="2200" height="920" alt="" fetchpriority="high">				</picture>
+				<div class="kp-heros__texte">
+					<h2 class="kp-titre">Section Lost</h2>
+											<p class="kp-feutre">Quelqu&#039;un tord les barreaux, la nuit.</p>
+										<a class="kp-bouton" href="#lost">Ouvre la cellule<svg class="kp-icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></a>
+				</div>
+			</div>
+				<div class="kp-heros__guide">
+			<button class="kp-rond" type="button" data-heros="-1" aria-label="Image précédente"><svg class="kp-icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/></svg></button>
+			<span class="kp-heros__rang" aria-hidden="true"><i class="est-la"></i><i></i><i></i><i></i><i></i></span>
+			<button class="kp-rond" type="button" data-heros="1" aria-label="Image suivante"><svg class="kp-icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></button>
+		</div>
+	</section>
+		<section class="kp-section" id="flux">
+		<div class="kp-section__tete">
+			<h2 class="kp-titre kp-titre--petit">Découvre le flux</h2>
+							<div class="kp-rail__fleches">
+		<button class="kp-rond" type="button" data-rail-de="flux" data-sens="-1" aria-label="Précédent"><svg class="kp-icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/></svg></button>
+		<button class="kp-rond" type="button" data-rail-de="flux" data-sens="1" aria-label="Suivant"><svg class="kp-icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></button>
+	</div>
+			</div>
+		<div class="kp-rail kp-flux" data-rail="flux">
+											<article class="kp-film">
+					<div class="kp-film__ecran">
+						<video src="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/themes/wokp/contenu/images/videos/bande.mp4" poster="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/themes/wokp/contenu/images/videos/bande.webp" width="540" height="960" muted loop playsinline preload="none" aria-label="Toute la b@nde"></video>
+						<button class="kp-film__bouton" type="button" aria-label="Lire ou arrêter le film"><svg class="kp-icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 6.500v11l8.500-5.500z" fill="currentColor"/></svg><svg class="kp-icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 7v10"/><path d="M15 7v10"/></svg></button>
+					</div>
+					<a class="kp-film__produit" href="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/famille/wokps/">
+						<img src="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/themes/wokp/assets/images/logo/logo.webp" width="888" height="500" alt="" loading="lazy" decoding="async">						<span><strong>Toute la b@nde</strong>Tous les voir</span>
+					</a>
+				</article>
+											<article class="kp-film">
+					<div class="kp-film__ecran">
+						<video src="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/themes/wokp/contenu/images/videos/zygzwag.mp4" poster="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/themes/wokp/contenu/images/videos/zygzwag.webp" width="540" height="960" muted loop playsinline preload="none" aria-label="ZygZwag"></video>
+						<button class="kp-film__bouton" type="button" aria-label="Lire ou arrêter le film"><svg class="kp-icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 6.500v11l8.500-5.500z" fill="currentColor"/></svg><svg class="kp-icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 7v10"/><path d="M15 7v10"/></svg></button>
+					</div>
+					<a class="kp-film__produit" href="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/produit/zygzwag/">
+						<img width="300" height="300" src="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-photo-zygzwag-300x300.webp" class="attachment-woocommerce_thumbnail size-woocommerce_thumbnail" alt="ZygZwag" decoding="async" fetchpriority="high" srcset="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-photo-zygzwag-300x300.webp 300w, https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-photo-zygzwag-150x150.webp 150w, https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-photo-zygzwag-768x768.webp 768w, https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-photo-zygzwag-600x600.webp 600w, https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-photo-zygzwag-100x100.webp 100w, https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-photo-zygzwag.webp 1000w" sizes="(max-width: 300px) 100vw, 300px" />						<span><strong>ZygZwag</strong><span class="woocommerce-Price-amount amount">39,90&nbsp;<span class="woocommerce-Price-currencySymbol" dir="auto">&euro;</span></span></span>
+					</a>
+				</article>
+											<article class="kp-film">
+					<div class="kp-film__ecran">
+						<video src="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/themes/wokp/contenu/images/videos/minis.mp4" poster="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/themes/wokp/contenu/images/videos/minis.webp" width="540" height="960" muted loop playsinline preload="none" aria-label="Les minis"></video>
+						<button class="kp-film__bouton" type="button" aria-label="Lire ou arrêter le film"><svg class="kp-icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 6.500v11l8.500-5.500z" fill="currentColor"/></svg><svg class="kp-icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 7v10"/><path d="M15 7v10"/></svg></button>
+					</div>
+					<a class="kp-film__produit" href="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/produit/rush/">
+						<img width="300" height="300" src="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-photo-rush-300x300.webp" class="attachment-woocommerce_thumbnail size-woocommerce_thumbnail" alt="Rush" decoding="async" srcset="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-photo-rush-300x300.webp 300w, https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-photo-rush-150x150.webp 150w, https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-photo-rush-768x768.webp 768w, https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-photo-rush-600x600.webp 600w, https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-photo-rush-100x100.webp 100w, https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-photo-rush.webp 1000w" sizes="(max-width: 300px) 100vw, 300px" />						<span><strong>Les minis</strong><span class="woocommerce-Price-amount amount">19,90&nbsp;<span class="woocommerce-Price-currencySymbol" dir="auto">&euro;</span></span></span>
+					</a>
+				</article>
+											<article class="kp-film">
+					<div class="kp-film__ecran">
+						<video src="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/themes/wokp/contenu/images/videos/kord.mp4" poster="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/themes/wokp/contenu/images/videos/kord.webp" width="540" height="960" muted loop playsinline preload="none" aria-label="Kord"></video>
+						<button class="kp-film__bouton" type="button" aria-label="Lire ou arrêter le film"><svg class="kp-icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 6.500v11l8.500-5.500z" fill="currentColor"/></svg><svg class="kp-icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 7v10"/><path d="M15 7v10"/></svg></button>
+					</div>
+					<a class="kp-film__produit" href="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/produit/kord/">
+						<img width="300" height="300" src="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-photo-kord-300x300.webp" class="attachment-woocommerce_thumbnail size-woocommerce_thumbnail" alt="Kord" decoding="async" srcset="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-photo-kord-300x300.webp 300w, https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-photo-kord-150x150.webp 150w, https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-photo-kord-768x768.webp 768w, https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-photo-kord-600x600.webp 600w, https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-photo-kord-100x100.webp 100w, https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-photo-kord.webp 1000w" sizes="(max-width: 300px) 100vw, 300px" />						<span><strong>Kord</strong>Dès <span class="woocommerce-Price-amount amount">19,90&nbsp;<span class="woocommerce-Price-currencySymbol" dir="auto">&euro;</span></span></span>
+					</a>
+				</article>
+					</div>
+	</section>
+		<section class="kp-section" id="nouveautes">
+		<div class="kp-section__tete">
+			<h2 class="kp-titre">Nouveautés</h2>
+				<div class="kp-rail__fleches">
+		<button class="kp-rond" type="button" data-rail-de="nouveautes" data-sens="-1" aria-label="Précédent"><svg class="kp-icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/></svg></button>
+		<button class="kp-rond" type="button" data-rail-de="nouveautes" data-sens="1" aria-label="Suivant"><svg class="kp-icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></button>
+	</div>
+			</div>
+		<div class="kp-rail kp-nouveautes" data-rail="nouveautes">	<article class="kp-carte" data-formats="22-cm" data-prix="39.9" data-date="1798583509">
+		<div class="kp-carte__image">
+			<img width="600" height="600" src="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-carte-zygzwag-600x600.webp" class="attachment-woocommerce_single size-woocommerce_single" alt="ZygZwag" decoding="async" srcset="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-carte-zygzwag-600x600.webp 600w, https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-carte-zygzwag-300x300.webp 300w, https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-carte-zygzwag-150x150.webp 150w, https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-carte-zygzwag-768x768.webp 768w, https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-carte-zygzwag-100x100.webp 100w, https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-carte-zygzwag.webp 1000w" sizes="(max-width: 600px) 100vw, 600px" />			<button class="kp-carte__plus" type="button" data-apercu="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/produit/zygzwag/" aria-label="Choisir ZygZwag"><svg class="kp-icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14"/><path d="M5 12h14"/></svg></button>
+		</div>
+		<h3 class="kp-carte__nom"><a href="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/produit/zygzwag/">ZygZwag</a></h3>
+		<p class="kp-carte__prix"><span class="woocommerce-Price-amount amount">39,90&nbsp;<span class="woocommerce-Price-currencySymbol" dir="auto">&euro;</span></span></p>
+	</article>
+		<article class="kp-carte" data-formats="12-cm 17-cm 22-cm" data-prix="19.9" data-date="1798579910">
+		<div class="kp-carte__image">
+			<img width="600" height="600" src="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-carte-purple-600x600.webp" class="attachment-woocommerce_single size-woocommerce_single" alt="Purple" decoding="async" srcset="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-carte-purple-600x600.webp 600w, https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-carte-purple-300x300.webp 300w, https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-carte-purple-150x150.webp 150w, https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-carte-purple-768x768.webp 768w, https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-carte-purple-100x100.webp 100w, https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-carte-purple.webp 1000w" sizes="(max-width: 600px) 100vw, 600px" />			<button class="kp-carte__plus" type="button" data-apercu="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/produit/purple/" aria-label="Choisir Purple"><svg class="kp-icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14"/><path d="M5 12h14"/></svg></button>
+		</div>
+		<h3 class="kp-carte__nom"><a href="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/produit/purple/">Purple</a></h3>
+		<p class="kp-carte__prix">Dès <span class="woocommerce-Price-amount amount">19,90&nbsp;<span class="woocommerce-Price-currencySymbol" dir="auto">&euro;</span></span></p>
+	</article>
+		<article class="kp-carte" data-formats="12-cm" data-prix="19.9" data-date="1798576311">
+		<div class="kp-carte__image">
+			<img width="600" height="600" src="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-carte-rush-600x600.webp" class="attachment-woocommerce_single size-woocommerce_single" alt="Rush" decoding="async" srcset="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-carte-rush-600x600.webp 600w, https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-carte-rush-300x300.webp 300w, https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-carte-rush-150x150.webp 150w, https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-carte-rush-768x768.webp 768w, https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-carte-rush-100x100.webp 100w, https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-carte-rush.webp 1000w" sizes="(max-width: 600px) 100vw, 600px" />			<button class="kp-carte__plus" type="button" data-apercu="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/produit/rush/" aria-label="Choisir Rush"><svg class="kp-icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14"/><path d="M5 12h14"/></svg></button>
+		</div>
+		<h3 class="kp-carte__nom"><a href="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/produit/rush/">Rush</a></h3>
+		<p class="kp-carte__prix"><span class="woocommerce-Price-amount amount">19,90&nbsp;<span class="woocommerce-Price-currencySymbol" dir="auto">&euro;</span></span></p>
+	</article>
+		<article class="kp-carte" data-formats="12-cm 17-cm 22-cm" data-prix="19.9" data-date="1798572711">
+		<div class="kp-carte__image">
+			<img width="600" height="600" src="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-carte-lili-600x600.webp" class="attachment-woocommerce_single size-woocommerce_single" alt="Lili" decoding="async" srcset="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-carte-lili-600x600.webp 600w, https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-carte-lili-300x300.webp 300w, https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-carte-lili-150x150.webp 150w, https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-carte-lili-768x768.webp 768w, https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-carte-lili-100x100.webp 100w, https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-carte-lili.webp 1000w" sizes="(max-width: 600px) 100vw, 600px" />			<button class="kp-carte__plus" type="button" data-apercu="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/produit/lili/" aria-label="Choisir Lili"><svg class="kp-icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14"/><path d="M5 12h14"/></svg></button>
+		</div>
+		<h3 class="kp-carte__nom"><a href="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/produit/lili/">Lili</a></h3>
+		<p class="kp-carte__prix">Dès <span class="woocommerce-Price-amount amount">19,90&nbsp;<span class="woocommerce-Price-currencySymbol" dir="auto">&euro;</span></span></p>
+	</article>
+		<article class="kp-carte" data-formats="12-cm 17-cm 22-cm" data-prix="19.9" data-date="1798569112">
+		<div class="kp-carte__image">
+			<img width="600" height="600" src="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-carte-domi-600x600.webp" class="attachment-woocommerce_single size-woocommerce_single" alt="Domi" decoding="async" srcset="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-carte-domi-600x600.webp 600w, https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-carte-domi-300x300.webp 300w, https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-carte-domi-150x150.webp 150w, https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-carte-domi-768x768.webp 768w, https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-carte-domi-100x100.webp 100w, https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-carte-domi.webp 1000w" sizes="(max-width: 600px) 100vw, 600px" />			<button class="kp-carte__plus" type="button" data-apercu="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/produit/domi/" aria-label="Choisir Domi"><svg class="kp-icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14"/><path d="M5 12h14"/></svg></button>
+		</div>
+		<h3 class="kp-carte__nom"><a href="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/produit/domi/">Domi</a></h3>
+		<p class="kp-carte__prix">Dès <span class="woocommerce-Price-amount amount">19,90&nbsp;<span class="woocommerce-Price-currencySymbol" dir="auto">&euro;</span></span></p>
+	</article>
+		<article class="kp-carte" data-formats="12-cm 17-cm 22-cm" data-prix="19.9" data-date="1798565513">
+		<div class="kp-carte__image">
+			<img width="600" height="600" src="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-carte-kord-600x600.webp" class="attachment-woocommerce_single size-woocommerce_single" alt="Kord" decoding="async" srcset="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-carte-kord-600x600.webp 600w, https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-carte-kord-300x300.webp 300w, https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-carte-kord-150x150.webp 150w, https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-carte-kord-768x768.webp 768w, https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-carte-kord-100x100.webp 100w, https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-carte-kord.webp 1000w" sizes="(max-width: 600px) 100vw, 600px" />			<button class="kp-carte__plus" type="button" data-apercu="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/produit/kord/" aria-label="Choisir Kord"><svg class="kp-icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14"/><path d="M5 12h14"/></svg></button>
+		</div>
+		<h3 class="kp-carte__nom"><a href="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/produit/kord/">Kord</a></h3>
+		<p class="kp-carte__prix">Dès <span class="woocommerce-Price-amount amount">19,90&nbsp;<span class="woocommerce-Price-currencySymbol" dir="auto">&euro;</span></span></p>
+	</article>
+		<article class="kp-carte" data-formats="" data-prix="7.9" data-date="1798561913">
+		<div class="kp-carte__image">
+			<img width="600" height="600" src="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-carte-badge-600x600.webp" class="attachment-woocommerce_single size-woocommerce_single" alt="Badge ZygZwag" decoding="async" srcset="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-carte-badge-600x600.webp 600w, https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-carte-badge-300x300.webp 300w, https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-carte-badge-150x150.webp 150w, https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-carte-badge-768x768.webp 768w, https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-carte-badge-100x100.webp 100w, https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-carte-badge.webp 1000w" sizes="(max-width: 600px) 100vw, 600px" />			<button class="kp-carte__plus" type="button" data-apercu="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/produit/badge/" aria-label="Choisir Badge ZygZwag"><svg class="kp-icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14"/><path d="M5 12h14"/></svg></button>
+		</div>
+		<h3 class="kp-carte__nom"><a href="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/produit/badge/">Badge ZygZwag</a></h3>
+		<p class="kp-carte__prix"><span class="woocommerce-Price-amount amount">7,90&nbsp;<span class="woocommerce-Price-currencySymbol" dir="auto">&euro;</span></span></p>
+	</article>
+		<article class="kp-carte" data-formats="" data-prix="5.9" data-date="1798558314">
+		<div class="kp-carte__image">
+			<img width="600" height="600" src="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-carte-pogs-600x600.webp" class="attachment-woocommerce_single size-woocommerce_single" alt="Les trois POG" decoding="async" srcset="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-carte-pogs-600x600.webp 600w, https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-carte-pogs-300x300.webp 300w, https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-carte-pogs-150x150.webp 150w, https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-carte-pogs-768x768.webp 768w, https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-carte-pogs-100x100.webp 100w, https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-carte-pogs.webp 1000w" sizes="(max-width: 600px) 100vw, 600px" />			<button class="kp-carte__plus" type="button" data-apercu="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/produit/pogs/" aria-label="Choisir Les trois POG"><svg class="kp-icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14"/><path d="M5 12h14"/></svg></button>
+		</div>
+		<h3 class="kp-carte__nom"><a href="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/produit/pogs/">Les trois POG</a></h3>
+		<p class="kp-carte__prix"><span class="woocommerce-Price-amount amount">5,90&nbsp;<span class="woocommerce-Price-currencySymbol" dir="auto">&euro;</span></span></p>
+	</article>
+	</div>
+	</section>
+		<section class="kp-section" id="collections">
+		<div class="kp-section__tete"><h2 class="kp-titre">Choisis ton pochon</h2>	<div class="kp-rail__fleches">
+		<button class="kp-rond" type="button" data-rail-de="pochons" data-sens="-1" aria-label="Précédent"><svg class="kp-icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/></svg></button>
+		<button class="kp-rond" type="button" data-rail-de="pochons" data-sens="1" aria-label="Suivant"><svg class="kp-icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></button>
+	</div>
+	</div>
+		<div class="kp-rail kp-pochons" data-rail="pochons">
+											<a class="kp-pochon" href="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/famille/skilly-baebies/">
+					<span class="kp-pochon__sac">
+						<img src="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/themes/wokp/assets/images/pochons/skilly-baebies.webp" width="600" height="611" alt="" loading="lazy" decoding="async"><img src="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/themes/wokp/contenu/images/wokps/004-rush.webp" width="900" height="828" alt="" class="kp-pochon__ombre" loading="lazy" decoding="async">					</span>
+					<h3 class="kp-pochon__nom">SKILLY BAEBIES</h3>
+					<span class="kp-suite">Voir plus<svg class="kp-icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span>
+				</a>
+											<a class="kp-pochon" href="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/famille/big-bak-club/">
+					<span class="kp-pochon__sac">
+						<img src="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/themes/wokp/assets/images/pochons/big-bak-club.webp" width="600" height="611" alt="" loading="lazy" decoding="async"><img src="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/themes/wokp/contenu/images/wokps/001-zygzwag.webp" width="787" height="826" alt="" class="kp-pochon__ombre" loading="lazy" decoding="async">					</span>
+					<h3 class="kp-pochon__nom">BIG BAK CLUB</h3>
+					<span class="kp-suite">Voir plus<svg class="kp-icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span>
+				</a>
+											<a class="kp-pochon" href="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/famille/quack-pock/">
+					<span class="kp-pochon__sac">
+						<img src="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/themes/wokp/assets/images/pochons/quack-pock.webp" width="600" height="611" alt="" loading="lazy" decoding="async"><img src="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/themes/wokp/contenu/images/wokps/006-domi.webp" width="647" height="1023" alt="" class="kp-pochon__ombre" loading="lazy" decoding="async">					</span>
+					<h3 class="kp-pochon__nom">QUACK POCK</h3>
+					<span class="kp-suite">Voir plus<svg class="kp-icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span>
+				</a>
+											<a class="kp-pochon" href="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/famille/sad-lost/">
+					<span class="kp-pochon__sac">
+						<img src="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/themes/wokp/assets/images/pochons/sad-lost.webp" width="600" height="611" alt="" loading="lazy" decoding="async"><img src="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/themes/wokp/contenu/images/wokps/000-riese.webp" width="785" height="871" alt="" class="kp-pochon__ombre" loading="lazy" decoding="async">					</span>
+					<h3 class="kp-pochon__nom">SAD LOST</h3>
+					<span class="kp-suite">Voir plus<svg class="kp-icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span>
+				</a>
+											<a class="kp-pochon" href="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/famille/strick-trak/">
+					<span class="kp-pochon__sac">
+						<img src="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/themes/wokp/assets/images/pochons/strick-trak.webp" width="600" height="611" alt="" loading="lazy" decoding="async"><img src="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/themes/wokp/contenu/images/wokps/005-lili.webp" width="900" height="576" alt="" class="kp-pochon__ombre" loading="lazy" decoding="async">					</span>
+					<h3 class="kp-pochon__nom">STRICK TRAK</h3>
+					<span class="kp-suite">Voir plus<svg class="kp-icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span>
+				</a>
+											<a class="kp-pochon" href="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/famille/blistec-limit/">
+					<span class="kp-pochon__sac">
+						<img src="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/themes/wokp/assets/images/pochons/blistec-limit.webp" width="600" height="611" alt="" loading="lazy" decoding="async"><img src="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/themes/wokp/contenu/images/wokps/003-purple.webp" width="1100" height="597" alt="" class="kp-pochon__ombre" loading="lazy" decoding="async">					</span>
+					<h3 class="kp-pochon__nom">BLISTEC LIMIT</h3>
+					<span class="kp-suite">Voir plus<svg class="kp-icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span>
+				</a>
+					</div>
+	</section>
+		<section class="kp-chouchous kp-vagues">
+		<img src="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/themes/wokp/contenu/images/scenes/chouchous.webp" width="2000" height="960" alt="" class="kp-chouchous__mur" loading="lazy" decoding="async">		<div class="kp-chouchous__texte">
+			<img src="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/themes/wokp/contenu/images/wokps/007-kord.webp" width="739" height="853" alt="" class="kp-chouchous__kord" loading="lazy" decoding="async">			<h2 class="kp-titre">Les chouchous</h2>
+			<p class="kp-feutre">Les bizarres que l&#039;atelier préfère.</p>
+			<a class="kp-suite" href="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/boutique/">Toute la boutique<svg class="kp-icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></a>
+		</div>
+		<div class="kp-chouchous__rangee">
+			<div class="kp-rail" data-rail="chouchous">	<article class="kp-carte" data-formats="22-cm" data-prix="39.9" data-date="1798583509">
+		<div class="kp-carte__image">
+			<img width="600" height="600" src="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-carte-zygzwag-600x600.webp" class="attachment-woocommerce_single size-woocommerce_single" alt="ZygZwag" decoding="async" srcset="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-carte-zygzwag-600x600.webp 600w, https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-carte-zygzwag-300x300.webp 300w, https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-carte-zygzwag-150x150.webp 150w, https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-carte-zygzwag-768x768.webp 768w, https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-carte-zygzwag-100x100.webp 100w, https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-carte-zygzwag.webp 1000w" sizes="(max-width: 600px) 100vw, 600px" />			<button class="kp-carte__plus" type="button" data-apercu="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/produit/zygzwag/" aria-label="Choisir ZygZwag"><svg class="kp-icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14"/><path d="M5 12h14"/></svg></button>
+		</div>
+		<h3 class="kp-carte__nom"><a href="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/produit/zygzwag/">ZygZwag</a></h3>
+		<p class="kp-carte__prix"><span class="woocommerce-Price-amount amount">39,90&nbsp;<span class="woocommerce-Price-currencySymbol" dir="auto">&euro;</span></span></p>
+	</article>
+		<article class="kp-carte" data-formats="12-cm 17-cm 22-cm" data-prix="19.9" data-date="1798579910">
+		<div class="kp-carte__image">
+			<img width="600" height="600" src="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-carte-purple-600x600.webp" class="attachment-woocommerce_single size-woocommerce_single" alt="Purple" decoding="async" srcset="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-carte-purple-600x600.webp 600w, https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-carte-purple-300x300.webp 300w, https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-carte-purple-150x150.webp 150w, https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-carte-purple-768x768.webp 768w, https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-carte-purple-100x100.webp 100w, https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-carte-purple.webp 1000w" sizes="(max-width: 600px) 100vw, 600px" />			<button class="kp-carte__plus" type="button" data-apercu="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/produit/purple/" aria-label="Choisir Purple"><svg class="kp-icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14"/><path d="M5 12h14"/></svg></button>
+		</div>
+		<h3 class="kp-carte__nom"><a href="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/produit/purple/">Purple</a></h3>
+		<p class="kp-carte__prix">Dès <span class="woocommerce-Price-amount amount">19,90&nbsp;<span class="woocommerce-Price-currencySymbol" dir="auto">&euro;</span></span></p>
+	</article>
+		<article class="kp-carte" data-formats="12-cm 17-cm 22-cm" data-prix="19.9" data-date="1798569112">
+		<div class="kp-carte__image">
+			<img width="600" height="600" src="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-carte-domi-600x600.webp" class="attachment-woocommerce_single size-woocommerce_single" alt="Domi" decoding="async" srcset="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-carte-domi-600x600.webp 600w, https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-carte-domi-300x300.webp 300w, https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-carte-domi-150x150.webp 150w, https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-carte-domi-768x768.webp 768w, https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-carte-domi-100x100.webp 100w, https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-carte-domi.webp 1000w" sizes="(max-width: 600px) 100vw, 600px" />			<button class="kp-carte__plus" type="button" data-apercu="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/produit/domi/" aria-label="Choisir Domi"><svg class="kp-icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14"/><path d="M5 12h14"/></svg></button>
+		</div>
+		<h3 class="kp-carte__nom"><a href="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/produit/domi/">Domi</a></h3>
+		<p class="kp-carte__prix">Dès <span class="woocommerce-Price-amount amount">19,90&nbsp;<span class="woocommerce-Price-currencySymbol" dir="auto">&euro;</span></span></p>
+	</article>
+		<article class="kp-carte" data-formats="12-cm 17-cm 22-cm" data-prix="19.9" data-date="1798565513">
+		<div class="kp-carte__image">
+			<img width="600" height="600" src="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-carte-kord-600x600.webp" class="attachment-woocommerce_single size-woocommerce_single" alt="Kord" decoding="async" srcset="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-carte-kord-600x600.webp 600w, https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-carte-kord-300x300.webp 300w, https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-carte-kord-150x150.webp 150w, https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-carte-kord-768x768.webp 768w, https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-carte-kord-100x100.webp 100w, https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-carte-kord.webp 1000w" sizes="(max-width: 600px) 100vw, 600px" />			<button class="kp-carte__plus" type="button" data-apercu="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/produit/kord/" aria-label="Choisir Kord"><svg class="kp-icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14"/><path d="M5 12h14"/></svg></button>
+		</div>
+		<h3 class="kp-carte__nom"><a href="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/produit/kord/">Kord</a></h3>
+		<p class="kp-carte__prix">Dès <span class="woocommerce-Price-amount amount">19,90&nbsp;<span class="woocommerce-Price-currencySymbol" dir="auto">&euro;</span></span></p>
+	</article>
+	</div>
+				<div class="kp-rail__fleches">
+		<button class="kp-rond" type="button" data-rail-de="chouchous" data-sens="-1" aria-label="Précédent"><svg class="kp-icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/></svg></button>
+		<button class="kp-rond" type="button" data-rail-de="chouchous" data-sens="1" aria-label="Suivant"><svg class="kp-icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></button>
+	</div>
+			</div>
+	</section>
+		<section class="kp-section">
+		<div class="kp-section__tete"><h2 class="kp-titre">Tout l&#039;étal</h2></div>
+		<div class="kp-etal">
+				<article class="kp-carte" data-formats="22-cm" data-prix="39.9" data-date="1798583509">
+		<div class="kp-carte__image">
+			<img width="600" height="600" src="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-photo-zygzwag-600x600.webp" class="attachment-woocommerce_single size-woocommerce_single" alt="ZygZwag" decoding="async" srcset="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-photo-zygzwag-600x600.webp 600w, https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-photo-zygzwag-300x300.webp 300w, https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-photo-zygzwag-150x150.webp 150w, https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-photo-zygzwag-768x768.webp 768w, https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-photo-zygzwag-100x100.webp 100w, https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-photo-zygzwag.webp 1000w" sizes="(max-width: 600px) 100vw, 600px" />			<button class="kp-carte__plus" type="button" data-apercu="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/produit/zygzwag/" aria-label="Choisir ZygZwag"><svg class="kp-icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14"/><path d="M5 12h14"/></svg></button>
+		</div>
+		<h3 class="kp-carte__nom"><a href="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/produit/zygzwag/">ZygZwag</a></h3>
+		<p class="kp-carte__prix"><span class="woocommerce-Price-amount amount">39,90&nbsp;<span class="woocommerce-Price-currencySymbol" dir="auto">&euro;</span></span></p>
+	</article>
+		<article class="kp-carte" data-formats="12-cm 17-cm 22-cm" data-prix="19.9" data-date="1798579910">
+		<div class="kp-carte__image">
+			<img width="600" height="600" src="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-photo-purple-600x600.webp" class="attachment-woocommerce_single size-woocommerce_single" alt="Purple" decoding="async" srcset="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-photo-purple-600x600.webp 600w, https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-photo-purple-300x300.webp 300w, https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-photo-purple-150x150.webp 150w, https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-photo-purple-768x768.webp 768w, https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-photo-purple-100x100.webp 100w, https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-photo-purple.webp 1000w" sizes="(max-width: 600px) 100vw, 600px" />			<button class="kp-carte__plus" type="button" data-apercu="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/produit/purple/" aria-label="Choisir Purple"><svg class="kp-icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14"/><path d="M5 12h14"/></svg></button>
+		</div>
+		<h3 class="kp-carte__nom"><a href="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/produit/purple/">Purple</a></h3>
+		<p class="kp-carte__prix">Dès <span class="woocommerce-Price-amount amount">19,90&nbsp;<span class="woocommerce-Price-currencySymbol" dir="auto">&euro;</span></span></p>
+	</article>
+		<article class="kp-carte" data-formats="12-cm" data-prix="19.9" data-date="1798576311">
+		<div class="kp-carte__image">
+			<img width="600" height="600" src="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-photo-rush-600x600.webp" class="attachment-woocommerce_single size-woocommerce_single" alt="Rush" decoding="async" srcset="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-photo-rush-600x600.webp 600w, https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-photo-rush-300x300.webp 300w, https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-photo-rush-150x150.webp 150w, https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-photo-rush-768x768.webp 768w, https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-photo-rush-100x100.webp 100w, https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-photo-rush.webp 1000w" sizes="(max-width: 600px) 100vw, 600px" />			<button class="kp-carte__plus" type="button" data-apercu="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/produit/rush/" aria-label="Choisir Rush"><svg class="kp-icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14"/><path d="M5 12h14"/></svg></button>
+		</div>
+		<h3 class="kp-carte__nom"><a href="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/produit/rush/">Rush</a></h3>
+		<p class="kp-carte__prix"><span class="woocommerce-Price-amount amount">19,90&nbsp;<span class="woocommerce-Price-currencySymbol" dir="auto">&euro;</span></span></p>
+	</article>
+		<article class="kp-carte" data-formats="12-cm 17-cm 22-cm" data-prix="19.9" data-date="1798572711">
+		<div class="kp-carte__image">
+			<img width="600" height="600" src="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-photo-lili-600x600.webp" class="attachment-woocommerce_single size-woocommerce_single" alt="Lili" decoding="async" srcset="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-photo-lili-600x600.webp 600w, https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-photo-lili-300x300.webp 300w, https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-photo-lili-150x150.webp 150w, https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-photo-lili-768x768.webp 768w, https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-photo-lili-100x100.webp 100w, https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-photo-lili.webp 1000w" sizes="(max-width: 600px) 100vw, 600px" />			<button class="kp-carte__plus" type="button" data-apercu="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/produit/lili/" aria-label="Choisir Lili"><svg class="kp-icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14"/><path d="M5 12h14"/></svg></button>
+		</div>
+		<h3 class="kp-carte__nom"><a href="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/produit/lili/">Lili</a></h3>
+		<p class="kp-carte__prix">Dès <span class="woocommerce-Price-amount amount">19,90&nbsp;<span class="woocommerce-Price-currencySymbol" dir="auto">&euro;</span></span></p>
+	</article>
+		<article class="kp-carte" data-formats="12-cm 17-cm 22-cm" data-prix="19.9" data-date="1798569112">
+		<div class="kp-carte__image">
+			<img width="600" height="600" src="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-photo-domi-600x600.webp" class="attachment-woocommerce_single size-woocommerce_single" alt="Domi" decoding="async" srcset="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-photo-domi-600x600.webp 600w, https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-photo-domi-300x300.webp 300w, https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-photo-domi-150x150.webp 150w, https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-photo-domi-768x768.webp 768w, https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-photo-domi-100x100.webp 100w, https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-photo-domi.webp 1000w" sizes="(max-width: 600px) 100vw, 600px" />			<button class="kp-carte__plus" type="button" data-apercu="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/produit/domi/" aria-label="Choisir Domi"><svg class="kp-icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14"/><path d="M5 12h14"/></svg></button>
+		</div>
+		<h3 class="kp-carte__nom"><a href="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/produit/domi/">Domi</a></h3>
+		<p class="kp-carte__prix">Dès <span class="woocommerce-Price-amount amount">19,90&nbsp;<span class="woocommerce-Price-currencySymbol" dir="auto">&euro;</span></span></p>
+	</article>
+		<article class="kp-carte" data-formats="12-cm 17-cm 22-cm" data-prix="19.9" data-date="1798565513">
+		<div class="kp-carte__image">
+			<img width="600" height="600" src="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-photo-kord-600x600.webp" class="attachment-woocommerce_single size-woocommerce_single" alt="Kord" decoding="async" srcset="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-photo-kord-600x600.webp 600w, https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-photo-kord-300x300.webp 300w, https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-photo-kord-150x150.webp 150w, https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-photo-kord-768x768.webp 768w, https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-photo-kord-100x100.webp 100w, https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-photo-kord.webp 1000w" sizes="(max-width: 600px) 100vw, 600px" />			<button class="kp-carte__plus" type="button" data-apercu="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/produit/kord/" aria-label="Choisir Kord"><svg class="kp-icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14"/><path d="M5 12h14"/></svg></button>
+		</div>
+		<h3 class="kp-carte__nom"><a href="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/produit/kord/">Kord</a></h3>
+		<p class="kp-carte__prix">Dès <span class="woocommerce-Price-amount amount">19,90&nbsp;<span class="woocommerce-Price-currencySymbol" dir="auto">&euro;</span></span></p>
+	</article>
+		<article class="kp-carte" data-formats="" data-prix="7.9" data-date="1798561913">
+		<div class="kp-carte__image">
+			<img width="600" height="600" src="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-photo-badge-600x600.webp" class="attachment-woocommerce_single size-woocommerce_single" alt="Badge ZygZwag" decoding="async" srcset="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-photo-badge-600x600.webp 600w, https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-photo-badge-300x300.webp 300w, https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-photo-badge-150x150.webp 150w, https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-photo-badge-768x768.webp 768w, https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-photo-badge-100x100.webp 100w, https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-photo-badge.webp 1000w" sizes="(max-width: 600px) 100vw, 600px" />			<button class="kp-carte__plus" type="button" data-apercu="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/produit/badge/" aria-label="Choisir Badge ZygZwag"><svg class="kp-icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14"/><path d="M5 12h14"/></svg></button>
+		</div>
+		<h3 class="kp-carte__nom"><a href="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/produit/badge/">Badge ZygZwag</a></h3>
+		<p class="kp-carte__prix"><span class="woocommerce-Price-amount amount">7,90&nbsp;<span class="woocommerce-Price-currencySymbol" dir="auto">&euro;</span></span></p>
+	</article>
+		<article class="kp-carte" data-formats="" data-prix="5.9" data-date="1798558314">
+		<div class="kp-carte__image">
+			<img width="600" height="600" src="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-photo-pogs-600x600.webp" class="attachment-woocommerce_single size-woocommerce_single" alt="Les trois POG" decoding="async" srcset="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-photo-pogs-600x600.webp 600w, https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-photo-pogs-300x300.webp 300w, https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-photo-pogs-150x150.webp 150w, https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-photo-pogs-768x768.webp 768w, https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-photo-pogs-100x100.webp 100w, https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-photo-pogs.webp 1000w" sizes="(max-width: 600px) 100vw, 600px" />			<button class="kp-carte__plus" type="button" data-apercu="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/produit/pogs/" aria-label="Choisir Les trois POG"><svg class="kp-icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14"/><path d="M5 12h14"/></svg></button>
+		</div>
+		<h3 class="kp-carte__nom"><a href="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/produit/pogs/">Les trois POG</a></h3>
+		<p class="kp-carte__prix"><span class="woocommerce-Price-amount amount">5,90&nbsp;<span class="woocommerce-Price-currencySymbol" dir="auto">&euro;</span></span></p>
+	</article>
+			</div>
+	</section>
+		<section class="kp-trouver kp-vagues">
+		<img src="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/themes/wokp/contenu/images/scenes/trouver.webp" width="2000" height="760" alt="" class="kp-trouver__scene" loading="lazy" decoding="async">		<div class="kp-trouver__boite">
+			<h2 class="kp-titre">Trouve ton Wokp</h2>
+			<div class="kp-trouver__onglets" role="tablist">
+									<button type="button" role="tab" id="kp-onglet-0" aria-controls="kp-volet-0" aria-selected="true">22 cm</button>
+									<button type="button" role="tab" id="kp-onglet-1" aria-controls="kp-volet-1" aria-selected="false" tabindex="-1">17 cm</button>
+									<button type="button" role="tab" id="kp-onglet-2" aria-controls="kp-volet-2" aria-selected="false" tabindex="-1">12 cm</button>
+									<button type="button" role="tab" id="kp-onglet-3" aria-controls="kp-volet-3" aria-selected="false" tabindex="-1">Goodies</button>
+							</div>
+							<div class="kp-trouver__volet" role="tabpanel" id="kp-volet-0" aria-labelledby="kp-onglet-0">
+											<a class="kp-trouver__ligne" href="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/produit/zygzwag/">
+							<img width="300" height="300" src="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-carte-zygzwag-300x300.webp" class="attachment-woocommerce_thumbnail size-woocommerce_thumbnail" alt="ZygZwag" decoding="async" srcset="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-carte-zygzwag-300x300.webp 300w, https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-carte-zygzwag-150x150.webp 150w, https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-carte-zygzwag-768x768.webp 768w, https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-carte-zygzwag-600x600.webp 600w, https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-carte-zygzwag-100x100.webp 100w, https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-carte-zygzwag.webp 1000w" sizes="(max-width: 300px) 100vw, 300px" />							<strong>ZygZwag</strong>
+							<span><span class="woocommerce-Price-amount amount">39,90&nbsp;<span class="woocommerce-Price-currencySymbol" dir="auto">&euro;</span></span></span>
+						</a>
+											<a class="kp-trouver__ligne" href="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/produit/purple/">
+							<img width="300" height="300" src="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-carte-purple-300x300.webp" class="attachment-woocommerce_thumbnail size-woocommerce_thumbnail" alt="Purple" decoding="async" srcset="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-carte-purple-300x300.webp 300w, https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-carte-purple-150x150.webp 150w, https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-carte-purple-768x768.webp 768w, https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-carte-purple-600x600.webp 600w, https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-carte-purple-100x100.webp 100w, https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-carte-purple.webp 1000w" sizes="(max-width: 300px) 100vw, 300px" />							<strong>Purple</strong>
+							<span>Dès <span class="woocommerce-Price-amount amount">19,90&nbsp;<span class="woocommerce-Price-currencySymbol" dir="auto">&euro;</span></span></span>
+						</a>
+											<a class="kp-trouver__ligne" href="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/produit/lili/">
+							<img width="300" height="300" src="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-carte-lili-300x300.webp" class="attachment-woocommerce_thumbnail size-woocommerce_thumbnail" alt="Lili" decoding="async" srcset="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-carte-lili-300x300.webp 300w, https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-carte-lili-150x150.webp 150w, https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-carte-lili-768x768.webp 768w, https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-carte-lili-600x600.webp 600w, https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-carte-lili-100x100.webp 100w, https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-carte-lili.webp 1000w" sizes="(max-width: 300px) 100vw, 300px" />							<strong>Lili</strong>
+							<span>Dès <span class="woocommerce-Price-amount amount">19,90&nbsp;<span class="woocommerce-Price-currencySymbol" dir="auto">&euro;</span></span></span>
+						</a>
+										<a class="kp-suite" href="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/famille/wokps/">Voir plus<svg class="kp-icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></a>
+				</div>
+							<div class="kp-trouver__volet" role="tabpanel" id="kp-volet-1" aria-labelledby="kp-onglet-1" hidden>
+											<a class="kp-trouver__ligne" href="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/produit/purple/">
+							<img width="300" height="300" src="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-carte-purple-300x300.webp" class="attachment-woocommerce_thumbnail size-woocommerce_thumbnail" alt="Purple" decoding="async" srcset="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-carte-purple-300x300.webp 300w, https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-carte-purple-150x150.webp 150w, https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-carte-purple-768x768.webp 768w, https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-carte-purple-600x600.webp 600w, https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-carte-purple-100x100.webp 100w, https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-carte-purple.webp 1000w" sizes="(max-width: 300px) 100vw, 300px" />							<strong>Purple</strong>
+							<span>Dès <span class="woocommerce-Price-amount amount">19,90&nbsp;<span class="woocommerce-Price-currencySymbol" dir="auto">&euro;</span></span></span>
+						</a>
+											<a class="kp-trouver__ligne" href="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/produit/lili/">
+							<img width="300" height="300" src="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-carte-lili-300x300.webp" class="attachment-woocommerce_thumbnail size-woocommerce_thumbnail" alt="Lili" decoding="async" srcset="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-carte-lili-300x300.webp 300w, https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-carte-lili-150x150.webp 150w, https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-carte-lili-768x768.webp 768w, https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-carte-lili-600x600.webp 600w, https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-carte-lili-100x100.webp 100w, https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-carte-lili.webp 1000w" sizes="(max-width: 300px) 100vw, 300px" />							<strong>Lili</strong>
+							<span>Dès <span class="woocommerce-Price-amount amount">19,90&nbsp;<span class="woocommerce-Price-currencySymbol" dir="auto">&euro;</span></span></span>
+						</a>
+											<a class="kp-trouver__ligne" href="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/produit/domi/">
+							<img width="300" height="300" src="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-carte-domi-300x300.webp" class="attachment-woocommerce_thumbnail size-woocommerce_thumbnail" alt="Domi" decoding="async" srcset="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-carte-domi-300x300.webp 300w, https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-carte-domi-150x150.webp 150w, https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-carte-domi-768x768.webp 768w, https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-carte-domi-600x600.webp 600w, https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-carte-domi-100x100.webp 100w, https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-carte-domi.webp 1000w" sizes="(max-width: 300px) 100vw, 300px" />							<strong>Domi</strong>
+							<span>Dès <span class="woocommerce-Price-amount amount">19,90&nbsp;<span class="woocommerce-Price-currencySymbol" dir="auto">&euro;</span></span></span>
+						</a>
+										<a class="kp-suite" href="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/famille/wokps/">Voir plus<svg class="kp-icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></a>
+				</div>
+							<div class="kp-trouver__volet" role="tabpanel" id="kp-volet-2" aria-labelledby="kp-onglet-2" hidden>
+											<a class="kp-trouver__ligne" href="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/produit/purple/">
+							<img width="300" height="300" src="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-carte-purple-300x300.webp" class="attachment-woocommerce_thumbnail size-woocommerce_thumbnail" alt="Purple" decoding="async" srcset="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-carte-purple-300x300.webp 300w, https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-carte-purple-150x150.webp 150w, https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-carte-purple-768x768.webp 768w, https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-carte-purple-600x600.webp 600w, https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-carte-purple-100x100.webp 100w, https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-carte-purple.webp 1000w" sizes="(max-width: 300px) 100vw, 300px" />							<strong>Purple</strong>
+							<span>Dès <span class="woocommerce-Price-amount amount">19,90&nbsp;<span class="woocommerce-Price-currencySymbol" dir="auto">&euro;</span></span></span>
+						</a>
+											<a class="kp-trouver__ligne" href="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/produit/rush/">
+							<img width="300" height="300" src="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-carte-rush-300x300.webp" class="attachment-woocommerce_thumbnail size-woocommerce_thumbnail" alt="Rush" decoding="async" srcset="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-carte-rush-300x300.webp 300w, https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-carte-rush-150x150.webp 150w, https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-carte-rush-768x768.webp 768w, https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-carte-rush-600x600.webp 600w, https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-carte-rush-100x100.webp 100w, https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-carte-rush.webp 1000w" sizes="(max-width: 300px) 100vw, 300px" />							<strong>Rush</strong>
+							<span><span class="woocommerce-Price-amount amount">19,90&nbsp;<span class="woocommerce-Price-currencySymbol" dir="auto">&euro;</span></span></span>
+						</a>
+											<a class="kp-trouver__ligne" href="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/produit/lili/">
+							<img width="300" height="300" src="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-carte-lili-300x300.webp" class="attachment-woocommerce_thumbnail size-woocommerce_thumbnail" alt="Lili" decoding="async" srcset="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-carte-lili-300x300.webp 300w, https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-carte-lili-150x150.webp 150w, https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-carte-lili-768x768.webp 768w, https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-carte-lili-600x600.webp 600w, https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-carte-lili-100x100.webp 100w, https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-carte-lili.webp 1000w" sizes="(max-width: 300px) 100vw, 300px" />							<strong>Lili</strong>
+							<span>Dès <span class="woocommerce-Price-amount amount">19,90&nbsp;<span class="woocommerce-Price-currencySymbol" dir="auto">&euro;</span></span></span>
+						</a>
+										<a class="kp-suite" href="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/famille/wokps/">Voir plus<svg class="kp-icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></a>
+				</div>
+							<div class="kp-trouver__volet" role="tabpanel" id="kp-volet-3" aria-labelledby="kp-onglet-3" hidden>
+											<a class="kp-trouver__ligne" href="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/produit/badge/">
+							<img width="300" height="300" src="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-carte-badge-300x300.webp" class="attachment-woocommerce_thumbnail size-woocommerce_thumbnail" alt="Badge ZygZwag" decoding="async" srcset="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-carte-badge-300x300.webp 300w, https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-carte-badge-150x150.webp 150w, https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-carte-badge-768x768.webp 768w, https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-carte-badge-600x600.webp 600w, https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-carte-badge-100x100.webp 100w, https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-carte-badge.webp 1000w" sizes="(max-width: 300px) 100vw, 300px" />							<strong>Badge ZygZwag</strong>
+							<span><span class="woocommerce-Price-amount amount">7,90&nbsp;<span class="woocommerce-Price-currencySymbol" dir="auto">&euro;</span></span></span>
+						</a>
+											<a class="kp-trouver__ligne" href="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/produit/pogs/">
+							<img width="300" height="300" src="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-carte-pogs-300x300.webp" class="attachment-woocommerce_thumbnail size-woocommerce_thumbnail" alt="Les trois POG" decoding="async" srcset="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-carte-pogs-300x300.webp 300w, https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-carte-pogs-150x150.webp 150w, https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-carte-pogs-768x768.webp 768w, https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-carte-pogs-600x600.webp 600w, https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-carte-pogs-100x100.webp 100w, https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/uploads/2026/12/wokp-carte-pogs.webp 1000w" sizes="(max-width: 300px) 100vw, 300px" />							<strong>Les trois POG</strong>
+							<span><span class="woocommerce-Price-amount amount">5,90&nbsp;<span class="woocommerce-Price-currencySymbol" dir="auto">&euro;</span></span></span>
+						</a>
+										<a class="kp-suite" href="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/famille/goodies/">Voir plus<svg class="kp-icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></a>
+				</div>
+					</div>
+	</section>
+		<section class="kp-bande" id="bande">
+		<h2 class="kp-titre">Choisis ton Wokp</h2>
+		<p class="kp-feutre">Suis-les à la trace</p>
+		<div class="kp-bande__scene">
+			<span class="kp-bande__fantome" aria-hidden="true">WOKP</span>
+											<button class="kp-bande__wokp" type="button" data-nom="ZygZwag" data-numero="#001" data-signe="Un œil cousu en croix, un œil-bouton moutarde et deux appendices impossibles à identifier." data-lien="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/produit/zygzwag/" aria-label="ZygZwag"><img src="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/themes/wokp/contenu/images/wokps/001-zygzwag.webp" width="787" height="826" alt="" loading="lazy" decoding="async"></button>
+											<button class="kp-bande__wokp" type="button" data-nom="Purple" data-numero="#003" data-signe="De petites ailes, qu’elle n’utilise qu’en cas de grosse flemme de marcher." data-lien="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/produit/purple/" aria-label="Purple"><img src="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/themes/wokp/contenu/images/wokps/003-purple.webp" width="1100" height="597" alt="" loading="lazy" decoding="async"></button>
+											<button class="kp-bande__wokp" type="button" data-nom="Rush" data-numero="#004" data-signe="Il est rapide. Très rapide. C’est pour ça qu’il s’appelle Rush." data-lien="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/produit/rush/" aria-label="Rush"><img src="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/themes/wokp/contenu/images/wokps/004-rush.webp" width="900" height="828" alt="" loading="lazy" decoding="async"></button>
+											<button class="kp-bande__wokp" type="button" data-nom="Lili" data-numero="#005" data-signe="Il saute sur tout ce qui bouge. Et sur ce qui ne bouge pas, au cas où." data-lien="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/produit/lili/" aria-label="Lili"><img src="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/themes/wokp/contenu/images/wokps/005-lili.webp" width="900" height="576" alt="" loading="lazy" decoding="async"></button>
+											<button class="kp-bande__wokp" type="button" data-nom="Domi" data-numero="#006" data-signe="Il montre toujours quelque chose du doigt. Personne n’a jamais su quoi." data-lien="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/produit/domi/" aria-label="Domi"><img src="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/themes/wokp/contenu/images/wokps/006-domi.webp" width="647" height="1023" alt="" loading="lazy" decoding="async"></button>
+											<button class="kp-bande__wokp" type="button" data-nom="Kord" data-numero="#007" data-signe="Toujours la tête en bas. Il dit que c’est le monde qui est à l’envers." data-lien="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/produit/kord/" aria-label="Kord"><img src="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/themes/wokp/contenu/images/wokps/007-kord.webp" width="739" height="853" alt="" loading="lazy" decoding="async"></button>
+					</div>
+		<div class="kp-bande__fiche">
+			<button class="kp-rond" type="button" data-bande="-1" aria-label="Wokp précédent"><svg class="kp-icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/></svg></button>
+			<div aria-live="polite">
+				<h3 class="kp-titre kp-titre--petit"></h3>
+				<p class="kp-bande__signe"></p>
+			</div>
+			<button class="kp-rond" type="button" data-bande="1" aria-label="Wokp suivant"><svg class="kp-icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></button>
+		</div>
+		<a class="kp-bouton kp-bande__lien" href="#" hidden>Voir sa fiche</a>
+	</section>
+		<section class="kp-lost kp-vagues" id="lost">
+		<div class="kp-lost__cellule">
+			<img src="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/themes/wokp/contenu/images/wokps/000-riese.webp" width="785" height="871" alt="" class="kp-lost__wokp" loading="lazy" decoding="async"><img src="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/themes/wokp/assets/images/decors/barreaux.webp" width="1740" height="870" alt="" class="kp-lost__barreaux" loading="lazy" decoding="async">		</div>
+		<div class="kp-lost__texte">
+			<h2 class="kp-titre">Section Lost</h2>
+			<p class="kp-lost__avant kp-feutre">Quelqu&#039;un est là-dedans. Tourne la clé.</p>
+			<div class="kp-lost__apres" hidden>
+				<h3 class="kp-feutre">Riese #000, Introuvable</h3>
+									<p>Il avait un rendez-vous. Il ne sait plus lequel.</p>
+									<p>Les menottes ont essayé de le retenir. Elles n’ont pas tenu. Sa jambe non plus.</p>
+									<p>Depuis, il attend qu’on le recouse. Mais pas trop serré : il pourrait avoir envie de repartir.</p>
+							</div>
+			<button class="kp-lost__cle" type="button" aria-pressed="false" data-ouvrir="Tourner la clé" data-fermer="Refermer la cellule">
+				<img src="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/themes/wokp/assets/images/objets/cle-metal.webp" width="240" height="360" alt="" loading="lazy" decoding="async">				<span class="kp-bouton kp-bouton--clair">Tourner la clé</span>
+			</button>
+		</div>
+	</section>
+		<a class="kp-haut kp-feutre" href="#"><svg class="kp-icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 19V5"/><path d="M6 11l6-6 6 6"/></svg>Haut</a>
+		<section class="kp-mur kp-vagues">
+		<img src="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/themes/wokp/contenu/images/scenes/mur-club.webp" width="2000" height="640" alt="" class="kp-mur__fond" loading="lazy" decoding="async">		<div class="kp-mur__carte">
+			<div class="kp-mur__bande">
+				<img src="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/themes/wokp/contenu/images/wokps/006-domi.webp" width="647" height="1023" alt="" loading="lazy" decoding="async"><img src="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/themes/wokp/contenu/images/wokps/004-rush.webp" width="900" height="828" alt="" loading="lazy" decoding="async"><img src="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/themes/wokp/assets/images/logo/logo.webp" width="888" height="500" alt="" class="kp-mur__logo" loading="lazy" decoding="async"><img src="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/themes/wokp/contenu/images/wokps/001-zygzwag.webp" width="787" height="826" alt="" loading="lazy" decoding="async"><img src="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/themes/wokp/contenu/images/wokps/007-kord.webp" width="739" height="853" alt="" loading="lazy" decoding="async">			</div>
+							<p>Des créatures textiles impossibles, assemblées à partir de morceaux qui n&#039;ont rien demandé.</p>
+							<p>Chacune a déjà fait une bêtise avant d&#039;arriver chez toi.</p>
+						<a class="kp-suite" href="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/club/">Visiter le club<svg class="kp-icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></a>
+		</div>
+	</section>
+	</main>	<footer class="kp-pied">
+		<div class="kp-pied__marque">
+							<p class="kp-feutre">Les Wokps ne sont pas ratés.</p>
+							<p class="kp-feutre">Ils ont été fabriqués autrement.</p>
+						<h2>Sois prévenu avant les autres</h2>
+				<form class="kp-club__formulaire" method="post" action="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-admin/admin-ajax.php" data-erreur="Ça n&#039;a pas marché. Réessaie.">
+		<input type="hidden" name="action" value="wokp_club">
+		<input type="hidden" name="produit" value="0">
+				<label class="kp-club__piege" aria-hidden="true">Site <input type="text" name="site" tabindex="-1" autocomplete="off"></label>
+		<div class="kp-club__ligne">
+			<input type="email" name="adresse" required autocomplete="email" placeholder="Ton adresse e-mail" aria-label="Ton adresse e-mail">
+			<button class="kp-bouton" type="submit">Entrer</button>
+		</div>
+		<label class="kp-club__accord"><input type="checkbox" name="accord" value="1" required><span>J&#039;accepte de recevoir les e-mails du club.</span></label>
+		<p class="kp-club__reponse" role="status"></p>
+	</form>
+			</div>
+					<nav aria-label="Boutique">
+				<h2>Boutique</h2>
+				<ul>
+											<li><a href="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/boutique/">Tout l&#039;étal</a></li>
+											<li><a href="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/famille/wokps/">Les Wokps</a></li>
+											<li><a href="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/famille/goodies/">Goodies</a></li>
+											<li><a href="#nouveautes">Nouveautés</a></li>
+									</ul>
+			</nav>
+					<nav aria-label="La bande">
+				<h2>La bande</h2>
+				<ul>
+											<li><a href="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/club/">Le club</a></li>
+											<li><a href="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/questions/">Questions</a></li>
+											<li><a href="#lost">Section Lost</a></li>
+									</ul>
+			</nav>
+					<nav aria-label="Aide">
+				<h2>Aide</h2>
+				<ul>
+											<li><a href="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/maquette/">Mon compte</a></li>
+									</ul>
+			</nav>
+				<div class="kp-pied__bas">
+			<p>© 2026 World Of K&amp;D Pets</p>
+			<a href="mailto:&#099;o&#110;t&#097;&#099;&#116;&#064;w&#111;kp.f&#114;">&#099;&#111;nt&#097;&#099;t&#064;&#119;&#111;kp.f&#114;</a>
+			<p class="kp-pied__droits">Tout ce qui vit ici est à nous : les Wokps, leurs dessins, leurs textes, jusqu&#039;au dernier bout de scotch.</p>
+		</div>
+	</footer>
+	</div><!-- .kp-page -->
+	<dialog class="kp-tiroir kp-tiroir--droite" id="kp-menu" aria-labelledby="kp-menu-titre">
+		<div class="kp-tiroir__boite">
+			<div class="kp-tiroir__tete">
+				<h2 class="kp-titre kp-titre--petit" id="kp-menu-titre">Menu</h2>
+				<button class="kp-tiroir__croix" type="button" data-ferme aria-label="Fermer"><svg class="kp-icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12"/><path d="M18 6L6 18"/></svg></button>
+			</div>
+			<ul class="kp-menu-liste"><li><a href="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/famille/wokps/">Les Wokps</a></li><li><a href="#nouveautes">Nouveautés</a></li><li><a href="#collections">Collections</a></li><li><a href="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/famille/goodies/">Goodies</a></li><li><a href="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/club/">Le club</a></li><li><a href="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/questions/">Questions</a></li><li><a href="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/maquette/">Mon compte</a></li></ul><img src="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/themes/wokp/contenu/images/wokps/003-purple.webp" width="1100" height="597" alt="" class="kp-menu-wokp" loading="lazy" decoding="async">		</div>
+	</dialog>
+		<dialog class="kp-tiroir kp-tiroir--haut" id="kp-recherche" aria-labelledby="kp-recherche-titre">
+		<div class="kp-tiroir__boite">
+			<div class="kp-tiroir__tete">
+				<h2 class="kp-titre kp-titre--petit" id="kp-recherche-titre">Cherche un Wokp</h2>
+				<button class="kp-tiroir__croix" type="button" data-ferme aria-label="Fermer"><svg class="kp-icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12"/><path d="M18 6L6 18"/></svg></button>
+			</div>
+						<form class="kp-recherche" role="search" action="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/">
+				<label class="kp-recherche__champ">
+					<svg class="kp-icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>					<span class="kp-cache">Cherche un Wokp</span>
+					<input type="search" name="s" placeholder="Un nom, un format, un goodie" autocomplete="off">
+				</label>
+				<input type="hidden" name="post_type" value="product">
+			</form>
+			<div class="kp-recherche__idees">
+																								<button type="button" data-idee="ZygZwag"><img src="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/themes/wokp/contenu/images/wokps/001-zygzwag.webp" width="787" height="826" alt="" loading="lazy" decoding="async"><span>ZygZwag</span></button>
+																				<button type="button" data-idee="Purple"><img src="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/themes/wokp/contenu/images/wokps/003-purple.webp" width="1100" height="597" alt="" loading="lazy" decoding="async"><span>Purple</span></button>
+																				<button type="button" data-idee="Rush"><img src="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/themes/wokp/contenu/images/wokps/004-rush.webp" width="900" height="828" alt="" loading="lazy" decoding="async"><span>Rush</span></button>
+																				<button type="button" data-idee="Lili"><img src="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/themes/wokp/contenu/images/wokps/005-lili.webp" width="900" height="576" alt="" loading="lazy" decoding="async"><span>Lili</span></button>
+																				<button type="button" data-idee="Domi"><img src="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/themes/wokp/contenu/images/wokps/006-domi.webp" width="647" height="1023" alt="" loading="lazy" decoding="async"><span>Domi</span></button>
+																				<button type="button" data-idee="Kord"><img src="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/themes/wokp/contenu/images/wokps/007-kord.webp" width="739" height="853" alt="" loading="lazy" decoding="async"><span>Kord</span></button>
+												</div>
+			<p class="kp-recherche__rien" role="status" data-rien="Personne à ce nom-là."></p>
+			<ul class="kp-recherche__liste"></ul>
+					</div>
+	</dialog>
+		<dialog class="kp-tiroir kp-tiroir--droite" id="kp-panier" aria-labelledby="kp-panier-titre">
+		<div class="kp-tiroir__boite">
+			<div class="kp-tiroir__tete">
+				<h2 class="kp-titre kp-titre--petit" id="kp-panier-titre">Ton panier</h2>
+				<button class="kp-tiroir__croix" type="button" data-ferme aria-label="Fermer"><svg class="kp-icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12"/><path d="M18 6L6 18"/></svg></button>
+			</div>
+						<p class="kp-panier__erreur" role="alert"></p>
+			<div class="kp-panier__vide">
+				<img src="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/themes/wokp/contenu/images/wokps/006-domi.webp" width="647" height="1023" alt="" loading="lazy" decoding="async">				<h3 class="kp-titre kp-titre--petit">Personne à bord</h3>
+				<p>Adopte un Wokp, il te fera de la place.</p>
+				<a class="kp-bouton" href="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/boutique/">Voir la bande</a>
+			</div>
+			<ul class="kp-panier__lignes"></ul>
+			<div class="kp-panier__pied" hidden>
+				<dl><dt>Sous-total</dt><dd data-panier-total></dd></dl>
+				<p>Livraison calculée à la commande.</p>
+				<a class="kp-bouton kp-bouton--large" href="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/maquette/">Commander</a>
+			</div>
+					</div>
+	</dialog>
+		<dialog class="kp-tiroir kp-tiroir--centre" id="kp-apercu" aria-labelledby="kp-apercu-titre">
+		<div class="kp-tiroir__boite">
+			<div class="kp-tiroir__tete">
+				<h2 class="kp-titre kp-titre--petit" id="kp-apercu-titre">Choisis</h2>
+				<button class="kp-tiroir__croix" type="button" data-ferme aria-label="Fermer"><svg class="kp-icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12"/><path d="M18 6L6 18"/></svg></button>
+			</div>
+			<div class="kp-apercu"></div><a class="kp-suite kp-apercu__page" href="#">Voir la page<svg class="kp-icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></a>		</div>
+	</dialog>
+		<dialog class="kp-tiroir kp-tiroir--droite" id="kp-club" aria-labelledby="kp-club-titre">
+		<div class="kp-tiroir__boite">
+			<div class="kp-tiroir__tete">
+				<h2 class="kp-titre kp-titre--petit" id="kp-club-titre">Le club WoKp</h2>
+				<button class="kp-tiroir__croix" type="button" data-ferme aria-label="Fermer"><svg class="kp-icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12"/><path d="M18 6L6 18"/></svg></button>
+			</div>
+			<img src="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/themes/wokp/contenu/images/wokps/001-zygzwag.webp" width="787" height="826" alt="" class="kp-club__wokp" loading="lazy" decoding="async"><dl class="kp-club__avantages"><div><dt>Les sorties</dt><dd>Un e-mail quand un nouveau Wokp s&#039;échappe de l&#039;atelier.</dd></div><div><dt>Les retours</dt><dd>On te dit quand un introuvable redevient trouvable.</dd></div><div><dt>Les secrets</dt><dd>Des indices sur les détails cachés, jamais la réponse.</dd></div></dl>	<form class="kp-club__formulaire" method="post" action="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-admin/admin-ajax.php" data-erreur="Ça n&#039;a pas marché. Réessaie.">
+		<input type="hidden" name="action" value="wokp_club">
+		<input type="hidden" name="produit" value="0">
+				<label class="kp-club__piege" aria-hidden="true">Site <input type="text" name="site" tabindex="-1" autocomplete="off"></label>
+		<div class="kp-club__ligne">
+			<input type="email" name="adresse" required autocomplete="email" placeholder="Ton adresse e-mail" aria-label="Ton adresse e-mail">
+			<button class="kp-bouton" type="submit">Entrer</button>
+		</div>
+		<label class="kp-club__accord"><input type="checkbox" name="accord" value="1" required><span>J&#039;accepte de recevoir les e-mails du club.</span></label>
+		<p class="kp-club__reponse" role="status"></p>
+	</form>
+			</div>
+	</dialog>
+	<button class="kp-pilule" type="button" data-ouvre="kp-club"><svg class="kp-icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 20S4 15.300 4 9.600A4.100 4.100 0 0 1 12 8a4.100 4.100 0 0 1 8 1.600C20 15.300 12 20 12 20z"/><path d="M9.600 11.300l1.800 1.800"/><path d="M11.400 11.300l-1.800 1.800"/></svg>Le club</button><script type="speculationrules">
+{"prefetch":[{"source":"document","where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/wp-*.php","/wp-admin/*","/wp-content/uploads/*","/wp-content/*","/wp-content/plugins/*","/wp-content/themes/wokp/*","/*\\?(.+)"]}},{"not":{"selector_matches":"a[rel~=\"nofollow\"]"}},{"not":{"selector_matches":".no-prefetch, .no-prefetch a"}}]},"eagerness":"conservative"}]}
+</script>
+<script id="wokp-page-js" src="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/themes/wokp/modules/page/page.js?ver=1798583124"></script>
+<script id="wokp-tiroirs-js" src="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/themes/wokp/modules/tiroirs/tiroirs.js?ver=1798583124"></script>
+<script id="wokp-rail-js" src="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/themes/wokp/modules/rail/rail.js?ver=1798583124"></script>
+<script id="wokp-header-js" src="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/themes/wokp/modules/header/header.js?ver=1798583124"></script>
+<script id="wokp-panier-js-before">
+window.WOKP_PANIER = {"api":"https:\/\/cisxpr-ux.github.io\/Site-SEA\/maquettes\/wokp\/wp-json\/wc\/store\/v1\/","jeton":"","textes":{"titre":"Ton panier","vide_titre":"Personne \u00e0 bord","vide_texte":"Adopte un Wokp, il te fera de la place.","voir":"Voir la bande","total":"Sous-total","note":"Livraison calcul\u00e9e \u00e0 la commande.","commander":"Commander","retirer":"Retirer","plus":"Un de plus","moins":"Un de moins","erreur":"Le panier ne r\u00e9pond pas. R\u00e9essaie."}};
+//# sourceURL=wokp-panier-js-before
+</script>
+<script id="wokp-panier-js" src="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/themes/wokp/modules/panier/panier.js?ver=1798583124"></script>
+<script id="wokp-recherche-js" src="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/themes/wokp/modules/recherche/recherche.js?ver=1798583557"></script>
+<script id="wokp-accueil-js" src="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/themes/wokp/modules/accueil/accueil.js?ver=1798583423"></script>
+<script id="wokp-produit-js" src="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/themes/wokp/modules/produit/produit.js?ver=1798583423"></script>
+<script id="wokp-club-js" src="https://cisxpr-ux.github.io/Site-SEA/maquettes/wokp/wp-content/themes/wokp/modules/club/club.js?ver=1798583423"></script>
+</body>
+</html>

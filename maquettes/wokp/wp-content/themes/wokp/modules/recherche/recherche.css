@@ -1,0 +1,70 @@
+/**
+ * WoKp — Module recherche : le champ, les idées, les résultats.
+ */
+
+.kp-recherche__champ {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	padding: 0 18px;
+	border-radius: var(--kp-r2);
+	background: var(--kp-papier);
+}
+
+.kp-recherche__champ input {
+	flex: 1;
+	min-width: 0;
+	height: 58px;
+	border: 0;
+	background: none;
+	outline: none;
+	font-size: 18px;
+	-webkit-appearance: none;
+	        appearance: none;
+}
+
+.kp-recherche__champ input::-webkit-search-cancel-button { display: none; }
+
+.kp-recherche__idees {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(96px, 1fr));
+	gap: 12px;
+	margin-top: 16px;
+}
+
+.kp-recherche__idees[hidden] { display: none; }
+
+.kp-recherche__idees button {
+	display: grid;
+	gap: 10px;
+	justify-items: center;
+	padding: 14px 8px;
+	border-radius: var(--kp-r2);
+	background: var(--kp-papier);
+	font: 400 14px/1 "Permanent Marker", cursive;
+}
+
+.kp-recherche__idees img { height: 66px; object-fit: contain; }
+
+.kp-recherche__rien:not(:empty) { margin-top: 18px; }
+
+.kp-recherche__liste {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+	gap: 12px;
+}
+
+.kp-recherche__liste:not(:empty) { margin-top: 16px; }
+
+.kp-recherche__liste a {
+	display: grid;
+	grid-template-columns: 72px 1fr auto;
+	align-items: center;
+	gap: 14px;
+	padding: 8px 16px 8px 8px;
+	border-radius: var(--kp-r2);
+	background: var(--kp-papier);
+	font-weight: 700;
+}
+
+.kp-recherche__liste img { width: 72px; aspect-ratio: 1; object-fit: cover; border-radius: var(--kp-r3); }

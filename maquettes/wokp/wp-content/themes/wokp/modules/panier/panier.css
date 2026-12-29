@@ -1,0 +1,78 @@
+/**
+ * WoKp — Module panier : les lignes, le panier vide, le pied.
+ */
+
+.kp-panier__erreur { color: var(--kp-rouge); font-weight: 700; }
+.kp-panier__erreur:not(:empty) { margin-bottom: 12px; }
+
+.kp-panier__vide {
+	display: grid;
+	gap: 14px;
+	margin: auto;
+	justify-items: center;
+	text-align: center;
+}
+
+.kp-panier__vide[hidden] { display: none; }
+.kp-panier__vide img { height: 210px; width: auto; }
+.kp-panier__lignes { display: grid; gap: 12px; align-content: start; flex: 1; }
+.kp-panier__lignes:empty { display: none; }
+
+.kp-panier__ligne {
+	display: grid;
+	grid-template-columns: 92px minmax(0, 1fr) auto;
+	gap: 4px 14px;
+	padding: 8px 14px 8px 8px;
+	border-radius: var(--kp-r2);
+	background: var(--kp-papier);
+	transition: opacity .2s;
+}
+
+.kp-panier__ligne[aria-busy="true"] { opacity: .5; }
+
+.kp-panier__ligne > img {
+	grid-row: 1 / 4;
+	width: 92px;
+	aspect-ratio: 1;
+	object-fit: cover;
+	border-radius: var(--kp-r3);
+}
+
+.kp-panier__nom { padding-top: 4px; font: 400 15px/1.2 "Ultra", serif; text-transform: uppercase; }
+.kp-panier__format { grid-column: 2; color: var(--kp-doux); font-size: 14px; }
+.kp-panier__retirer { padding: 4px; margin: 0 -6px 0 0; justify-self: end; }
+.kp-panier__retirer .kp-icone { width: 18px; height: 18px; }
+
+.kp-panier__nombre {
+	grid-column: 2;
+	display: inline-grid;
+	grid-template-columns: 32px 24px 32px;
+	align-items: center;
+	justify-self: start;
+	height: 32px;
+	border-radius: 16px;
+	background: var(--kp-blanc);
+	text-align: center;
+	font-weight: 700;
+}
+
+.kp-panier__nombre button { display: grid; place-items: center; height: 100%; }
+.kp-panier__nombre .kp-icone { width: 14px; height: 14px; }
+.kp-panier__prix { align-self: end; padding-bottom: 4px; font-weight: 700; }
+
+.kp-panier__pied {
+	position: sticky;
+	bottom: -22px;
+	margin: 20px -22px -22px;
+	padding: 16px 22px 22px;
+	background: var(--kp-blanc);
+}
+
+.kp-panier__pied dl {
+	display: flex;
+	justify-content: space-between;
+	font-size: 20px;
+	font-weight: 700;
+}
+
+.kp-panier__pied p { margin-bottom: 14px; color: var(--kp-doux); font-size: 14px; }

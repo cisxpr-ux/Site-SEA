@@ -1,0 +1,25 @@
+/**
+ * WoKp — Module polices : les @font-face du site (fichiers dans
+ * assets/fonts/, jeu latin). font-display: block : le texte attend sa police
+ * (court délai) plutôt que de s'afficher d'abord dans une autre, puis de
+ * sauter.
+ *
+ * | Police           | Usage                                        |
+ * |------------------|----------------------------------------------|
+ * | Rye              | logo                                         |
+ * | Ultra            | titres, menu, noms                           |
+ * | Sancreek         | titres fun                                   |
+ * | Nunito           | texte courant (400, 700)                     |
+ * | Caveat           | écriture au stylo (600)                      |
+ * | Permanent Marker | boutons, liens, notes                        |
+ * | Special Elite    | texte tapé à la machine                      |
+ */
+
+@font-face { font-family: "Rye";              src: url("../../assets/fonts/rye-400-normal.woff2") format("woff2");              font-weight: 400; font-display: block; }
+@font-face { font-family: "Ultra";            src: url("../../assets/fonts/ultra-400-normal.woff2") format("woff2");            font-weight: 400; font-display: block; }
+@font-face { font-family: "Sancreek";         src: url("../../assets/fonts/sancreek-400-normal.woff2") format("woff2");         font-weight: 400; font-display: block; }
+@font-face { font-family: "Nunito";           src: url("../../assets/fonts/nunito-400-normal.woff2") format("woff2");           font-weight: 400; font-display: block; }
+@font-face { font-family: "Nunito";           src: url("../../assets/fonts/nunito-700-normal.woff2") format("woff2");           font-weight: 700; font-display: block; }
+@font-face { font-family: "Caveat";           src: url("../../assets/fonts/caveat-600-normal.woff2") format("woff2");           font-weight: 600; font-display: block; }
+@font-face { font-family: "Permanent Marker"; src: url("../../assets/fonts/permanent-marker-400-normal.woff2") format("woff2"); font-weight: 400; font-display: block; }
+@font-face { font-family: "Special Elite";    src: url("../../assets/fonts/special-elite-400-normal.woff2") format("woff2");    font-weight: 400; font-display: block; }

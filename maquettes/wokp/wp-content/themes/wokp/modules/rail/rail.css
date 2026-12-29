@@ -1,0 +1,28 @@
+/**
+ * WoKp — Module rail : la rangée (.kp-rail) et ses flèches. --par : combien
+ * d'éléments à l'écran.
+ */
+
+.kp-rail {
+	--ecart: 20px;
+	display: grid;
+	grid-auto-flow: column;
+	grid-auto-columns: calc((100% - (var(--par) - 1) * var(--ecart)) / var(--par));
+	gap: var(--ecart);
+	overflow-x: auto;
+	overscroll-behavior-x: contain;
+	scroll-snap-type: x mandatory;
+	scrollbar-width: none;
+}
+
+.kp-rail > * { scroll-snap-align: start; min-width: 0; }
+
+.kp-rail__fleches { display: flex; gap: 12px; }
+
+/* Tout tient à l'écran : pas de flèches. */
+.kp-rail__fleches:not(:has(button:enabled)) { visibility: hidden; }
+
+@media (max-width: 760px) {
+	.kp-rail { --ecart: 12px; }
+	.kp-rail__fleches { display: none; }                   /* au doigt */
+}

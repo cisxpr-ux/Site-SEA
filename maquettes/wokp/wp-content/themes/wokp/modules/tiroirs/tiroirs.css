@@ -1,0 +1,73 @@
+/**
+ * WoKp — Module tiroirs : le voile, les trois formes (droite, haut, centre),
+ * la tête et sa croix. Balisage : wokp_tiroir().
+ */
+
+.kp-tiroir {
+	width: 100%;
+	max-width: none;
+	height: 100dvh;
+	max-height: none;
+	margin: 0;
+	padding: 12px;
+	border: 0;
+	background: none;
+	overflow: hidden;
+	opacity: 0;
+	transition: opacity .22s, display .22s allow-discrete, overlay .22s allow-discrete;
+}
+
+.kp-tiroir[open] {
+	display: flex;
+	opacity: 1;
+}
+
+.kp-tiroir::backdrop {
+	background: rgba(19, 19, 19, .55);
+	opacity: 0;
+	transition: opacity .22s, display .22s allow-discrete, overlay .22s allow-discrete;
+}
+
+.kp-tiroir[open]::backdrop { opacity: 1; }
+
+.kp-tiroir__boite {
+	display: flex;
+	flex-direction: column;
+	width: 100%;
+	max-height: 100%;
+	padding: 22px;
+	border-radius: var(--kp-r1);
+	background: var(--kp-blanc);
+	overflow: auto;
+	overscroll-behavior: contain;
+	scrollbar-width: none;
+	transition: translate .3s cubic-bezier(.2, .8, .2, 1);
+}
+
+.kp-tiroir--droite { justify-content: flex-end; }
+.kp-tiroir--droite .kp-tiroir__boite { max-width: 440px; height: 100%; translate: 40px 0; }
+.kp-tiroir--haut { justify-content: center; align-items: flex-start; }
+.kp-tiroir--haut .kp-tiroir__boite { max-width: 940px; translate: 0 -40px; }
+.kp-tiroir--centre { justify-content: center; align-items: center; }
+.kp-tiroir--centre .kp-tiroir__boite { max-width: 940px; translate: 0 30px; }
+.kp-tiroir[open] .kp-tiroir__boite { translate: 0 0; }
+
+@starting-style {
+	.kp-tiroir[open],
+	.kp-tiroir[open]::backdrop { opacity: 0; }
+	.kp-tiroir--droite[open] .kp-tiroir__boite { translate: 40px 0; }
+	.kp-tiroir--haut[open] .kp-tiroir__boite { translate: 0 -40px; }
+	.kp-tiroir--centre[open] .kp-tiroir__boite { translate: 0 30px; }
+}
+
+.kp-tiroir__tete {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+	margin-bottom: 20px;
+}
+
+.kp-tiroir__croix { padding: 8px; margin: -8px; }
+
+html:has(.kp-tiroir[open]) { overflow: hidden; }

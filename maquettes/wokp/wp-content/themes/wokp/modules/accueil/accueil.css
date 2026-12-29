@@ -1,0 +1,339 @@
+/**
+ * WoKp — Module accueil : les sections, dans l'ordre de accueil.php.
+ */
+
+/* 1. Les grandes images */
+.kp-heros {
+	position: relative;
+	display: grid;
+	height: clamp(460px, 42vw, 760px);
+	background: var(--kp-papier);
+	overflow: hidden;
+}
+
+.kp-heros__vue {
+	grid-area: 1 / 1;
+	position: relative;
+	min-height: 0;
+	opacity: 0;
+	visibility: hidden;
+	transition: opacity .5s, visibility .5s;
+}
+
+.kp-heros__vue.est-la { opacity: 1; visibility: visible; }
+
+.kp-heros__vue img {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	object-position: 78% 50%;
+	scale: 1.05;
+	transition: scale 7s linear;
+}
+
+.kp-heros__vue.est-la img { scale: 1; }
+
+.kp-heros__texte {
+	position: absolute;
+	left: calc(var(--kp-cote) + clamp(0px, 4vw, 64px));
+	top: 50%;
+	translate: 0 -56%;
+}
+
+.kp-heros__texte .kp-titre { font-size: clamp(30px, 4.3vw, 66px); margin-bottom: 14px; }
+.kp-heros__texte .kp-feutre { font-size: clamp(16px, 1.35vw, 20px); }
+.kp-heros__texte .kp-bouton { margin-top: 26px; }
+.kp-heros__vue--claire .kp-heros__texte { color: var(--kp-blanc); }
+.kp-heros__vue--claire .kp-bouton { border-color: var(--kp-blanc); background: var(--kp-blanc); color: var(--kp-encre); }
+
+.kp-heros__guide {
+	position: absolute;
+	left: calc(var(--kp-cote) + clamp(0px, 4vw, 64px));
+	bottom: 42px;
+	display: flex;
+	align-items: center;
+	gap: 14px;
+}
+
+.kp-heros__rang { display: flex; gap: 8px; padding: 14px; border-radius: 999px; background: var(--kp-encre); }
+.kp-heros__rang i { width: 8px; height: 8px; border-radius: 4px; background: var(--kp-blanc); opacity: .4; transition: width .3s, opacity .3s; }
+.kp-heros__rang i.est-la { width: 24px; opacity: 1; }
+
+/* 2. Le flux */
+.kp-flux { --par: 4; }
+.kp-flux__reseaux { display: flex; gap: 20px; margin-left: auto; }
+.kp-film { display: grid; gap: 12px; }
+.kp-film__ecran { position: relative; border-radius: var(--kp-r2); overflow: hidden; }
+.kp-film video { width: 100%; height: auto; aspect-ratio: 9 / 16; object-fit: cover; }
+
+.kp-film__bouton {
+	position: absolute;
+	right: 12px;
+	bottom: 12px;
+	display: grid;
+	place-items: center;
+	width: 44px;
+	height: 44px;
+	border-radius: var(--kp-r3);
+	background: var(--kp-blanc);
+}
+
+.kp-film__bouton .kp-icone { grid-area: 1 / 1; }
+.kp-film:not(.tourne) .kp-film__bouton .kp-icone:last-child,
+.kp-film.tourne .kp-film__bouton .kp-icone:first-child { visibility: hidden; }
+
+.kp-film__produit {
+	display: flex;
+	align-items: center;
+	gap: 14px;
+	padding: 8px;
+	border-radius: var(--kp-r2);
+	background: var(--kp-papier);
+}
+
+.kp-film__produit img { width: 64px; height: 64px; object-fit: contain; border-radius: var(--kp-r3); }
+.kp-film__produit strong { display: block; font: 400 15px/1.3 "Ultra", serif; text-transform: uppercase; white-space: nowrap; }
+
+/* 3. Les nouveautés */
+.kp-nouveautes { --par: 4; }
+
+/* 4. Les pochons */
+.kp-pochons { --par: 6; }
+.kp-pochon { display: grid; justify-items: start; gap: 8px; }
+.kp-pochon__sac { position: relative; width: 100%; margin-bottom: 6px; transition: rotate .3s; transform-origin: 50% 0; }
+.kp-pochon__sac > img:first-child { width: 100%; }
+
+.kp-pochon__ombre {
+	position: absolute;
+	left: 24%;
+	top: 34%;
+	width: 52%;
+	height: 48%;
+	object-fit: contain;
+	filter: brightness(0);
+	opacity: .78;
+}
+
+.kp-pochon:hover .kp-pochon__sac { rotate: -3deg; }
+.kp-pochon__nom { font: 400 clamp(12px, 1.05vw, 16px)/1.2 "Ultra", serif; white-space: nowrap; }
+
+/* 5. Les chouchous */
+.kp-chouchous {
+	position: relative;
+	display: grid;
+	grid-template-columns: minmax(0, 32fr) minmax(0, 68fr);
+	align-items: stretch;
+	margin-top: var(--kp-air);
+	padding: 62px var(--kp-cote);
+	background: #174f58;
+	color: var(--kp-blanc);
+	overflow: hidden;
+}
+
+.kp-chouchous__mur { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 0 0; }
+.kp-chouchous__texte { position: relative; display: grid; align-content: end; justify-items: start; gap: 10px; }
+
+/* Kord pend du haut de la section, au bout de sa corde */
+.kp-chouchous__kord { position: absolute; left: 12%; top: -4px; width: auto; height: min(290px, 62%); }
+
+.kp-chouchous__texte::before {
+	content: "";
+	position: absolute;
+	left: calc(12% + 72px);
+	top: -70px;
+	width: 7px;
+	height: 78px;
+	background: repeating-linear-gradient(160deg, #d9b27c 0 5px, #8a663b 5px 7px);
+}
+.kp-chouchous__texte .kp-titre { font-size: clamp(24px, 2.7vw, 40px); }
+.kp-chouchous__rangee { position: relative; display: grid; gap: 22px; min-width: 0; }
+.kp-chouchous .kp-rail { --par: 3; }
+.kp-chouchous .kp-carte__plus { color: var(--kp-encre); }
+.kp-chouchous .kp-rail__fleches { justify-content: flex-end; }
+.kp-chouchous .kp-rond { background: var(--kp-blanc); color: var(--kp-encre); }
+
+/* 6. Tout l'étal */
+.kp-etal { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 36px 20px; }
+
+/* 7. Trouver */
+.kp-trouver {
+	position: relative;
+	margin-top: var(--kp-air);
+	padding: 74px calc(var(--kp-cote) + clamp(0px, 4vw, 64px));
+	background: #5b2f8f;
+	color: var(--kp-blanc);
+	overflow: hidden;
+}
+
+.kp-trouver__scene { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 100% 60%; }
+.kp-trouver__boite { position: relative; width: min(520px, 100%); min-height: 460px; }
+.kp-trouver__onglets { display: flex; gap: 10px; margin: 22px 0 18px; }
+
+.kp-trouver__onglets button {
+	min-height: 42px;
+	padding: 0 18px;
+	border-radius: 999px;
+	background: #43206c;
+	font: 400 15px/1 "Permanent Marker", cursive;
+	white-space: nowrap;
+}
+
+.kp-trouver__onglets [aria-selected="true"] { background: var(--kp-jaune); color: var(--kp-encre); }
+.kp-trouver__volet { display: grid; justify-items: start; gap: 12px; }
+.kp-trouver__volet[hidden] { display: none; }
+
+.kp-trouver__ligne {
+	display: grid;
+	grid-template-columns: 82px 1fr auto;
+	align-items: center;
+	gap: 16px;
+	width: 100%;
+	padding: 8px 20px 8px 8px;
+	border-radius: var(--kp-r2);
+	background: #43206c;
+}
+
+.kp-trouver__ligne img { width: 82px; aspect-ratio: 1; border-radius: var(--kp-r3); }
+.kp-trouver__ligne strong { font: 400 17px/1.2 "Ultra", serif; text-transform: uppercase; }
+.kp-trouver__ligne span { font-weight: 700; }
+.kp-trouver__volet .kp-suite { margin-top: 8px; }
+
+/* 8. La bande en éventail : --d, la distance au Wokp du milieu */
+.kp-bande { padding: var(--kp-air) 0; text-align: center; overflow: hidden; }
+.kp-bande__scene { position: relative; height: clamp(280px, 32vw, 470px); margin: 26px 0 20px; }
+
+.kp-bande__fantome {
+	position: absolute;
+	left: 50%;
+	top: 50%;
+	translate: -50% -50%;
+	color: var(--kp-papier);
+	font: 400 clamp(90px, 21vw, 340px)/1 "Ultra", serif;
+	white-space: nowrap;
+}
+
+.kp-bande__wokp {
+	position: absolute;
+	left: 50%;
+	bottom: 0;
+	width: clamp(190px, 25vw, 380px);
+	height: 100%;
+	transform: translateX(calc(-50% + var(--d, 0) * clamp(120px, 21vw, 330px))) scale(var(--e, .5));
+	transform-origin: 50% 82%;
+	opacity: var(--o, 0);
+	transition: transform .5s cubic-bezier(.2, .8, .2, 1), opacity .4s;
+}
+
+.kp-bande__wokp img { width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; }
+.kp-bande__fiche { display: flex; align-items: center; justify-content: center; gap: 20px; padding: 0 var(--kp-cote); }
+.kp-bande__fiche > div { width: min(560px, 100%); min-height: 78px; }
+.kp-bande__signe { margin-top: 6px; color: var(--kp-doux); text-wrap: balance; }
+.kp-bande__lien { margin-top: 18px; }
+.kp-bande__lien[hidden] { display: none; }
+
+/* 9. La cellule */
+.kp-lost {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+	align-items: center;
+	gap: 24px;
+	min-height: 580px;
+	padding: 60px var(--kp-cote);
+	background: url("../../assets/images/matieres/carton-bordeaux.webp") 0 0 / 600px;
+	color: var(--kp-blanc);
+	overflow: hidden;
+}
+
+.kp-lost__cellule { position: relative; display: grid; place-items: center; height: 440px; border-radius: var(--kp-r1); overflow: clip; }
+
+.kp-lost__wokp {
+	height: 390px;
+	width: auto;
+	filter: brightness(0);
+	transition: filter .8s .25s;
+}
+
+.kp-lost__barreaux {
+	position: absolute;
+	left: 50%;
+	top: 0;
+	width: auto;
+	max-width: none;
+	height: 440px;
+	translate: -50% 0;
+	transition: translate .9s cubic-bezier(.6, 0, .2, 1);
+}
+
+.kp-lost.est-ouverte .kp-lost__wokp { filter: brightness(1); }
+.kp-lost.est-ouverte .kp-lost__barreaux { translate: -50% -125%; }
+.kp-lost__texte { display: grid; justify-items: start; gap: 14px; max-width: 520px; min-height: 300px; align-content: center; }
+.kp-lost__apres { display: grid; gap: 4px; }
+.kp-lost__apres h3 { margin-bottom: 6px; color: var(--kp-jaune); font-size: 20px; }
+.kp-lost__apres[hidden] { display: none; }
+
+/* La clé au-dessus de son bouton */
+.kp-lost__cle { display: grid; justify-items: center; gap: 8px; margin-top: 8px; }
+.kp-lost__cle img { height: 104px; width: auto; transform-origin: 50% 8%; transition: rotate .6s; }
+.kp-lost.est-ouverte .kp-lost__cle img { rotate: -32deg; }
+
+/* 10. Remonter */
+.kp-haut { display: grid; justify-items: center; gap: 4px; width: max-content; margin: 34px auto; font-size: 15px; }
+
+@media (max-width: 1080px) {
+	.kp-flux,
+	.kp-nouveautes { --par: 2.6; }
+	.kp-pochons { --par: 3.4; }
+	.kp-chouchous .kp-rail { --par: 2; }
+	.kp-etal { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (max-width: 760px) {
+	.kp-heros { height: min(150vw, 660px); }
+	.kp-heros__vue img { object-position: 50% 0; }
+	/* Le texte en bas, sur une carte de la couleur de l'encre : lisible sur toutes les scènes */
+	.kp-heros__texte,
+	.kp-heros__vue--claire .kp-heros__texte {
+		left: 12px;
+		right: 12px;
+		top: auto;
+		bottom: 32px;
+		translate: 0 0;
+		padding: 18px 20px 20px;
+		border-radius: var(--kp-r1);
+		background: var(--kp-blanc);
+		color: var(--kp-encre);
+	}
+	.kp-heros__texte .kp-titre { font-size: 25px; margin-bottom: 6px; }
+	.kp-heros__texte .kp-feutre { font-size: 14px; white-space: nowrap; }
+	.kp-heros__texte .kp-bouton,
+	.kp-heros__vue--claire .kp-bouton { min-height: 46px; margin-top: 14px; border-color: var(--kp-encre); background: var(--kp-encre); color: var(--kp-blanc); }
+	.kp-heros__guide { left: auto; right: 32px; bottom: 53px; gap: 8px; }
+	.kp-heros__guide .kp-rond { width: 44px; height: 44px; }
+	.kp-heros__rang { display: none; }
+
+	.kp-flux { --par: 1.45; }
+	.kp-film__produit strong { font-size: 13px; }
+	.kp-nouveautes { --par: 1.6; }
+	.kp-pochons { --par: 2.2; }
+	.kp-etal { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 12px; }
+
+	.kp-chouchous { grid-template-columns: minmax(0, 1fr); gap: 24px; padding-block: 60px; }
+	.kp-chouchous__texte { min-height: 330px; }
+	.kp-chouchous__kord { height: 220px; }
+	.kp-chouchous__texte::before { left: calc(12% + 53px); }
+	.kp-chouchous .kp-rail { --par: 1.6; }
+
+	.kp-trouver { padding: 56px var(--kp-cote) 78vw; }
+	.kp-trouver__scene { inset: auto 0 0; height: 86vw; object-position: 88% 60%; }
+	.kp-trouver__boite { min-height: 0; }
+	.kp-trouver__onglets { gap: 8px; }
+	.kp-trouver__onglets button { padding: 0 13px; font-size: 14px; }
+
+	.kp-lost { grid-template-columns: minmax(0, 1fr); padding-block: 48px; }
+	.kp-lost__cellule { height: 330px; }
+	.kp-lost__wokp { height: 290px; }
+	.kp-lost__barreaux { height: 330px; }
+	.kp-bande__fiche { gap: 10px; }
+}
