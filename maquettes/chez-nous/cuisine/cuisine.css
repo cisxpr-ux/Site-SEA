@@ -65,6 +65,7 @@ main{flex:1;min-height:0;display:grid;grid-template-columns:repeat(4,minmax(0,1f
 .croix{width:3rem;height:3rem;display:grid;place-items:center;margin-right:-.6rem}.croix svg{width:2rem;height:2rem}
 .rayons{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;padding-bottom:1.4rem}
 .rayons h3{font:750 1.35rem/1.3 var(--grand);margin:1.2rem 0 .6rem}.rayons h3:first-child{margin-top:0}
+.bon li .precision{color:inherit;font-weight:750}
 .plats{display:grid;grid-template-columns:repeat(auto-fill,minmax(15.5rem,1fr));gap:.6rem}
 .plats button{text-align:left;border-radius:1.1rem;background:var(--bon);padding:.65rem 1rem;font-size:1.15rem;font-weight:700;white-space:nowrap}
 .plats [aria-pressed=true]{background:var(--action);color:var(--sur-action)}.plats [aria-pressed=true] .titre{color:inherit}

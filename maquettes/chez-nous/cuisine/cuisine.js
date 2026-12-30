@@ -65,10 +65,13 @@ function dessinerHeures() {
     const m = moment(c), z = $('.moment', e); $('.titre', z).textContent = m.titre; $('.valeur', z).textContent = m.valeur; z.classList.toggle('presse', m.presse);
   });
 }
+// Un plat, ou un seul choix (« boisson:fanta-mangue ») : le même bouton. Une crudité retirée n'est pas une rupture.
+const vente = (id, nom) => { const sans = etat.ruptures.includes(id); return `<button data-plat="${net(id)}" aria-pressed="${sans}"><span class="titre">${sans ? 'En rupture' : 'En vente'}</span><span>${net(nom)}</span></button>`; };
+const rayon = (nom, boutons) => `<h3>${net(nom)}</h3><div class="plats">${boutons.join('')}</div>`;
 function dessinerCarte() {
   const haut = $('.rayons', dialogue)?.scrollTop || 0;
   dialogue.innerHTML = `<div class="carte__tete"><h2 tabindex="-1" autofocus>Les ruptures</h2><button class="croix" data-fermer aria-label="Fermer">${ICONES.croix}</button></div>
-    <div class="rayons">${carte.categories.map(k => `<h3>${net(k.nom)}</h3><div class="plats">${k.plats.map(p => { const sans = etat.ruptures.includes(p.id); return `<button data-plat="${net(p.id)}" aria-pressed="${sans}"><span class="titre">${sans ? 'En rupture' : 'En vente'}</span><span>${net(p.nom)}</span></button>`; }).join('')}</div>`).join('')}</div>`;
+    <div class="rayons">${carte.categories.map(k => rayon(k.nom, k.plats.map(p => vente(p.id, p.nom)))).join('')}${carte.options.filter(g => !g.retirer).map(g => rayon(`Au choix : ${g.nom.toLowerCase()}`, g.choix.map(c => vente(`${g.id}:${c.id}`, c.nom)))).join('')}</div>`;
   $('.rayons', dialogue).scrollTop = haut;
 }
 

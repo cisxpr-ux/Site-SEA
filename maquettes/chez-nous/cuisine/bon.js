@@ -15,7 +15,7 @@ export function moment(c) {
   return { titre: c.etat === 'recue' ? 'Pour' : 'Prête à', valeur: heure(quand), presse: quand < t && c.etat !== 'prete' };
 }
 
-const ligne = l => `<li><b>${l.n}</b><div><strong>${net(l.nom)}</strong>${l.menu || l.details?.length ? `<p>${[...(l.menu ? ['En menu'] : []), ...(l.details || [])].map(d => `<span>${net(d)}</span>`).join(' ')}</p>` : ''}</div></li>`;
+const ligne = l => `<li><b>${l.n}</b><div><strong>${net(l.nom)}</strong>${l.menu || l.details?.length ? `<p>${[...(l.menu ? ['En menu'] : []), ...(l.details || [])].map(d => `<span>${net(d)}</span>`).join(' ')}</p>` : ''}${l.mot ? `<p class="precision">${net(l.mot)}</p>` : ''}</div></li>`;
 
 function gestes(c, { delai, delais, refuser }) {
   if (refuser) return `<p class="question">${c.paye ? 'Refuser ? Elle est déjà payée.' : 'Refuser cette commande ?'}</p><div class="deux"><button class="bouton" data-garder>Garder</button><button class="bouton bouton--action" data-vers="refusee">Refuser</button></div>`;
