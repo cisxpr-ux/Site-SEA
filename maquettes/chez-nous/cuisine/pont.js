@@ -1,5 +1,7 @@
 // Le pont de la cuisine : le serveur WordPress, ou le navigateur sur une maquette. Le même écran parle aux deux.
-// Il rend : suivre(quand(etat), reseau(ok)), avancer, rupture, pause, encaisser, ticket. etat : { commandes, ruptures, pause }.
+// Il rend : suivre(quand(etat), reseau(ok)), avancer, rupture, pause, encaisser, ticket, client(code), tamponner(code, geste). etat : { commandes, ruptures, pause }.
+import { fideliteLocale } from './fidelite-locale.js';
+
 const reglage = window.COMMANDE || {};
 export const { carte } = reglage;
 export const tpe = !!(reglage.api && reglage.tpe), imprimante = !!(reglage.api && reglage.imprimante);
@@ -43,6 +45,8 @@ function serveur({ api, nonce }) {
     pause: pause => faire('/cuisine/pause', { pause }),
     encaisser: (numero, annuler = false) => faire(`/cuisine/${numero}/encaisser`, { annuler }),
     ticket: numero => faire(`/cuisine/${numero}/ticket`, {}),
+    client: code => appeler(`/cuisine/client/${code}`),
+    tamponner: (code, geste) => appeler(`/cuisine/client/${code}`, { geste }),
   };
 }
 
@@ -57,13 +61,16 @@ function navigateur() {
   }
   try { canal = new BroadcastChannel('cc'); canal.onmessage = dire; } catch { /* l'événement storage suffit */ }
   addEventListener('storage', dire);
+  const tampons = fideliteLocale(lire, ecrire);
   return {
+    ...tampons,
     suivre(f) { quand = f; dire(); },
     async avancer(numero, etat, delai) {
       ecrire('cc-commandes', lire('cc-commandes', []).map(c => c.numero !== numero || finie(c) ? c : {
         ...c, etat, heures: { ...c.heures, [etat]: Date.now() }, paye: c.paye || etat === 'remise',
         pret: etat === 'acceptee' ? c.pour || Date.now() + delai * 60000 : c.pret,
       }));
+      if (finie({ etat })) tampons.finir(lire('cc-commandes', []).filter(c => c.numero === numero && c.etat === etat));
     },
     async rupture(plat, rupture) { const sans = lire('cc-ruptures', []).filter(id => id !== plat); ecrire('cc-ruptures', rupture ? [...sans, plat] : sans); },
     async pause(pause) { ecrire('cc-pause', pause); },
@@ -71,3 +78,5 @@ function navigateur() {
 }
 
 export const pont = reglage.api ? serveur(reglage) : navigateur();
+// La règle de la carte à tampons, null si elle est éteinte. Sur une maquette, c'est la page de commande qui l'a posée.
+export const fidelite = () => reglage.api ? reglage.fidelite : pont.regle();

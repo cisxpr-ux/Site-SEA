@@ -1,7 +1,8 @@
 // L'écran de cuisine : quatre colonnes, un gros bouton par étape. Il reçoit l'état du pont et n'en garde pas d'autre.
 import { $, net, heure, date, reglerFuseau, poserCouleurs, ICONES } from './outils.js';
-import { carte, pont, imprimante } from './pont.js';
+import { carte, pont, imprimante, fidelite } from './pont.js';
 import { bon, moment } from './bon.js';
+import { ouvrirFidelite } from './fidelite.js';
 import { sonner, alerter, commencer } from './veille.js';
 
 const COLONNES = { recue: 'Reçues', acceptee: 'Acceptées', preparation: 'En préparation', prete: 'Prêtes' };
@@ -16,13 +17,14 @@ app.innerHTML = `
   <header class="haut">
     <div><span class="titre" id="date"></span><span class="valeur" id="heure"></span></div>
     <h1>${net(resto.nom)}</h1>
-    <div class="haut__fin"><button class="bouton" id="ouvrir-carte"></button><button class="bouton" id="pause"></button></div>
+    <div class="haut__fin"><button class="bouton" id="ouvrir-fidelite">Fidélité</button><button class="bouton" id="ouvrir-carte"></button><button class="bouton" id="pause"></button></div>
   </header>
   <p class="alerte" id="reseau" role="alert" hidden></p>
   <p class="alerte alerte--accent" id="en-pause" hidden>En pause : plus aucune commande n'entre.</p>
   <main>${Object.entries(COLONNES).map(([k, nom]) => `<section class="colonne" data-colonne="${k}" aria-label="${nom}"><button class="colonne__tete" data-onglet="${k}"><span class="titre">${nom}</span><span class="valeur">0</span></button><div class="file"></div></section>`).join('')}</main>
   <div class="mot-fautif" role="alert" hidden><p></p><button data-taire aria-label="Fermer">${ICONES.croix}</button></div>
   <dialog class="carte" aria-label="Les ruptures"></dialog>
+  <dialog class="carte carte--client" aria-label="La fidélité"></dialog>
   <div class="debut"><div><span class="titre" id="debut-titre">Commandes à accepter</span><span class="valeur" id="debut-nombre">0</span></div><button class="bouton bouton--action" id="commencer">Commencer le service</button></div>
   <div class="papier" aria-hidden="true"></div>`;
 const dialogue = $('dialog.carte');
@@ -56,6 +58,7 @@ function dessiner() {
   $('#pause').textContent = etat.pause ? 'Reprendre' : 'Pause';
   $('#pause').classList.toggle('bouton--accent', etat.pause); $('#en-pause').hidden = !etat.pause;
   document.title = `${n ? `(${n}) ` : ''}Cuisine · ${resto.nom}`;
+  $('#ouvrir-fidelite').hidden = !fidelite();
   if (dialogue.open) dessinerCarte();
 }
 function dessinerHeures() {
@@ -85,13 +88,14 @@ async function faire(bouton, geste) {
 function imprimer(e) { $('.papier').innerHTML = `<h1>${net(resto.nom)}</h1>${e.innerHTML}`; print(); }
 
 app.addEventListener('click', e => {
-  if (e.target === dialogue) return dialogue.close();
+  if (e.target.matches('dialog')) return e.target.close();
   const b = e.target.closest('button'); if (!b) return;
   const d = b.dataset, article = b.closest('article.bon'), c = article && etat.commandes.find(x => x.jeton === article.dataset.jeton);
   if (b.id === 'commencer') { commence = true; $('.debut').hidden = true; commencer(); }
   else if (b.id === 'ouvrir-carte') { dessinerCarte(); dialogue.showModal(); $('.rayons', dialogue).scrollTop = 0; }
   else if (b.id === 'pause') faire(b, () => pont.pause(!etat.pause));
-  else if ('fermer' in d) dialogue.close();
+  else if (b.id === 'ouvrir-fidelite') ouvrirFidelite($('.carte--client'), fidelite());
+  else if ('fermer' in d) b.closest('dialog').close();
   else if ('taire' in d) dire('');
   else if (d.onglet) { ici = d.onglet; dessiner(); }
   else if (d.plat) faire(b, () => pont.rupture(d.plat, !etat.ruptures.includes(d.plat)));

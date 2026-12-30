@@ -70,6 +70,13 @@ main{flex:1;min-height:0;display:grid;grid-template-columns:repeat(4,minmax(0,1f
 .plats button{text-align:left;border-radius:1.1rem;background:var(--bon);padding:.65rem 1rem;font-size:1.15rem;font-weight:700;white-space:nowrap}
 .plats [aria-pressed=true]{background:var(--action);color:var(--sur-action)}.plats [aria-pressed=true] .titre{color:inherit}
 
+/* la fidélité : un code, une carte, trois gestes */
+.carte--client{width:min(94vw,38rem);height:fit-content;padding-bottom:1.4rem}
+.carte--client label{display:block;border-radius:1.1rem;background:var(--bon);padding:.8rem 1.1rem;cursor:text}
+.carte--client input{width:100%;border:0;background:none;color:inherit;font:750 3.4rem/1.2 var(--grand);letter-spacing:.18em;text-transform:uppercase;user-select:text;-webkit-user-select:text}
+.carte--client .question:not(:empty){margin-top:.9rem}
+.client-carte{display:flex;justify-content:space-between;gap:1rem;margin-bottom:1rem;border-radius:1.1rem;background:var(--bon);padding:.9rem 1.1rem}.client-carte .valeur{font-size:2.2rem}.client-carte>:last-child{text-align:right}
+
 /* tablette debout, téléphone : une étape à la fois */
 @media(max-width:999px){
   :root{font-size:clamp(14px,2vw,19px)}
@@ -80,7 +87,7 @@ main{flex:1;min-height:0;display:grid;grid-template-columns:repeat(4,minmax(0,1f
   .ici .colonne__tete{background:var(--encre)}.ici .colonne__tete :is(.titre,.valeur){color:var(--fond)}
   .file{display:none}.ici .file{display:grid;grid-row:2;grid-column:1/-1;grid-template-columns:repeat(auto-fill,minmax(19rem,1fr))}
 }
-@media(max-width:620px){.haut{grid-template-columns:1fr auto}.haut h1{display:none}.colonne__tete{padding:.6rem}.colonne__tete .titre{font-size:.8rem}}
+@media(max-width:620px){.haut .bouton{padding:0 .8rem;font-size:1rem}.haut{grid-template-columns:1fr auto}.haut h1{display:none}.colonne__tete{padding:.6rem}.colonne__tete .titre{font-size:.8rem}}
 @media(prefers-reduced-motion:reduce){.bon{animation:none}}
 
 /* le ticket, par l'imprimante du navigateur */
