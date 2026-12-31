@@ -26,7 +26,7 @@ window.OBG = {
     { nom: 'Vanille', mot: 'Vanille', img: 'vanille', quoi: 'Caramel et spéculoos', prix: 5, fond: '#b8690c', halo: '#f0a83c', morceaux: ['speculoos', 'chantilly'] }
   ],
   /* Les boissons en 3D : leur nom dans ../../boissons, leur prix, la couleur des bandes. */
-  canettes: 'pepsi:1.9:#1f6fd1, 7up-cherry:1.9:#c2247c, orangina:1.9:#e5670c, 7up:1.9:#17924a, oasis-tropical:1.9:#d99400, pepsi-max:1.9:#5a6673, perrier:1.9:#6fa52b, caprisun, cristaline::#2f8fc9',
+  canettes: 'pepsi:1.9:#1f6fd1, pepsi-max:1.9:#5a6673, 7up:1.9:#17924a, 7up-mojito:1.9:#0f9c8a, 7up-cherry:1.9:#a3245f, lipton-peche:1.9:#e39a00, lipton-pasteque:1.9:#e0566f, oasis-tropical:1.9:#e5760c, oasis-cassis:1.9:#8c2585, orangina:1.9:#24509e, perrier:1.9:#3f9a3a, caprisun, cristaline::#2f8fc9',
   /* Les sauces, celles des menus et des wraps ; prix : ce qu'elle ajoute, rien si elle est comprise. Deux voisines n'ont pas la même couleur. teinte : la sauce sur le pinceau. */
   sauces: [
     { nom: 'Samouraï', img: 'samourai', teinte: '#eb6709' },
@@ -51,8 +51,8 @@ window.OBG = {
   ],
   /* Ce qu'on choisit avec un plat ; un nombre : ce qu'il ajoute au prix. `dit` : combien on en prend. */
   choix: {
-    boisson: { nom: 'Boisson', dit: '1 comprise', liste: ['Pepsi', 'Pepsi Max', '7up', '7up Cherry', 'Oasis Tropical', 'Orangina', 'Perrier', 'Capri-Sun', 'Eau'] },
-    aussi: { nom: 'Boisson', liste: [['Pepsi', 1.9], ['Pepsi Max', 1.9], ['7up', 1.9], ['7up Cherry', 1.9], ['Oasis Tropical', 1.9], ['Orangina', 1.9], ['Perrier', 1.9]] },
+    boisson: { nom: 'Boisson', dit: '1 comprise', liste: ['Pepsi', 'Pepsi Zéro', '7up', '7up Mojito', '7up Cherry', 'Lipton Pêche', 'Lipton Pastèque Menthe', 'Oasis Tropical', 'Oasis Pomme Cassis Framboise', 'Orangina', 'Perrier', 'Capri-Sun', 'Eau'] },
+    aussi: { nom: 'Boisson', liste: [['Pepsi', 1.9], ['Pepsi Zéro', 1.9], ['7up', 1.9], ['7up Mojito', 1.9], ['7up Cherry', 1.9], ['Lipton Pêche', 1.9], ['Lipton Pastèque Menthe', 1.9], ['Oasis Tropical', 1.9], ['Oasis Pomme Cassis Framboise', 1.9], ['Orangina', 1.9], ['Perrier', 1.9]] },
     sauces: { nom: 'Sauce', dit: 'Au choix', liste: ['Mayonnaise', 'Ketchup', 'Samouraï', 'Algérienne', 'Barbecue', 'Biggy Burger', 'Andalouse', 'Pepper', 'Spicy', ['Cheddar', 1], ['Cheddar Bacon', 2], ['Cheddar Oignons', 2], ['Cheddar Jalapeños', 2.5]] },
     saucesWrap: { nom: 'Sauce', dit: '1 au choix', liste: ['Pepper', 'Spicy'] },
     fromage: { nom: 'Supplément', dit: '1 au choix', liste: [['Cheddar', 1], ['Cheddar Bacon', 2], ['Cheddar Oignons', 2], ['Cheddar Jalapeños', 2.5]] },
@@ -137,14 +137,18 @@ window.OBG = {
       { nom: 'Pistache', prix: 5, img: 'pistache' },
     ] },
     { nom: 'Boissons', photo: 'pepsi', plats: [
-      { nom: 'Pepsi', prix: 1.9, quoi: 'Canette 33 cl. Aux extraits végétaux.', img: 'pepsi' },
-      { nom: '7up Cherry', prix: 1.9, quoi: 'Canette 33 cl. Aux extraits végétaux et arôme cerise.', img: '7up-cherry' },
-      { nom: 'Pepsi Max', prix: 1.9, quoi: 'Canette 33 cl. Aux extraits végétaux, avec édulcorants. Contient une source de phénylalanine.', img: 'pepsi-max' },
-      { nom: '7up', prix: 1.9, quoi: 'Canette 33 cl. Aux arômes naturels de citron et de citron vert.', img: '7up' },
+      { nom: 'Pepsi', prix: 1.9, quoi: 'Canette 33 cl.', img: 'pepsi' },
+      { nom: 'Pepsi Zéro', prix: 1.9, quoi: 'Canette 33 cl.', img: 'pepsi-max' },
+      { nom: '7up', prix: 1.9, quoi: 'Canette 33 cl.', img: '7up' },
+      { nom: '7up Mojito', prix: 1.9, quoi: 'Canette 33 cl.', img: '7up-mojito' },
+      { nom: '7up Cherry', prix: 1.9, quoi: 'Canette 33 cl.', img: '7up-cherry' },
+      { nom: 'Lipton Pêche', prix: 1.9, quoi: 'Canette 33 cl.', img: 'lipton-peche' },
+      { nom: 'Lipton Pastèque Menthe', prix: 1.9, quoi: 'Canette 33 cl.', img: 'lipton-pasteque' },
       { nom: 'Oasis Tropical', prix: 1.9, quoi: 'Canette 33 cl.', img: 'oasis' },
-      { nom: 'Orangina', prix: 1.9, quoi: 'Canette 33 cl. Au jus d\'orange, avec sucre et édulcorants.', img: 'orangina' },
+      { nom: 'Oasis Pomme Cassis Framboise', prix: 1.9, quoi: 'Canette 33 cl.', img: 'oasis-cassis' },
+      { nom: 'Orangina', prix: 1.9, quoi: 'Canette 33 cl.', img: 'orangina' },
       { nom: 'Perrier', prix: 1.9, quoi: 'Canette 33 cl.', img: 'perrier' },
-      { nom: 'Capri-Sun', img: 'caprisun' },
+      { nom: 'Capri-Sun', quoi: 'Multivitamin.', img: 'caprisun' },
       { nom: 'Eau', quoi: 'Bouteille 50 cl.', img: 'eau' },
     ] }
   ]

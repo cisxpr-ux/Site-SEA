@@ -50,7 +50,7 @@
 .merci-vue::backdrop{background:#0b0504;animation:merci-noir .3s}
 @keyframes merci-noir{from{opacity:0}}
 .merci-vue__cadre{position:relative;display:grid;grid-template-columns:var(--large) 380px;gap:clamp(32px,5vw,76px);align-items:end;perspective:1500px}
-.merci-vue__film{position:relative;aspect-ratio:9/16;padding:12px;cursor:pointer;will-change:transform}
+.merci-vue__film{position:relative;aspect-ratio:9/16;padding:12px;will-change:transform}
 .merci-vue__film::before,.merci-vue__film::after{content:"";position:absolute;inset:0;background:#f8f2e6;clip-path:var(--dechire)}
 .merci-vue__film::before{inset:-3px;background:#8a5a34}
 .merci-vue__image{position:absolute;z-index:1;inset:12px;border-radius:6px;overflow:hidden;background:#2a130a}

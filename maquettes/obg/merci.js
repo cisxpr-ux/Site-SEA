@@ -80,7 +80,7 @@ window.Merci = (zone, clips, { calme = matchMedia('(prefers-reduced-motion:reduc
   function montrer(i, sens = 0) {
     ici = (i + clips.length) % clips.length; const c = clips[ici]; vider(); image.append(neuf('img')); const p = image.firstChild; p.alt = c.nom; p.draggable = false; p.src = chemin(c, '-grand.webp');
     if (c.film) { gros = neuf('video'); Object.assign(gros, { muted: !bruyant, loop: true, playsInline: true, poster: chemin(c, '-grand.webp'), src: chemin(c, '.mp4'), disablePictureInPicture: true }); gros.onplay = gros.onpause = etat; image.append(gros, neuf('span', '', LIRE).firstChild); if (!calme) gros.play().catch(etat); }
-    const h = $('h3', vue); h.textContent = c.nom; h.style.setProperty('--n', Math.max(c.nom.length, 8)); gestes.classList.toggle('est-photo', !c.film); film.style.cursor = c.film ? '' : 'default'; duo.dire(ici, clips.length); etat();
+    const h = $('h3', vue); h.textContent = c.nom; h.style.setProperty('--n', Math.max(c.nom.length, 8)); gestes.classList.toggle('est-photo', !c.film); duo.dire(ici, clips.length); etat();
     if (sens) { joue(film, [{ transform: `translateX(${sens * 70}px) rotateZ(${sens * 3}deg)`, opacity: 0 }, { transform: 'none', opacity: 1 }], 420, DOUX); joue(h, [{ transform: 'translateY(26%)', opacity: 0 }, { transform: 'none', opacity: 1 }], 380, DOUX); }
     for (const v of [1, -1]) new Image().src = chemin(clips[(ici + v + clips.length) % clips.length], '-grand.webp');   /* les voisines, d'avance */
   }

@@ -104,5 +104,5 @@ window.Carte = (D, { img, euros, joue, calme, dechire }) => {
     f.addEventListener('touchend', () => { if (dy > 90) f.close(); else if (dy) f.animate([{ translate: `0 ${dy}px` }, { translate: '0 0' }], { duration: calme ? 1 : 260, easing: DOUX }); f.style.translate = ''; dy = 0; }); }
   famille(0);
   /* tout ce que la carte et la fiche montrent, chargé d'avance */
-  return { images: [...tous.map(p => p.img), ...LEXIQUE.map(l => l[2]), ...Object.values(IMAGES).map(x => [x].flat()[0])] };
+  return { images: ['steak-rond', 'flamme', ...tous.map(p => p.img), ...LEXIQUE.map(l => l[2]), ...Object.values(IMAGES).map(x => [x].flat()[0])] };
 };

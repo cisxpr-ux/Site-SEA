@@ -12,7 +12,11 @@
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 body{background:var(--noir);color:var(--creme);font:500 17px/1.5 Figtree,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
-button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+/* le curseur de CIS, rouge et orange, à la taille du Mac (../../site-film/curseur.mjs) ; il ne change sur rien. La main, seulement pendant qu'on fait glisser (curseur.js) : règle de Clément, 31/12/2026, 16 h 48 */
+html{cursor:-webkit-image-set(url(img/curseur.png) 4x) 3 2,auto;cursor:image-set(url(img/curseur.png) 4x) 3 2,auto}
+html.est-glisse{cursor:grabbing}
+a,button,dialog,label{cursor:inherit}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 a{color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
 img{display:block;user-select:none;-webkit-user-select:none;-webkit-user-drag:none}
 :focus-visible{outline:3px solid var(--orange);outline-offset:4px}
@@ -95,7 +99,7 @@ section{position:relative}
 .shakes__geant span{position:absolute;left:0;right:0;top:calc(50% - 16px);translate:0 -50%;text-align:center;font:400 min(calc(150vw/var(--n)),62svh)/1 Titan,sans-serif;text-transform:uppercase;white-space:nowrap;color:#ffffff24}
 .shakes__loin,.shakes__pres,.shakes__main,.shakes__toile{position:absolute;inset:0;width:100%;height:100%}
 .shakes__loin,.shakes__pres,.shakes__toile,.shakes__phrase{pointer-events:none}.shakes__loin,.shakes__pres{overflow:hidden}
-.shakes__toile{z-index:1}.shakes__pres{z-index:2}.shakes__main{z-index:3;cursor:grab;touch-action:pan-y}.shakes__main:active{cursor:grabbing}
+.shakes__toile{z-index:1}.shakes__pres{z-index:2}.shakes__main{z-index:3;touch-action:pan-y}
 .shakes__loin img,.shakes__pres img{position:absolute;left:0;top:0;height:auto;max-width:none;will-change:transform}
 .shakes__phrase{position:absolute;z-index:4;left:var(--marge);top:104px;font-size:calc(var(--t-main)*1.15);color:#fff;rotate:-3deg;transform-origin:0 50%}
 .roule{overflow:hidden;white-space:nowrap}.roule>span{display:block;width:max-content}
@@ -109,7 +113,7 @@ section{position:relative}
 .desserts__fond{position:absolute;inset:0;background:var(--coin);transition:background-color .7s .1s;clip-path:polygon(63% 0,61.4% 7%,62.2% 13%,58.6% 21%,59.4% 29%,55.4% 38%,56% 45%,51.6% 55%,52.4% 63%,48% 73%,48.6% 81%,45% 91%,44% 100%,100% 100%,100% 0)}
 .desserts__loin,.desserts__pres,.desserts__toile,.desserts__main{position:absolute;inset:0;width:100%;height:100%}
 .desserts__loin,.desserts__pres,.desserts__toile{pointer-events:none}.desserts__loin,.desserts__pres{overflow:hidden}
-.desserts__toile{z-index:1}.desserts__pres{z-index:2}.desserts__main{z-index:3;cursor:grab;touch-action:pan-y}.desserts__main:active{cursor:grabbing}
+.desserts__toile{z-index:1}.desserts__pres{z-index:2}.desserts__main{z-index:3;touch-action:pan-y}
 .desserts__loin img,.desserts__pres img{position:absolute;left:0;top:0;height:auto;max-width:none;will-change:transform}
 /* huit desserts à choisir : leur rangée passe sous le nom et le prix, comme aux boissons */
 .desserts .pied,.sauces .pied{bottom:calc(var(--bas) + var(--rang))}
@@ -119,7 +123,7 @@ section{position:relative}
 /* ---------- Les sauces : un pinceau de grill étale la sauce en grand sur le noir (sauces.js) ---------- */
 .sauces{--rang:74px;height:max(107svh,740px);overflow-x:clip;background:var(--noir);user-select:none;-webkit-user-select:none}
 .sauces__toile,.sauces__main{position:absolute;inset:0;width:100%;height:100%}
-.sauces__toile{pointer-events:none}.sauces__main{z-index:3;cursor:grab;touch-action:pan-y}.sauces__main:active{cursor:grabbing}
+.sauces__toile{pointer-events:none}.sauces__main{z-index:3;touch-action:pan-y}
 .sauces__pinceau{position:absolute;z-index:2;left:0;top:0;opacity:0;pointer-events:none;will-change:transform;transform-origin:0 0}
 .sauces__pinceau img{height:100%;width:auto;max-width:none}.sauces__pinceau img+i+img{position:absolute;inset:0}
 .sauces__pinceau i{position:absolute;inset:0;background:var(--teinte);-webkit-mask:url(img/pinceau-trempe.webp) 0 0/100% 100%;mask:url(img/pinceau-trempe.webp) 0 0/100% 100%}
@@ -201,7 +205,7 @@ section{position:relative}
 .pile[data-n="2"] img{scale:.84}.pile[data-n="2"] img:first-child{translate:9% 11%}.pile[data-n="2"] img:last-child{translate:-7% -11%}
 .pile[data-n="3"] img{scale:.78}.pile[data-n="3"] img:first-child{translate:13% 17%}.pile[data-n="3"] img:last-child{translate:-10% -17%}
 /* les photos seules, plus grandes ; un appui dit le nom */
-.sans-ingredients .recette--photos li,.sans-produits .choisir li{cursor:pointer}.sans-ingredients .recette--photos .pile{height:82px}
+.sans-ingredients .recette--photos .pile{height:82px}
 .sans-ingredients .recette--photos span{position:absolute;left:50%;bottom:0;translate:-50% 5px;padding:5px 10px;border-radius:9px;background:var(--noir);color:#fff;opacity:0;transition:opacity .18s,translate .18s;pointer-events:none}
 .sans-ingredients .recette--photos .dit span{opacity:1;translate:-50% 0}
 .fiche__texte{display:flex;flex-direction:column;min-width:0;min-height:0;padding:10px 12px 6px 0}
@@ -211,15 +215,19 @@ section{position:relative}
 .filtre{height:46px;padding:0 18px 0 15px;gap:10px;color:var(--noir);font-size:21px}
 .filtre svg{fill:none;stroke:#c8141d;stroke-width:2.2;stroke-linecap:round}
 /* le panneau du filtre : posé sur la fiche, opaque, de bord à bord */
-.reglages{position:absolute;z-index:3;left:0;right:0;top:calc(100% + 10px);display:grid;gap:2px;padding:10px 12px 10px 20px;border-radius:22px;background:var(--noir);color:var(--creme);animation:tombe .3s cubic-bezier(.2,.9,.3,1.2)}
-.reglages button{display:flex;align-items:center;gap:12px;width:100%;height:58px;text-align:left}
+.reglages{position:absolute;z-index:3;left:0;right:0;top:calc(100% + 10px);display:grid;gap:2px;padding:26px 18px 6px 20px;border-radius:22px;background:var(--noir);color:var(--creme);animation:tombe .3s cubic-bezier(.2,.9,.3,1.2)}
+.reglages button{display:flex;align-items:center;gap:12px;width:100%;height:72px;text-align:left}
 .reglages b{font:400 22px/1 Passion,sans-serif;letter-spacing:.03em;white-space:nowrap}.reglages em{font:400 20px/1 Passion,sans-serif;color:#ffb347;white-space:nowrap}
-/* l'interrupteur : une grille, un steak ; il glisse, se retourne, les braises prennent */
-.cuisson{position:relative;flex:none;margin-left:auto;width:88px;height:44px;border-radius:14px;overflow:hidden;background:#4a382e;perspective:200px}
-.cuisson::before{content:"";position:absolute;inset:0;background:linear-gradient(#ffb02e,#e2450f);opacity:0;transition:opacity .4s}
-.cuisson::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,#0b0504 0 3px,transparent 3px 9px)}
-.cuisson img{position:absolute;z-index:1;left:2px;top:2px;width:46px;height:40px;object-fit:contain;filter:saturate(.5) brightness(1.6);transition:transform .5s cubic-bezier(.3,1.3,.5,1),filter .4s}
-[aria-checked=true] .cuisson::before{opacity:1}[aria-checked=true] .cuisson img{transform:translateX(38px) rotateX(180deg);filter:brightness(1.12)}
+/* l'interrupteur : le rail d'un vrai interrupteur, un steak rond pour bouton ; allumé, il brûle (img/flamme.webp : 24 images côte à côte) */
+.bascule{flex:none;margin-left:auto;width:78px;height:44px;border-radius:22px;background:#5a4a42;transition:background-color .35s}
+.bascule__bouton{position:relative;display:block;width:44px;height:44px;transition:transform .45s cubic-bezier(.3,1.35,.5,1)}
+.bascule img{position:absolute;inset:2px;width:40px;height:40px;transition:rotate .45s}
+.flamme{position:absolute;left:50%;bottom:-2px;width:84px;height:104px;margin-left:-42px;background:url(img/flamme.webp) 0 0/2400% 100%;transform-origin:50% 100%;scale:1 0;opacity:0;transition:scale .4s .12s,opacity .3s .12s;pointer-events:none}
+.flamme--devant{scale:.8 0;-webkit-mask:linear-gradient(#000 52%,#0000 84%);mask:linear-gradient(#000 52%,#0000 84%)}
+[aria-checked=true] .bascule{background:var(--rouge)}
+[aria-checked=true] .bascule__bouton{transform:translateX(34px)}[aria-checked=true] .bascule img{rotate:200deg}
+[aria-checked=true] .flamme{scale:1 1;opacity:1;animation:brule 1s steps(24) infinite}[aria-checked=true] .flamme--devant{scale:.8 .74;opacity:.9;animation-delay:-.42s}
+@keyframes brule{to{background-position:104.348% 0}}
 .fiche__montant{font:400 40px/1 Passion,sans-serif;white-space:nowrap}
 .choisir{flex:1;min-height:0;display:flex;flex-direction:column;margin:18px 0 16px}
 .choisir small{font:600 var(--t-note)/1 Figtree,sans-serif;white-space:nowrap}

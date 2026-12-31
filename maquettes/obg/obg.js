@@ -5,6 +5,7 @@
   const PART = 'cubic-bezier(.55,.05,.85,.4)', DOUX = 'cubic-bezier(.16,1,.3,1)';
   const bouton = (html, clic) => { const b = document.createElement('button'); b.type = 'button'; b.innerHTML = html; b.onclick = clic; return b; };
 
+  Curseur('.shakes__main,.desserts__main,.sauces__main,.bx-scene');
   /* Chaque bout de papier a sa propre déchirure. */
   const dechire = (k, n = 26) => {
     const h = i => (Math.sin((i + 1) * 12.9898 + k * 78.233) * 43758.5453 % 1 + 1) % 1, pts = [];
