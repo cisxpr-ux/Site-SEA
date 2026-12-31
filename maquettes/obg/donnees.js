@@ -27,7 +27,7 @@ window.OBG = {
   ],
   /* Les boissons en 3D : leur nom dans ../../boissons, leur prix, la couleur des bandes. */
   canettes: 'pepsi:2.7:#1f6fd1, 7up-cherry:2.7:#c2247c, orangina:2.7:#e5670c, 7up:2.7:#17924a, oasis-tropical:2.7:#d99400, pepsi-max:2.7:#5a6673, perrier:2.7:#6fa52b, caprisun:1.5, cristaline:1.5:#2f8fc9',
-  /* Les sauces, celles des menus et des wraps ; prix : ce qu'elle ajoute, rien si elle est comprise. Deux voisines n'ont pas la même couleur. teinte : la sauce sur le tender. */
+  /* Les sauces, celles des menus et des wraps ; prix : ce qu'elle ajoute, rien si elle est comprise. Deux voisines n'ont pas la même couleur. teinte : la sauce sur le pinceau. */
   sauces: [
     { nom: 'Samouraï', img: 'samourai', teinte: '#eb6709' },
     { nom: 'Mayonnaise', img: 'mayonnaise', teinte: '#ecce8c' },

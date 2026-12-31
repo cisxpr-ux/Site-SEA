@@ -108,13 +108,13 @@ section{position:relative}
 .desserts__infos{position:absolute;z-index:4;left:var(--marge);right:var(--marge);top:104px;text-align:center;pointer-events:none}
 .desserts__infos h2{font-size:var(--t-titre)}
 
-/* ---------- Les sauces : un tender peint la sauce en grand sur le noir (sauces.js) ---------- */
+/* ---------- Les sauces : un pinceau de grill étale la sauce en grand sur le noir (sauces.js) ---------- */
 .sauces{--rang:74px;height:max(107svh,740px);overflow-x:clip;background:var(--noir);user-select:none;-webkit-user-select:none}
 .sauces__toile,.sauces__main{position:absolute;inset:0;width:100%;height:100%}
 .sauces__toile{pointer-events:none}.sauces__main{z-index:3;cursor:grab;touch-action:pan-y}.sauces__main:active{cursor:grabbing}
-.sauces__tender{position:absolute;z-index:2;left:0;top:0;opacity:0;pointer-events:none;will-change:transform;transform-origin:0 0}
-.sauces__tender img{height:100%;width:auto;max-width:none}.sauces__tender img+i+img{position:absolute;inset:0}
-.sauces__tender i{position:absolute;inset:0;background:var(--teinte);-webkit-mask:url(img/tender-trempe.webp) 0 0/100% 100%;mask:url(img/tender-trempe.webp) 0 0/100% 100%}
+.sauces__pinceau{position:absolute;z-index:2;left:0;top:0;opacity:0;pointer-events:none;will-change:transform;transform-origin:0 0}
+.sauces__pinceau img{height:100%;width:auto;max-width:none}.sauces__pinceau img+i+img{position:absolute;inset:0}
+.sauces__pinceau i{position:absolute;inset:0;background:var(--teinte);-webkit-mask:url(img/pinceau-trempe.webp) 0 0/100% 100%;mask:url(img/pinceau-trempe.webp) 0 0/100% 100%}
 .sauces__infos{position:absolute;z-index:4;left:var(--marge);right:var(--marge);top:84px;text-align:center;pointer-events:none}
 .sauces__infos h2{font-size:var(--t-titre)}
 .vignettes--sauces{gap:4px}.vignettes--sauces button{width:clamp(60px,5.200vw,78px);height:46px}.vignettes--sauces img{scale:.74}.vignettes--sauces [aria-pressed=true] img{scale:.96}
@@ -126,8 +126,8 @@ section{position:relative}
 .familles{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:12px;margin:22px 0 calc(var(--air)*.6)}
 .familles button{height:56px;border-radius:18px;background:#1c0f0a14;font:400 clamp(17px,1.4vw,22px)/1 Passion,sans-serif;letter-spacing:.02em;text-transform:uppercase;white-space:nowrap;transition:background-color .3s,color .3s}
 .familles [aria-selected=true]{background:var(--rouge);color:#fff}
-/* une hauteur fixe : ouvrir un plat ou changer de famille ne bouge jamais la page (Clément, 31/12/2026, 3 h 46) */
-.carte__corps{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(30px,5vw,90px);height:clamp(500px,calc(100svh - 280px),760px)}
+/* une hauteur fixe : tourner une page ou changer de famille ne bouge jamais la page (Clément, 31/12/2026, 3 h 46) */
+.carte__corps{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(30px,5vw,90px);height:clamp(430px,calc(100svh - 332px),720px)}
 /* leur sac noir imprimé, percé d'un trou brûlé (outils/cadre.py) ; le produit au milieu, dans un cercle plus petit que le trou */
 .assiette{container-type:size;position:relative;min-height:0}
 .assiette>*{--g:min(100cqh,90.900cqw);position:absolute;left:50%;top:50%;translate:-50% -50%;max-width:none}
@@ -137,22 +137,90 @@ section{position:relative}
 .assiette__canette,.assiette__frites{display:none}.est-menu img{display:block}
 .est-menu .assiette__plat{width:calc(var(--g)*.49*var(--l,.7));height:calc(var(--g)*.49*var(--h,.7));margin:calc(var(--g)*.09) 0 0 calc(var(--g)*.01)}
 .est-menu .assiette__canette{height:calc(var(--g)*.38);margin:calc(var(--g)*-.03) 0 0 calc(var(--g)*-.19)}.est-menu .assiette__frites{width:calc(var(--g)*.31);margin:calc(var(--g)*-.07) 0 0 calc(var(--g)*.16)}
-#plats{-webkit-mask:linear-gradient(#000 calc(100% - 34px),transparent);mask:linear-gradient(#000 calc(100% - 34px),transparent);min-height:0;overflow-y:auto;overflow-anchor:none;scrollbar-width:thin;scrollbar-color:#c8141d #1c0f0a14;list-style:none;padding:0 18px 34px 0}
-#plats button{display:grid;grid-template-columns:minmax(0,1fr) auto 26px;column-gap:20px;align-items:center;width:100%;padding:12px 0;text-align:left}
+/* six plats par page, les suivants avec les chevrons : jamais de barre de défilement (Clément, 31/12/2026, 14 h 37) */
+.carte__liste{display:flex;flex-direction:column;gap:14px;min-height:0;min-width:0}
+#plats{flex:1;min-height:0;display:grid;grid-template-rows:repeat(6,minmax(0,1fr));touch-action:pan-y}
+#plats button{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:20px;align-items:center;width:100%;text-align:left;border-bottom:2px solid #1c0f0a1f}
 #plats b{font:400 var(--t-ligne)/1.3 Titan,sans-serif;letter-spacing:.005em;text-transform:uppercase;white-space:nowrap}
 #plats strong{font:400 calc(var(--t-ligne)*1.14)/1.3 Passion,sans-serif;text-align:right}
-#plats button i{position:relative;width:20px;height:20px;justify-self:end}
-#plats button i::before,#plats button i::after{content:"";position:absolute;left:0;right:0;top:50%;height:4px;margin-top:-2px;border-radius:2px;background:currentColor}
-#plats li:not(.est-ouvert) button i::after{rotate:90deg}#plats button i::after{transition:rotate .35s}
-.est-ouvert>button{color:#c8141d}
-.fiche{display:none;padding:4px 46px 30px 0}.est-ouvert .fiche{display:block}
-.fiche p{font-weight:600}.fiche .recette+p{margin-top:12px}
-.fiche h4{display:flex;align-items:baseline;gap:14px;margin:18px 0 10px;font:400 21px/1.2 Passion,sans-serif;letter-spacing:.03em;text-transform:uppercase}
-.fiche small{font:600 var(--t-note)/1.2 Figtree,sans-serif;letter-spacing:0;text-transform:none;opacity:.66}
-.fiche ul{list-style:none;padding:0}.fiche h4+ul{display:flex;flex-wrap:wrap;gap:8px}
-.recette{columns:2;column-gap:28px}.recette li{padding:3px 0;break-inside:avoid;line-height:1.35}
-.fiche h4+ul li{display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 15px;border-radius:13px;background:#1c0f0a12;font-weight:600;font-size:16px;white-space:nowrap}
-.fiche em{font:400 17px/1 Passion,sans-serif;letter-spacing:.02em;color:#c8141d}
+.mini{display:none}
+.pages{display:flex;align-items:center;justify-content:center;gap:16px;height:46px;font:400 22px/1 Passion,sans-serif;letter-spacing:.04em}
+.pages.est-seule{visibility:hidden}
+.pages span{min-width:3.2em;text-align:center;font-variant-numeric:tabular-nums}
+.pages button{display:grid;place-items:center;width:56px;height:46px;border-radius:15px;background:#1c0f0a14}
+.pages button:active{scale:.94}
+.pages svg{width:24px;fill:none;stroke:currentColor;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+
+/* ---------- La fiche d'un plat : à gauche ce que c'est, à droite ce qu'on décide ---------- */
+.fiche{--case:#e7dcc9;margin:auto;border:0;border-radius:32px;background:var(--creme);color:var(--noir);width:min(1120px,92vw);max-width:none;height:min(700px,100svh - 48px);max-height:none;padding:16px;overflow:hidden;scrollbar-width:none;outline:0;user-select:none;-webkit-user-select:none}
+.fiche::-webkit-scrollbar{display:none}
+.fiche[open]{display:grid;grid-template-columns:1.12fr 1fr;grid-template-rows:minmax(0,1fr);gap:28px;animation:monte .35s cubic-bezier(.2,.9,.3,1)}
+.fiche::backdrop{background:#0b0504d1}
+.fiche [hidden]{display:none!important}
+@keyframes monte{from{transform:translateY(40px);opacity:0}}
+@keyframes glisse{from{transform:translateY(100%)}}
+@keyframes tombe{from{transform:translateY(-26px) scale(.7);opacity:0}}
+.fiche__plat{display:flex;flex-direction:column;gap:12px;min-width:0;min-height:0}
+/* l'affiche : la trame de leur sac, leurs trois bandes peintes (outils/bandes.mjs), le produit devant */
+.affiche{--a:#c8141d;--b:#f0890f;--c:#f3ece0;container-type:size;position:relative;flex:1;min-height:0;overflow:hidden;border-radius:20px;background:radial-gradient(circle,#0000002e 0 1.7px,transparent 2.2px) 0 0/13px 13px,var(--a)}
+.affiche[data-famille=Desserts]{--a:#d9731a;--b:#8f0f1c}.affiche[data-famille=Milkshakes]{--a:#b3122a;--b:#f3a3ab}.affiche[data-famille=Boissons]{--a:#1c5fb4;--b:#8fc4f2}.affiche[data-famille=Salades]{--a:#3f7a26;--b:#f0890f}.affiche[data-famille=Tex-Mex]{--a:#e0850c;--b:#8f0f1c}.affiche[data-famille=Wraps]{--a:#8f0f1c;--b:#f0890f}
+.affiche__bandes{position:absolute;inset:-1px 0;left:50%;width:min(66cqw,150cqh);translate:-50% 0;background:linear-gradient(90deg,var(--b) 0 40.500%,var(--c) 0 59.500%,var(--b) 0);-webkit-mask:url(img/bandes.svg) 50% 0/100% 100%;mask:url(img/bandes.svg) 50% 0/100% 100%}
+.affiche img{--g:min(100cqh,100cqw);position:absolute;left:50%;top:50%;translate:-50% -50%;max-width:none}
+.affiche .affiche__plat{width:calc(var(--g)*1.06*var(--l,.7));height:calc(var(--g)*1.06*var(--h,.7))}
+.affiche[data-famille=Milkshakes] .affiche__plat,.affiche[data-famille=Boissons] .affiche__plat,.affiche[data-famille=Desserts] .affiche__plat{width:calc(var(--g)*.92*var(--l,.7));height:calc(var(--g)*.92*var(--h,.7))}
+.affiche__canette,.affiche__frites{display:none}.affiche.est-menu img{display:block}
+.affiche.est-menu .affiche__plat{width:calc(var(--g)*.92*var(--l,.7));height:calc(var(--g)*.92*var(--h,.7));margin-top:calc(var(--g)*.1)}
+.affiche.est-menu .affiche__canette{height:calc(var(--g)*.66);margin:calc(var(--g)*-.04) 0 0 calc(var(--g)*-.36);rotate:-7deg}
+.affiche.est-menu .affiche__frites{width:calc(var(--g)*.5);margin:calc(var(--g)*-.09) 0 0 calc(var(--g)*.36);rotate:7deg}
+.fiche h3{font:400 var(--t-nom)/1.15 Titan,sans-serif;text-transform:uppercase;white-space:nowrap;margin:2px 46px 14px 0}
+.fiche h4{font:400 24px/1 Titan,sans-serif;letter-spacing:0;text-transform:uppercase;white-space:nowrap}
+.fiche ul{list-style:none;padding:0}
+.recette{padding:12px 14px 14px;border-radius:20px;background:var(--case)}
+.recette header,.choisir header{display:flex;align-items:center;gap:12px;height:34px;margin-bottom:10px}
+.recette header{justify-content:space-between}
+.recette__noms{display:none;height:32px;padding:0 14px;border-radius:12px;background:var(--creme);font:400 17px/1 Passion,sans-serif;letter-spacing:.03em}
+.recette--photos .recette__noms{display:block}
+.recette__noms[aria-pressed=true],.fiche nav [aria-pressed=true],.fiche__formule [aria-pressed=true]{background:#c8141d;color:#fff}
+.recette:not(.recette--photos) ul{display:grid;gap:4px;font-weight:600;line-height:1.35}
+.recette--photos ul{display:grid;grid-template-columns:repeat(var(--rang),minmax(0,96px));justify-content:space-between;gap:12px 8px}
+.recette--photos li{position:relative;display:grid;grid-template-columns:minmax(0,1fr);gap:6px;min-width:0;font:400 16px/1.1 Passion,sans-serif;letter-spacing:.02em;text-align:center;white-space:nowrap;animation:tombe .42s cubic-bezier(.2,.9,.3,1.35) backwards}
+.pile{position:relative;display:block;width:100%;height:58px}
+.pile img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.pile[data-n="2"] img{scale:.84}.pile[data-n="2"] img:first-child{translate:9% 11%}.pile[data-n="2"] img:last-child{translate:-7% -11%}
+.pile[data-n="3"] img{scale:.78}.pile[data-n="3"] img:first-child{translate:13% 17%}.pile[data-n="3"] img:last-child{translate:-10% -17%}
+/* les photos seules, plus grandes ; un appui dit le nom */
+.recette--seules li{cursor:pointer}.recette--seules .pile{height:82px}
+.recette--seules span{position:absolute;left:50%;bottom:0;translate:-50% 5px;padding:5px 10px;border-radius:9px;background:var(--noir);color:#fff;opacity:0;transition:opacity .18s,translate .18s;pointer-events:none}
+.recette--seules .dit span{opacity:1;translate:-50% 0}
+.fiche__texte{display:flex;flex-direction:column;min-width:0;min-height:0;padding:10px 12px 6px 0}
+.fiche__prix{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.fiche__formule{display:flex;gap:8px;font:400 21px/1 Passion,sans-serif;letter-spacing:.03em}
+.fiche__formule button,.fiche nav button{height:42px;padding:0 18px;border-radius:14px;background:var(--case);white-space:nowrap}
+.fiche__montant{font:400 40px/1 Passion,sans-serif;white-space:nowrap}
+.choisir{flex:1;min-height:0;display:flex;flex-direction:column;margin:18px 0 16px}
+.choisir small{font:600 var(--t-note)/1 Figtree,sans-serif;white-space:nowrap}
+.choisir .pages{gap:6px;height:34px;margin-left:auto;font-size:18px}.choisir .pages button{width:38px;height:34px;border-radius:12px;background:var(--case)}.choisir .pages span{min-width:2.6em}.choisir .pages svg{width:19px}
+.fiche nav{display:grid;grid-template-columns:repeat(var(--rayons),minmax(0,auto));gap:6px;margin-bottom:8px;font:400 19px/1 Passion,sans-serif;letter-spacing:.03em}
+.fiche nav button{padding:0 6px}
+.choisir ul{flex:1;min-height:0;display:grid;grid-template-columns:repeat(var(--colonnes),minmax(0,1fr));grid-template-rows:repeat(var(--rangs),minmax(0,1fr));gap:8px;overflow-x:clip;touch-action:pan-y}
+/* deux étiquettes par carte : le prix fait l'angle haut droit ; le nom est un bout de papier, en bas à gauche, jamais de la couleur de son voisin */
+.choisir li{position:relative;display:grid;grid-template:minmax(0,1fr) auto/minmax(0,1fr);gap:8px;min-width:0;min-height:0;padding:28px 10px 10px;border-radius:18px;background:var(--case);overflow:hidden}
+.choisir .pile{height:100%}
+.choisir li>span{position:relative;isolation:isolate;justify-self:start;max-width:100%;padding:7px 11px;font:400 18px/1 Passion,sans-serif;letter-spacing:.02em;white-space:nowrap}
+.choisir li>span::before{content:"";position:absolute;z-index:-1;inset:0;background:#fffaf0;clip-path:var(--dechire)}
+.choisir li:nth-child(6n+2)>span,.choisir li:nth-child(6n+4)>span,.choisir li:nth-child(6n+3)>span,.choisir li:nth-child(6n+5)>span{color:#fff}
+.choisir li:nth-child(6n+2)>span::before,.choisir li:nth-child(6n+4)>span::before{background:#d9680c}.choisir li:nth-child(6n+3)>span::before,.choisir li:nth-child(6n+5)>span::before{background:var(--noir)}
+.choisir li>b{position:absolute;right:0;top:0;height:26px;padding:0 12px;border-radius:0 0 0 13px;background:#c8141d;color:#fff;font:400 16px/26px Passion,sans-serif;letter-spacing:.02em;white-space:nowrap}
+.choisir li>b.inclus{background:var(--noir)}
+.choisir li.est-mot{grid-template:1fr/1fr}.est-mot>span{align-self:center;justify-self:center!important;font-size:26px!important;padding:11px 18px!important}
+/* rien à choisir : leur phrase, au pinceau, prend la place libre */
+.fiche__dit{display:none;margin:auto 0;padding-left:6px;font-size:clamp(30px,3vw,42px);line-height:1.22;color:#c8141d;rotate:-4deg}
+.fiche__commander{width:100%;flex:none}
+.fermer{position:absolute;z-index:2;right:22px;top:24px;width:34px;height:34px;display:grid;place-items:center}
+.fermer svg{width:26px;fill:none;stroke:currentColor;stroke-width:3.4;stroke-linecap:round}
+/* rien à choisir : la fiche est plus petite, le prix descend au-dessus de Commander */
+@media (min-width:901px){.fiche.est-simple{width:min(920px,92vw);height:min(500px,100svh - 48px)}.fiche__texte:has(>.choisir[hidden])>.fiche__dit{display:block}.est-simple .fiche__prix{margin-bottom:18px}.fiche:not(.est-simple) .fiche__dit{order:1}.fiche:not(.est-simple) .fiche__commander{order:2}}
+@media (min-width:901px) and (max-height:720px){.choisir{margin:10px 0}.pile{height:46px}.recette{padding-block:8px 10px}.fiche h3{margin-bottom:8px}}
 
 /* ---------- Venir ---------- */
 .venir{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(40px,7vw,130px);align-items:start;padding:var(--air) var(--marge) max(var(--air),env(safe-area-inset-bottom));background:linear-gradient(var(--rouge),#8f0f1c00 420px),radial-gradient(70% 90% at 76% 55%,#a9131e,#8f0f1c00),var(--rouge);color:#fff}
@@ -186,8 +254,17 @@ section{position:relative}
   .vignettes{justify-content:space-between}.vignettes:not(.vignettes--woopper){--v:clamp(36px,11.4vw,48px);gap:6px}.vignettes.vignettes--sauces{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px 4px}.vignettes--sauces button{width:100%;height:40px}.vignettes--sauces img{width:100%;object-fit:contain;object-position:50% 100%}.vignettes--sauces{margin-bottom:8px}.sauces .est-long{font-size:clamp(15px,4.600vw,32px)}.vignettes.vignettes--sauces .est-lot{margin:0}.vignettes .est-lot{margin-left:5px}.vignettes--woopper{justify-content:space-around}.vignettes--woopper img{width:clamp(66px,19vw,84px)}
   .desserts,.sauces{height:max(104svh,740px)}.desserts__infos{top:92px}.sauces__infos{top:64px}
   .familles{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:16px 0 26px}.familles button{height:50px;border-radius:15px;font-size:clamp(14px,4vw,22px);letter-spacing:.01em}
-  .carte__corps,.venir{grid-template-columns:minmax(0,1fr)}.carte__corps{grid-template-rows:clamp(210px,34svh,380px) minmax(0,1fr);gap:18px;height:clamp(620px,96svh,1000px)}#plats{padding-right:12px}.fiche{padding-right:0}
-  #plats button{column-gap:14px}#plats b{font-size:min(var(--t-ligne),calc((100vw - 174px)/var(--n)/.70))}
+  .carte__corps,.venir{grid-template-columns:minmax(0,1fr)}.carte__corps{height:auto}.assiette{display:none}
+  /* le sac s'efface, chaque ligne porte sa petite affiche ; le nom en haut, le prix dessous */
+  #plats{flex:none;grid-template-rows:repeat(6,104px)}#plats button{grid-template-columns:80px minmax(0,1fr);grid-template-rows:1fr 1fr;column-gap:16px}
+  .mini{display:block;container-type:size;grid-row:1/3;position:relative;width:80px;height:80px;border-radius:18px;background:radial-gradient(circle,#0000002e 0 1px,transparent 1.4px) 0 0/8px 8px,#c8141d}.mini img{position:absolute;left:50%;top:50%;translate:-50% -50%;max-width:none;width:calc(88cqw*var(--l,.7));height:calc(88cqw*var(--h,.7))}
+  #plats b{align-self:end;font-size:min(var(--t-ligne),calc((100vw - 140px)/var(--n)/.72))}#plats strong{align-self:start;text-align:left;color:#c8141d}
+  /* la fiche monte du bas et se referme en la tirant : l'affiche, le nom, la formule, dedans, les choix, commander */
+  .fiche{width:100%;height:fit-content;max-height:92svh;margin:auto 0 0;border-radius:32px 32px 0 0;padding:12px 12px max(18px,env(safe-area-inset-bottom));overflow:hidden auto;overscroll-behavior:contain}
+  .fiche[open]{display:flex;flex-direction:column;gap:0;animation-name:glisse}.fiche__plat,.fiche__texte{display:contents}
+  .affiche{flex:none;height:min(34svh,72vw)}.fiche h3{order:1;margin:16px 8px 12px;font-size:26px}.fiche__prix{order:2;margin:0 8px 16px}.recette{order:3;margin:0 8px}.choisir{order:4;flex:none;margin:20px 8px 0}.fiche__commander{order:5;width:auto;margin:20px 8px 0}
+  .recette--photos ul{grid-template-columns:repeat(var(--colonnes),minmax(0,1fr))}.pile{height:62px}.choisir ul{flex:none;grid-template-rows:repeat(var(--rangs),calc(170px - (var(--rangs) - 1)*44px))}.choisir li>span{font-size:16px;padding:6px 9px}.fiche nav{font-size:17px}
+  .fermer{right:26px;top:26px;color:#fff}
 }
 @media (max-width:759px){.boissons{min-height:calc(57svh + 198px + 22.600vw)}}
 @media (max-width:380px){.venir .papier{padding:0 18px;font-size:20px}}

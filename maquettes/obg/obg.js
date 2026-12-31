@@ -5,15 +5,16 @@
   const PART = 'cubic-bezier(.55,.05,.85,.4)', DOUX = 'cubic-bezier(.16,1,.3,1)';
   const bouton = (html, clic) => { const b = document.createElement('button'); b.type = 'button'; b.innerHTML = html; b.onclick = clic; return b; };
 
-  /* Chaque bouton de papier a sa propre déchirure. */
-  document.querySelectorAll('.papier').forEach((p, k) => {
-    const n = 26, h = i => (Math.sin((i + 1) * 12.9898 + k * 78.233) * 43758.5453 % 1 + 1) % 1, pts = [];
+  /* Chaque bout de papier a sa propre déchirure. */
+  const dechire = (k, n = 26) => {
+    const h = i => (Math.sin((i + 1) * 12.9898 + k * 78.233) * 43758.5453 % 1 + 1) % 1, pts = [];
     for (let i = 0; i <= n; i++) pts.push(`${i / n * 100}% ${h(i) * 13}%`);
     for (let i = 1; i < 5; i++) pts.push(`${100 - h(i + 40) * 2.2}% ${i * 20}%`);
     for (let i = n; i >= 0; i--) pts.push(`${i / n * 100}% ${100 - h(i + 80) * 13}%`);
     for (let i = 4; i > 0; i--) pts.push(`${h(i + 120) * 2.2}% ${i * 20}%`);
-    p.style.setProperty('--dechire', `polygon(${pts.join()})`);
-  });
+    return `polygon(${pts.join()})`;
+  };
+  document.querySelectorAll('.papier').forEach((p, k) => p.style.setProperty('--dechire', dechire(k)));
 
   /* La rangée où l'on choisit : la photo de chacun, et son mot dessous quand il en a un. */
   const vignettes = (ou, liste, clic) => { ou.append(...liste.map((m, i) => { const b = bouton(`<img src="${img('v-' + m.img)}" alt="" draggable="false">${m.mot ? `<span>${m.mot}</span>` : ''}`, () => clic(i)); b.setAttribute('aria-label', m.nom); return b; })); return n => [...ou.children].forEach((b, i) => b.setAttribute('aria-pressed', i === n)); };
@@ -55,33 +56,13 @@
     const change = p => { marque(P.indexOf(p)); const [, sorte, nom] = p.nom.match(/^(Tiramisu )?(.*)/); $('dessert-sorte').textContent = sorte || 'Dessert'; $('dessert-nom').textContent = nom; $('dessert-prix').textContent = euros(p.prix); for (const e of [$('dessert-nom'), $('dessert-prix')]) joue(e, [{ transform: 'translateY(26%)', opacity: 0 }, { transform: 'none', opacity: 1 }], 380, DOUX); };
     couleur(0); change(P[0]); Paquets.zone(z, async souffle => { const d = Desserts(z, L, { change, couleur, calme }); await d.pret(); await d.charge(0, souffle); desserts = d; Paquets.zone(z, async souffle => { for (let i = 1; i < L.length; i++) await d.charge(i, souffle); }); }); }
 
-  /* ---------- Les sauces : le tender repasse avec celle qu'on choisit ---------- */
+  /* ---------- Les sauces : le pinceau repasse avec celle qu'on choisit ---------- */
   { const S = D.sauces, z = $('sauces'); let sauces = null; const marque = vignettes($('sauce-choix'), S.map(({ img, nom }) => ({ img: 's-' + img, nom })), i => sauces?.va(i)); $('sauce-choix').children[S.findIndex(s => s.prix)].classList.add('est-lot');
     const change = (s, i) => { marque(i); $('sauce-sorte').textContent = s.prix ? 'En plus dans ton menu' : 'Dans ton menu'; $('sauce-nom').textContent = s.nom; $('sauce-nom').classList.toggle('est-long', s.nom.length > 16); $('sauce-prix').textContent = s.prix ? '+' + euros(s.prix) : 'Comprise'; for (const e of [$('sauce-nom'), $('sauce-prix')]) joue(e, [{ transform: 'translateY(26%)', opacity: 0 }, { transform: 'none', opacity: 1 }], 380, DOUX); };
     change(S[0], 0); Paquets.zone(z, async souffle => { const s = Sauces(z, S, { change, calme }); await s.pret(); await s.charge(0); sauces = s; Paquets.zone(z, async souffle => { for (let i = 1; i < S.length; i++) { await souffle(); await s.charge(i); } }); }); }
 
-  /* ---------- La carte : la zone a une hauteur fixe et sa liste défile dedans ; quoi qu'on ouvre, la page ne bouge pas ---------- */
-  let rayon = -1; const assiette = $('assiette'), liste = $('plats');
-  /* le produit tient dans un cercle, centré, quelle que soit sa forme : jamais au bord de la grille */
-  assiette.lastChild.onload = e => { const i = e.target, r = i.naturalWidth / i.naturalHeight, c = Math.hypot(r, 1); i.style.setProperty('--l', r / c); i.style.setProperty('--h', 1 / c); };
-  /* une phrase par ligne ; une recette devient une liste, un ingrédient par ligne : jamais un pâté */
-  const grand = t => t[0].toUpperCase() + t.slice(1), phrases = t => t.split(/(?<=\.) /).map(p => { const l = p.replace(/\.$/, '').split(/, | et (?=sauce|oignons|surprise)/); return l.length > 2 ? `<ul class="recette">${l.map(x => `<li>${grand(x)}</li>`).join('')}</ul>` : `<p>${p}</p>`; }).join('');
-  const choix = c => { const g = D.choix[c]; return `<h4>${g.nom}${g.dit ? `<small>${g.dit}</small>` : ''}</h4><ul>${g.liste.map(x => Array.isArray(x) ? `<li>${x[0]}<em>+ ${euros(x[1])}</em></li>` : `<li>${x}</li>`).join('')}</ul>`; };
-  function ouvre(li, plat, fixe) {
-    const b = li.firstChild, haut = b.getBoundingClientRect().top, etait = li.classList.contains('est-ouvert');
-    [...$('plats').children].forEach(l => { l.classList.toggle('est-ouvert', l === li && (!etait || fixe)); l.firstChild.setAttribute('aria-expanded', l.classList.contains('est-ouvert')); });
-    if (!fixe) { liste.scrollTop += b.getBoundingClientRect().top - haut;   /* une fiche se ferme au-dessus : le plat touché reste sous le doigt */
-      const z = liste.getBoundingClientRect(), r = li.getBoundingClientRect(), reste = Math.min(r.bottom - z.bottom, r.top - z.top); if (li.classList.contains('est-ouvert') && reste > 0) liste.scrollBy({ top: reste, behavior: calme ? 'instant' : 'smooth' }); }
-    const n = plat.img + !!plat.menu; if (assiette.dataset.n === n) return; assiette.dataset.n = n; assiette.classList.toggle('est-menu', !!plat.menu); assiette.classList.toggle('est-gobelet', D.milkshakes.some(m => m.img === plat.img)); assiette.lastChild.src = img(plat.img);
-    if (!fixe) joue(assiette.lastChild, [{ transform: 'scale(.86)', opacity: 0 }, { transform: 'none', opacity: 1 }], 420, DOUX);
-  }
-  function famille(i) {
-    if (i === rayon) return; rayon = i; [...$('familles').children].forEach((b, k) => b.setAttribute('aria-selected', k === i)); const P = D.carte[i].plats; liste.scrollTop = 0;
-    $('plats').replaceChildren(...P.map(p => { const li = document.createElement('li'), b = bouton(`<b style="--n:${p.nom.length}">${p.nom}</b><strong>${euros(p.prix)}</strong><i aria-hidden="true"></i>`, () => ouvre(li, p)), f = document.createElement('div'); f.className = 'fiche'; f.innerHTML = '<div>' + (p.quoi ? phrases(p.quoi) : '') + (p.choix || []).map(choix).join('') + '</div>'; li.append(b, f); return li; }));
-    ouvre($('plats').firstChild, P[0], true); [...$('plats').children].forEach((l, n) => joue(l, [{ transform: 'translateY(18px)', opacity: 0 }, { transform: 'none', opacity: 1 }], 420, DOUX, Math.min(n, 12) * 24));
-  }
-  Paquets.zone($('carte'), souffle => Paquets.images(['pepsi', 'frites', ...D.carte.flatMap(f => f.plats.map(p => p.img))], souffle));   /* chargées d'avance, trois par trois : aucune attente en touchant un plat */
-  $('familles').append(...D.carte.map((f, i) => { const b = bouton(f.nom, () => famille(i)); b.setAttribute('role', 'tab'); return b; })); famille(0);
+  /* ---------- La carte et la fiche d'un plat : carte.js ; leurs images chargées d'avance, trois par trois ---------- */
+  { const { images } = Carte(D, { img, euros, joue, calme, dechire }); Paquets.zone($('carte'), souffle => Paquets.images(['pepsi', 'frites', ...images], souffle)); }
 
   /* ---------- Venir ---------- */
   document.querySelectorAll('[data-tel]').forEach(a => { a.href = 'tel:+33' + D.tel.replace(/\s/g, '').slice(1); a.querySelector('span').textContent = D.tel; });

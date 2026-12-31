@@ -1,8 +1,8 @@
-/* Les sauces : un tender trempe et peint la sauce en grand, trois passages d'un seul geste, sur le noir. On change, il repasse avec la nouvelle, par-dessus l'ancienne ; on le promène, il remue.
+/* Les sauces : un pinceau de grill étale la sauce en grand, trois passages d'un seul geste, sur le noir. On change, il repasse avec la nouvelle, par-dessus l'ancienne ; on le promène, il remue.
    La matière est une vraie photo de sauce qui suit le coup de pinceau. Rien ne se dessine tant que rien ne bouge.
    Sauces(zone, liste, { change(sauce, i), calme }) → { va(i), suivant(), charge(i), pret() } ; une sauce : { img, teinte }. */
 window.Sauces = (zone, liste, { change, calme }) => {
-  const DUREE = 1.25, GX = 40, GY = 24, FOND = [23 / 255, 13 / 255, 10 / 255], $ = q => zone.querySelector(q), toile = $('.sauces__toile'), tender = $('.sauces__tender'), titre = $('.sauces__infos'), pied = $('.pied');
+  const DUREE = 1.25, GX = 40, GY = 24, FOND = [23 / 255, 13 / 255, 10 / 255], $ = q => zone.querySelector(q), toile = $('.sauces__toile'), pinceau = $('.sauces__pinceau'), titre = $('.sauces__infos'), pied = $('.pied');
   const VS = `#version 300 es
   in vec2 a;void main(){gl_Position=vec4(a,0.,1.);}`, FS = `#version 300 es
   precision highp float;uniform sampler2D neuve,ancienne,remous;uniform vec2 ecran;uniform float d,front,w,ro,sens,bout,brillant;uniform vec4 boite;uniform vec3 y3,fond;uniform vec2 tilt;out vec4 s;
@@ -66,7 +66,7 @@ window.Sauces = (zone, liste, { change, calme }) => {
     gl.activeTexture(gl.TEXTURE2); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, GX, GY, 0, gl.RGBA, gl.UNSIGNED_BYTE, octets); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, tex[ici].t); gl.uniform1i(U.neuve, 0); gl.uniform1i(U.ancienne, 1); gl.uniform1i(U.remous, 2);
     gl.uniform2f(U.ecran, G.l, G.H); gl.uniform1f(U.d, toile.width / G.l); gl.uniform1f(U.front, front); gl.uniform1f(U.w, G.w); gl.uniform1f(U.ro, G.ro); gl.uniform1f(U.sens, sens); gl.uniform1f(U.bout, G.bout); gl.uniform1f(U.brillant, liste[ici].brillant ?? 1); gl.uniform4f(U.boite, G.A, G.Z, G.x0, G.x1); gl.uniform3f(U.y3, ...G.y); gl.uniform3f(U.fond, ...FOND); gl.uniform2f(U.tilt, G.c, G.s); gl.drawArrays(gl.TRIANGLES, 0, 3);
   }
-  const doux = k => k < .5 ? 2 * k * k : 1 - 2 * (1 - k) ** 2, plein = () => G.bout + G.w * 2.5, trempe = () => tender.style.setProperty('--teinte', liste[ici].teinte);
+  const doux = k => k < .5 ? 2 * k * k : 1 - 2 * (1 - k) ** 2, plein = () => G.bout + G.w * 2.5, trempe = () => pinceau.style.setProperty('--teinte', liste[ici].teinte);
   function va(i, seul) {
     i = ((i % liste.length) + liste.length) % liste.length; if (i === ici && !seul) return; charge(i); if (!commence) { ici = i; trempe(); return change(liste[i], i); }
     /* ce qu'on voit à cet instant devient l'ancienne : on peut changer en plein geste */
@@ -74,15 +74,19 @@ window.Sauces = (zone, liste, { change, calme }) => {
     champ.fill(0); octets.fill(127); if (!seul) sens = -sens; ici = i; passe = calme ? 1 : 0; sale = true; T.la = false; trempe(); change(liste[i], i);
   }
   Volume.boucle(toile, (t, dt, l, H) => {
-    if (toile.vierge) { toile.vierge = false; sale = true; } const k = l + 'x' + H; if (k !== cle) { cle = k; G = mesure(l, H); sale = true; if (commence && passe >= 0) passe = 1; G.t = G.w * (G.etroit ? 3.4 : 4.1); tender.style.height = G.t + 'px'; } if (!dt && !commence && !calme) { if (gl) peins(0); return; }
+    if (toile.vierge) { toile.vierge = false; sale = true; } const k = l + 'x' + H; if (k !== cle) { cle = k; G = mesure(l, H); sale = true; if (commence && passe >= 0) passe = 1; G.t = G.w * 3.3;   /* ses poils font la largeur du trait */ pinceau.style.height = G.t + 'px'; } if (!dt && !commence && !calme) { if (gl) peins(0); return; }
     if (!commence && tex[ici]?.t) { commence = true; va(ici, true); }
     let bouge = false; if (passe >= 0 && passe < 1 && tex[ici]?.t) { passe = Math.min(1, passe + dt / DUREE); bouge = true; }
-    /* le tender : au bout du trait pendant qu'il peint, sous le doigt quand on remue, sinon il repose dans la sauce */
+    /* le pinceau : au bout du trait pendant qu'il peint, sous le doigt quand on remue, sinon il repose dans la sauce */
     const libre = passe >= 1 || passe < 0, main = libre && souris.dedans, [bx, by] = main ? [souris.x, souris.y] : libre && commence ? pose(t) : commence ? point(doux(Math.max(0, passe)) * (G.bout + G.w * .3) - G.w * .25) : [-200, H / 2], fin = main || !libre ? 1 - Math.exp(-dt * (main ? 16 : 60)) : 1 - Math.exp(-dt * 3.2);
     if (!T.la && commence) { T.la = true; if (passe < .02) [T.x, T.y] = [bx, by]; } const ox = T.x, oy = T.y; T.x += (bx - ox) * (calme ? 1 : fin); T.y += (by - oy) * (calme ? 1 : fin); if (libre && commence && !calme) pousse(T.x, T.y, T.x - ox, oy - T.y);
-    const v = (T.x - ox) / Math.max(dt, .008), but = Math.max(-.62, Math.min(.62, v * .00042)) + (libre && !main ? .30 + Math.sin(t * 1.3) * .035 : 0); T.a += (but - T.a) * (1 - Math.exp(-dt * 9));
-    /* en haut il se couche, pour ne jamais passer sur le titre */ const couche = Math.acos(Math.max(-.4, Math.min(1, (T.y - G.haut) / G.t - .22))), A = Math.max(T.a, couche);
-    tender.style.opacity = commence ? 1 : 0; tender.style.transform = `translate(${T.x}px,${T.y}px) rotate(${A}rad) translate(-50%,-93%)`;
+    /* il tire la sauce : le manche part devant, dans le sens du geste, et tourne avec le virage ; au repos il se redresse, un peu penché */
+    const v = (T.x - ox) / Math.max(dt, .008), tire = !libre && commence, [ax, ay] = tire ? point(doux(Math.max(0, passe)) * G.bout + G.w * .3) : [0, 0], [cx, cy] = tire ? point(doux(Math.max(0, passe)) * G.bout - G.w * .3) : [0, 0];
+    let but = tire && Math.hypot(ax - cx, ay - cy) > 1 ? Math.atan2(ay - cy, ax - cx) + Math.PI / 2 : tire ? T.a : Math.max(-.62, Math.min(.62, v * .00042)) + (main ? 0 : .42 + Math.sin(t * 1.3) * .035);
+    /* en haut il se couche, pour ne jamais passer sur le titre */ if (!tire) but = Math.max(but, Math.acos(Math.max(-.4, Math.min(1, (T.y - G.haut) / G.t - .3))));
+    if (libre && T.tirait && T.x < 0) T.a = but; T.tirait = tire;   /* sorti par la gauche : il se retourne hors de l'écran, jamais devant le titre */
+    T.a += Math.atan2(Math.sin(but - T.a), Math.cos(but - T.a)) * (calme ? 1 : 1 - Math.exp(-dt * (tire ? 15 : 8))); const A = T.a;
+    pinceau.style.opacity = commence ? 1 : 0; pinceau.style.transform = `translate(${T.x}px,${T.y}px) rotate(${A}rad) translate(-50%,-93%)`;
     if (!gl) return; if (remue) onde(dt); if (sale || bouge || remue) { peins(commence ? doux(Math.max(0, passe)) * plein() : 0); sale = remue; }
   }, 1.25);
   const main = $('.sauces__main'), suit = e => { const b = main.getBoundingClientRect(); souris.x = e.clientX - b.left; souris.y = Math.max(G ? G.y[0] - G.w * .4 : 0, Math.min(G ? G.y[2] + G.w * .4 : 9e3, e.clientY - b.top)); souris.dedans = true; }; let doigt = null;
