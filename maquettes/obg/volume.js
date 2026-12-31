@@ -54,7 +54,8 @@ window.Volume = gl => {
   return { charger, pose };
 };
 /* L'image prête à devenir un volume, et la boucle d'une toile : elle ne tourne que quand on la voit. */
-Volume.image = n => { const i = new Image(); i.src = (window.IMAGES || {})[n] || `img/${n}.webp`; return i.decode().then(() => i); };
+Volume.adresse = n => (window.IMAGES || {})[n] || `img/${n}.webp`;
+Volume.image = n => { const i = new Image(); i.src = Volume.adresse(n); return i.decode().then(() => i); };
 Volume.boucle = (toile, dessine, fin = 1.75) => {
   let vu = false, id = 0, avant = 0, lent = 0, d = Math.min(devicePixelRatio || 1, fin);
   const taille = () => { const l = toile.clientWidth, H = toile.clientHeight; if (l && H) { toile.width = Math.round(l * d); toile.height = Math.round(H * d); } };

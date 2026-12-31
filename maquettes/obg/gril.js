@@ -1,5 +1,5 @@
 /* Le gril : de vraies flammes, une grille en fonte, et le burger posé dessus. Tout se peint dans une toile ; la page garde ses textes et ses boutons.
-   Gril(toile, { mot, burgers }) → { sert(n) : le burger n tombe sur le gril, tient(dx) : on le tourne au doigt, regarde(x, y) } */
+   Gril(toile, { mot, burgers }) → { sert(n) : le burger n se pose sur le gril, regarde(x, y) : la lumière suit la souris }. Le burger est une photo : il reste de face, il ne pivote jamais (Clément, 31/12/2026, 3 h 46). */
 window.Gril = async (toile, { mot, burgers, calme, entete }) => {
   const gl = toile.getContext('webgl2', { alpha: false, antialias: true, powerPreference: 'high-performance' }); if (!gl) return null;
   const V = Volume(gl), VS = '#version 300 es\nin vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
@@ -45,10 +45,10 @@ window.Gril = async (toile, { mot, burgers, calme, entete }) => {
 
   /* Le mot : les lettres dans le rouge, leur lueur dans le vert. */
   const BORD = { large: .100, etroit: .080 };   /* où est le bord arrière de la grille dans chaque photo */
-  const volumes = burgers.map(() => null); let boite = [0, 0, 1, 1], ecrit = '', plafond = 0; const GARDE = .02, POSE = .125, avance = (l, H) => l < 900 ? 98 / H : POSE;   /* avance : de combien le burger est posé devant le bord arrière de la grille */
+  const volumes = burgers.map(() => null); let boite = [0, 0, 1, 1], ecrit = '', plafond = 0; const GARDE = .02, POSE = .125, avance = (l, H) => l < 900 ? 92 / H : POSE;   /* avance : de combien le burger est posé devant le bord arrière de la grille */
   /* la place du burger : au large, entre les deux mots ; au téléphone, sous le mot. Il ne touche jamais le titre (Clément, 31/12/2026, 2 h 52) */
-  const sol = (l, H) => l < 900 ? Math.min(.5, 336 / H) : Math.max(.36, 270 / H), forme = () => (volumes[3] || { ratio: 1.04 }).ratio;
-  const largeur = (l, H) => l < 900 ? Math.min(l * .84, (H * (1 - sol(l, H) + avance(l, H)) - plafond - 14) * forme()) : Math.min(l * .38, H * (.87 - sol(l, H) + avance(l, H)) * forme());
+  const sol = (l, H) => l < 900 ? Math.min(.56, (340 + l * .085) / H) : Math.max(.37, 300 / H), forme = () => (volumes[3] || { ratio: 1.04 }).ratio;
+  const largeur = (l, H) => l < 900 ? Math.min(l * .60, 380, (H * (1 - sol(l, H) + avance(l, H)) - plafond - 14) * forme()) : Math.min(l * .27, H * (.70 - sol(l, H) + avance(l, H)) * forme());
   function ecrire(l, H, d) {
     const cle = [l, H, d] + ''; if (cle === ecrit) return; ecrit = cle; const etroit = l < 900, deux = etroit && H >= 720, marge = parseFloat(getComputedStyle(toile.parentNode).paddingLeft), nom = deux ? 'Titan' : 'Passion', lignes = etroit && !deux ? [mot.join(' ')] : mot;
     const place = etroit ? l - marge * 2 : l / 2 - marge - largeur(l, H) / 2 - l * GARDE, c = document.createElement('canvas'), x = c.getContext('2d'); x.font = `400 100px ${nom}`; const t = Math.min(...lignes.map(m => place / x.measureText(m).width * 100), H * (etroit ? .14 : .42));
@@ -57,16 +57,15 @@ window.Gril = async (toile, { mot, burgers, calme, entete }) => {
     gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, lettres); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, c);
     const libre = entete(), debut = etroit ? libre - t * .16 : Math.max(libre - t * .16, H * .47 - haut * .5); plafond = debut + bas + inter; boite = [0, (H - debut - haut) * d, l * d, haut * d]; toile.parentNode.style.setProperty('--mot', debut + t * .16 + 'px'); }
 
-  await Promise.all(['Titan', 'Passion'].map(p => document.fonts.load(`400 100px ${p}`, mot.join('')))); let ici = -1, suite = -1, vie = 9, coup = 0, tour = 0, elan = 0, tenu = false, secousse = 0; const oeil = { x: 0, y: 0, sx: 0, sy: 0 };
+  await Promise.all(['Titan', 'Passion'].map(p => document.fonts.load(`400 100px ${p}`, mot.join('')))); let ici = -1, suite = -1, vie = 9, coup = 0, secousse = 0; const oeil = { x: 0, y: 0, sx: 0, sy: 0 };
   const pret = burgers.map((b, i) => Volume.image(b.img).then(im => { volumes[i] = V.charger(im); if (i === 3) ecrit = ''; }));
   function image(t, dt, l, H, d) {
     ecrire(l, H, d); const etroit = l < 900, bas = sol(l, H); vie += dt; coup *= Math.exp(-dt * 2.2); secousse *= Math.exp(-dt * 7);
     oeil.sx += (oeil.x - oeil.sx) * (1 - Math.exp(-dt * 5)); oeil.sy += (oeil.y - oeil.sy) * (1 - Math.exp(-dt * 5));
-    if (!tenu) { tour += elan * dt; elan *= Math.exp(-dt * 2.6); const but = Math.round(tour / (2 * Math.PI)) * 2 * Math.PI; if (Math.abs(elan) < 1.4) tour += (but - tour) * (1 - Math.exp(-dt * 3.2)); }
-    /* le saut : il part, tourne, change en l'air, retombe et s'écrase */
-    const SAUT = .30, CHUTE = .60; let y = 0, sx = 1, sy = 1, vire = 0;
-    if (vie < CHUTE) { const k = vie / CHUTE; if (suite >= 0 && vie >= SAUT) { ici = suite; suite = -1; } y = ici < 0 ? 9 : (1 - (2 * k - 1) ** 2) * .24; vire = (k < .5 ? 2 * k * k : 1 - (2 - 2 * k) ** 2 / 2) * Math.PI * 2; sy = 1.05; sx = .97; if (entree) { y = (1 - k * k) * 1.25; vire = -(1 - k) * 2.2; } }
-    else { if (!pose) { pose = true; entree = false; coup = 1; secousse = 1; quand?.(); } const k = vie - CHUTE, e = Math.exp(-k * 7.5) * Math.cos(k * 21); sy = 1 - .20 * e; sx = 1 + .13 * e; }
+    /* le premier tombe du haut ; ensuite l'un s'efface et l'autre se pose, de face */
+    let y = 0, sx = 1, sy = 1, voile = 1; const PART = .14, FIN = entree ? .60 : .40;
+    if (vie < FIN) { if (entree) { const k = vie / FIN; y = (1 - k * k) * 1.25; } else { if (suite >= 0 && vie >= PART) { ici = suite; suite = -1; } const k = (vie - PART) / (FIN - PART); voile = k < 0 ? 1 - vie / PART : Math.min(1, k * 2.4); y = k < 0 ? 0 : (1 - k * k) * .07; } }
+    else { if (!pose) { pose = true; force = entree ? 1 : .32; entree = false; coup = force; secousse = force; quand?.(); } const k = vie - FIN, e = Math.exp(-k * 7.5) * Math.cos(k * 21) * force; sy = 1 - .16 * e; sx = 1 + .10 * e; }
     const f = Math.max(1, Math.round(toile.height / (l < 900 ? 420 : 400))), pl = Math.ceil(toile.width / f), ph = Math.ceil(toile.height / f); gl.disable(gl.BLEND); gl.disable(gl.DEPTH_TEST); gl.bindVertexArray(plein);
     if (petit.l !== pl || petit.h !== ph) { petit.l = pl; petit.h = ph; gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, petit.tex); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, pl, ph, 0, gl.RGBA, gl.UNSIGNED_BYTE, null); gl.bindFramebuffer(gl.FRAMEBUFFER, petit.fb); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, petit.tex, 0); }
     gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, null); gl.bindFramebuffer(gl.FRAMEBUFFER, petit.fb); gl.viewport(0, 0, pl, ph); gl.useProgram(feu.p); gl.uniform2f(feu.u('r'), pl, ph); gl.uniform1f(feu.u('t'), t % 900); gl.uniform1f(feu.u('coup'), coup); gl.uniform1f(feu.u('sol'), bas); gl.drawArrays(gl.TRIANGLES, 0, 3);
@@ -74,13 +73,13 @@ window.Gril = async (toile, { mot, burgers, calme, entete }) => {
     gl.uniform1i(tout.u('feu'), 0); gl.uniform1i(tout.u('mot'), 1); gl.uniform2f(tout.u('r'), toile.width, toile.height); gl.uniform1f(tout.u('t'), t % 900); gl.uniform1f(tout.u('coup'), coup); gl.uniform1f(tout.u('sol'), bas); gl.uniform1f(tout.u('dpr'), d); gl.uniform4fv(tout.u('boite'), boite);
     const pl2 = plaques[etroit ? 'etroit' : 'large'], ph2 = burgers[ici < 0 ? 3 : ici]; gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, pl2 ? pl2.x : null); gl.uniform1i(tout.u('grille'), 2);
     { const b = etroit ? BORD.etroit : BORD.large, e = pl2 ? Math.max(toile.width / pl2.l * 1.02, toile.height * bas / (pl2.h * (1 - b)) * 1.01) : 1; gl.uniform3f(tout.u('vue'), pl2 ? pl2.l * e : 1, pl2 ? pl2.h * e : 1, b); }   /* la photo couvre la largeur, son bord arrière à la hauteur du sol */
-    gl.uniform2f(tout.u('bas'), bas - (etroit ? 142 + l * .11 : 196) / H, bas - (etroit ? 78 + l * .06 : 122) / H); gl.uniform3f(tout.u('pied'), bas - avance(l, H) + .012, largeur(l, H) * ph2.taille * .47 / H, ici < 0 ? 0 : Math.max(0, 1 - y * 2.4)); gl.drawArrays(gl.TRIANGLES, 0, 3); const o = volumes[ici]; if (!o) return;
+    gl.uniform2f(tout.u('bas'), bas - (etroit ? 216 + l * .11 : 208) / H, bas - (etroit ? 146 + l * .06 : 128) / H); gl.uniform3f(tout.u('pied'), bas - avance(l, H) + .012, largeur(l, H) * ph2.taille * .47 / H, ici < 0 ? 0 : Math.max(0, 1 - y * 2.4)); gl.drawArrays(gl.TRIANGLES, 0, 3); const o = volumes[ici]; if (!o) return;
     const b = burgers[ici], large = largeur(l, H) * b.taille, vac = .5 + .22 * Math.sin(t * 9.1) + .16 * Math.sin(t * 23.7 + 1.) + .12 * Math.sin(t * 5.3);
-    V.pose(o, { x: l / 2 * d, y: (H * (bas - avance(l, H)) + y * H) * d, h: large / o.ratio * d, tour: tour + vire + (calme ? 0 : Math.sin(t * .8) * .13) + oeil.sx * .30, penche: .035 + oeil.sy * .05, sx, sy, clair: .92, lueur: .42 + vac * .30 + coup * .32, torche: [oeil.sx * 1.3, .55 - oeil.sy * .6, .9], l: toile.width, H: toile.height });
+    V.pose(o, { x: l / 2 * d, y: (H * (bas - avance(l, H)) + y * H) * d, h: large / o.ratio * d, sx, sy, alpha: voile, clair: .92, lueur: .42 + vac * .30 + coup * .32, torche: [oeil.sx * 1.3, .55 - oeil.sy * .6, .9], l: toile.width, H: toile.height });
   }
-  let pose = true, entree = true, quand = null; Volume.boucle(toile, image);
+  let pose = true, entree = true, force = 1, quand = null; Volume.boucle(toile, image);
   return {
-    pret, async sert(n, premier, alors) { await pret[n]; quand = alors; pose = false; vie = 0; if (premier) { ici = n; entree = true; } else suite = n; elan = 0; tour = 0; },
-    tient(dx) { tenu = true; tour += dx * .012; elan = 0; }, lache(v) { tenu = false; elan = v * 9; }, regarde(x, y) { oeil.x = x; oeil.y = y; }
+    pret, async sert(n, premier, alors) { await pret[n]; quand = alors; pose = false; vie = 0; if (premier) { ici = n; entree = true; } else suite = n; },
+    regarde(x, y) { oeil.x = x; oeil.y = y; }
   };
 };

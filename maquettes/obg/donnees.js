@@ -10,9 +10,9 @@ window.OBG = {
   mot: ['GOÛT', 'FUMÉ'],   /* au fer rouge, derrière le burger */
 /* La famille Woopper, allumée en néon comme sur leur affiche ; les répliques viennent de leurs posts. */
   woopper: [
-    { nom: 'Woopper', combien: 'Simple', dit: 'Les vrais savent…', prix: 10.5, img: 'woopper', taille: .84 },
-    { nom: 'Double Woopper', combien: 'Double', dit: 'J\'vous avais dit quoi ?', prix: 11.5, img: 'double-woopper', taille: .88 },
-    { nom: 'Triple Woopper', combien: 'Triple', dit: '3 fois plus de plaisir', prix: 12.5, img: 'triple-woopper', taille: .94 },
+    { nom: 'Woopper', combien: 'Simple', dit: 'Les vrais savent…', prix: 10.5, img: 'woopper', taille: 1.077 },
+    { nom: 'Double Woopper', combien: 'Double', dit: 'J\'vous avais dit quoi ?', prix: 11.5, img: 'double-woopper', taille: .98 },
+    { nom: 'Triple Woopper', combien: 'Triple', dit: '3 fois plus de plaisir', prix: 12.5, img: 'triple-woopper', taille: 1.02 },
     { nom: 'Quadruple Woopper', combien: 'Quadruple', dit: 'Dur de le mettre KO', prix: 13.5, img: 'quadruple-woopper', taille: 1 }
   ],
   /* Un parfum : sa photo, le mot géant derrière, deux couleurs, et les morceaux qui sortent du gobelet (img/m-…). */
@@ -27,8 +27,12 @@ window.OBG = {
   ],
   /* Les boissons en 3D : leur nom dans ../../boissons, leur prix, la couleur des bandes. */
   canettes: 'pepsi:2.7:#1f6fd1, 7up-cherry:2.7:#c2247c, orangina:2.7:#e5670c, 7up:2.7:#17924a, oasis-tropical:2.7:#d99400, pepsi-max:2.7:#5a6673, perrier:2.7:#6fa52b, caprisun:1.5, cristaline:1.5:#2f8fc9',
-  /* L'ordre sur la plaque ; prix et noms viennent de la carte. plat : une part, elle ne fait pas le tour. */
-  plaque: [{ nom: 'Tiramisu Nutella Spéculoos' }, { nom: 'Fraisier' }, { nom: 'Tiramisu Oreo' }, { nom: 'Manguier' }, { nom: 'Tarte au Daim', plat: true, taille: .86 }, { nom: 'Tiramisu Caramel Spéculoos' }, { nom: 'Framboisier' }, { nom: 'Paris-Brest' }],
+  /* Les desserts arrivent par lots ; prix et noms viennent de la carte. fond, coin : les deux couleurs de la zone. plat : une part, elle reste de face. */
+  desserts: [
+    { fond: '#ef8c1f', coin: '#bf171d', morceaux: ['speculoos', 'chantilly'], plats: [{ nom: 'Tiramisu Nutella Spéculoos' }, { nom: 'Tiramisu Oreo' }, { nom: 'Tiramisu Caramel Spéculoos' }] },
+    { fond: '#d8232b', coin: '#f09a1c', morceaux: ['fraise', 'mangue'], plats: [{ nom: 'Fraisier' }, { nom: 'Framboisier' }, { nom: 'Manguier' }] },
+    { fond: '#d9731a', coin: '#5b1f10', morceaux: ['noisettes', 'speculoos'], plats: [{ nom: 'Tarte au Daim', plat: true, taille: .98 }, { nom: 'Paris-Brest' }] }
+  ],
   /* Ce qu'on choisit avec un plat ; un nombre : ce qu'il ajoute au prix. `dit` : combien on en prend. */
   choix: {
     boisson: { nom: 'Boisson', dit: '1 comprise', liste: ['Pepsi', '7up Cherry', 'Pepsi Max', 'Orangina', '7up', 'Oasis Tropical', 'Perrier', ['Capri-Sun', 1.5], ['Eau', 1.5]] },
