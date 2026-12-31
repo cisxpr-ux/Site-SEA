@@ -37,10 +37,10 @@ window.Gril = async (toile, { mot, burgers, calme, entete }) => {
       vec2 k=(p-vec2(0.,pied.x));float ombre=exp(-pow(length(k/vec2(pied.y,pied.y*.17)),2.)*1.25)*pied.z;f*=1.-.93*ombre;f*=mix(1.,.10,smoothstep(bas.x,bas.y,y));
       c=mix(c,f,la);c+=vec3(1.,.36,.08)*exp(-abs(y)*60.)*(.10+.35*coup);}
     c*=1.-.42*pow(length((u-vec2(.5,.46))*vec2(1.05,.95))*1.28,3.);c+=(h(gl_FragCoord.xy+fract(t))-.5)/170.;s=vec4(c,1.);}`;
-  const prog = fs => { const p = gl.createProgram(); for (const [k, x] of [[gl.VERTEX_SHADER, VS], [gl.FRAGMENT_SHADER, fs]]) { const o = gl.createShader(k); gl.shaderSource(o, x); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) console.error(gl.getShaderInfoLog(o)); gl.attachShader(p, o); } gl.bindAttribLocation(p, 0, 'a'); gl.linkProgram(p); const u = {}; return { p, u: n => u[n] ??= gl.getUniformLocation(p, n) }; };
+  const prog = fs => { const p = gl.createProgram(); for (const [k, x] of [[gl.VERTEX_SHADER, VS], [gl.FRAGMENT_SHADER, fs]]) { const o = gl.createShader(k); gl.shaderSource(o, x); gl.compileShader(o); gl.attachShader(p, o); } gl.bindAttribLocation(p, 0, 'a'); gl.linkProgram(p); const u = {}; return { p, u: n => u[n] ??= gl.getUniformLocation(p, n) }; };
   const feu = prog(FEU), tout = prog(TOUT), plein = gl.createVertexArray(); gl.bindVertexArray(plein); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0); gl.bindVertexArray(null);
   const texture = () => { const x = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, x); for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v); return x; };
-  const plaques = {}; for (const [k, n] of [['large', 'gril-large'], ['etroit', 'gril-etroit']]) Volume.image(n).then(im => { const x = texture(); gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, x); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, im); plaques[k] = { x, l: im.naturalWidth, h: im.naturalHeight }; });
+  const plaques = {}; for (const [k, n] of [['large', 'gril-large'], ['etroit', 'gril-etroit']]) Volume.image(n).then(im => { const x = texture(); gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, x); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, im); plaques[k] = { x, l: im.naturalWidth || im.width, h: im.naturalHeight || im.height }; });
   const petit = { tex: texture(), l: 0, h: 0, fb: gl.createFramebuffer() }, lettres = texture();
 
   /* Le mot : les lettres dans le rouge, leur lueur dans le vert. */
@@ -58,7 +58,7 @@ window.Gril = async (toile, { mot, burgers, calme, entete }) => {
     const libre = entete(), debut = etroit ? libre - t * .16 : Math.max(libre - t * .16, H * .47 - haut * .5); plafond = debut + bas + inter; boite = [0, (H - debut - haut) * d, l * d, haut * d]; toile.parentNode.style.setProperty('--mot', debut + t * .16 + 'px'); }
 
   await Promise.all(['Titan', 'Passion'].map(p => document.fonts.load(`400 100px ${p}`, mot.join('')))); let ici = -1, suite = -1, vie = 9, coup = 0, secousse = 0; const oeil = { x: 0, y: 0, sx: 0, sy: 0 };
-  const pret = burgers.map((b, i) => Volume.image(b.img).then(im => { volumes[i] = V.charger(im); if (i === 3) ecrit = ''; }));
+  const pret = [], charge = i => pret[i] ??= Volume.image(burgers[i].img).then(im => { volumes[i] = V.charger(im, true); if (i === 3) ecrit = ''; }); await Promise.all([charge(3), V.pret(), Volume.compile(gl, feu.p, tout.p)]);
   function image(t, dt, l, H, d) {
     ecrire(l, H, d); const etroit = l < 900, bas = sol(l, H); vie += dt; coup *= Math.exp(-dt * 2.2); secousse *= Math.exp(-dt * 7);
     oeil.sx += (oeil.x - oeil.sx) * (1 - Math.exp(-dt * 5)); oeil.sy += (oeil.y - oeil.sy) * (1 - Math.exp(-dt * 5));
@@ -79,7 +79,7 @@ window.Gril = async (toile, { mot, burgers, calme, entete }) => {
   }
   let pose = true, entree = true, force = 1, quand = null; Volume.boucle(toile, image);
   return {
-    pret, async sert(n, premier, alors) { await pret[n]; quand = alors; pose = false; vie = 0; if (premier) { ici = n; entree = true; } else suite = n; },
+    charge, async sert(n, premier, alors) { await charge(n); quand = alors; pose = false; vie = 0; if (premier) { ici = n; entree = true; } else suite = n; },
     regarde(x, y) { oeil.x = x; oeil.y = y; }
   };
 };

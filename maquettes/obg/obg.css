@@ -57,19 +57,19 @@ section{position:relative}
 .pied strong.est-mot{font-size:calc(var(--t-prix)*.56)}
 
 /* ---------- La rangée où l'on choisit, au milieu du pied ; la même au gril, aux milkshakes et aux desserts ---------- */
-.choix{position:absolute;z-index:5;left:50%;bottom:var(--bas);translate:-50% 0;display:grid;justify-items:center;gap:10px}
+.choix{position:absolute;z-index:5;left:50%;bottom:var(--bas);translate:-50% 0;display:grid;justify-items:center;gap:6px}
 .choix .pinceau{font-size:var(--t-main);color:#ffc14d}
-.vignettes{display:flex;gap:12px}
-.vignettes button{width:var(--v,62px);height:var(--v,62px);border-radius:50%;background:#00000030;transition:background-color .4s,translate .5s var(--elan)}
-.vignettes [aria-pressed=true]{background:#fff;translate:0 -10px}
-.vignettes img{width:100%;height:128%;margin-top:-30%;object-fit:contain}
+/* comme les canettes : ils flottent, sans rond ni fond ; celui qu'on a pris est plus grand que les autres */
+.vignettes{display:flex;align-items:flex-end;gap:12px}
+.vignettes button{display:grid;grid-template-rows:100%;place-items:end center;width:var(--v,50px);height:calc(var(--v,50px)*1.44)}
+.vignettes img{width:auto;height:100%;scale:.68;transform-origin:50% 100%;transition:scale .5s var(--elan)}
+.vignettes [aria-pressed=true] img{scale:1}
 .vignettes .est-lot{margin-left:16px}
-/* les Woopper : posés sur la même ligne, leur mot dessous ; le choisi est en pleine lumière */
-.vignettes--woopper{align-items:flex-end;gap:clamp(10px,1.3vw,22px)}
-.vignettes--woopper button{display:grid;justify-items:center;gap:8px;width:auto;height:auto;background:none;border-radius:0;opacity:.5;transition:opacity .35s}
-.vignettes--woopper [aria-pressed=true]{background:none;translate:none;opacity:1;color:#ffc14d}
-.vignettes--woopper img{width:clamp(62px,5.4vw,84px);height:auto;margin:0}
-.vignettes--woopper span{font:400 clamp(17px,1.35vw,21px)/1 Passion,sans-serif;letter-spacing:.03em;text-transform:uppercase}
+.vignettes--woopper{gap:clamp(8px,1vw,16px)}
+.vignettes--woopper button{grid-template-rows:auto auto;gap:7px;width:auto;height:auto}
+.vignettes--woopper img{width:clamp(66px,5.500vw,84px);height:auto}
+.vignettes--woopper span{font:400 clamp(17px,1.35vw,21px)/1 Passion,sans-serif;letter-spacing:.03em;text-transform:uppercase;transition:color .3s}
+.vignettes--woopper [aria-pressed=true] span{color:#ffc14d}
 
 /* ---------- Le papier déchiré, entre deux zones ---------- */
 .bord{position:absolute;z-index:5;left:0;right:0;height:95px;background:0 0/1440px 95px repeat-x;pointer-events:none}
@@ -92,11 +92,12 @@ section{position:relative}
 .shakes__phrase{position:absolute;z-index:4;left:var(--marge);top:104px;font-size:calc(var(--t-main)*1.15);color:#fff;rotate:-3deg;transform-origin:0 50%}
 .roule{overflow:hidden;white-space:nowrap}.roule>span{display:block;width:max-content}
 
-.boissons{min-height:760px;background:var(--noir)}
+/* la place des boissons est réservée avant qu'elles arrivent : la page ne saute pas (essai : outils/essais.mjs) */
+.boissons{min-height:calc(clamp(320px,48svh,600px) + min(16svh,184px) + min(390px,253px + 7vw));background:var(--noir)}
 #canettes{-webkit-mask:linear-gradient(transparent,#000 5% 93%,transparent);mask:linear-gradient(transparent,#000 5% 93%,transparent)}
 
 /* ---------- Les desserts : ils flottent, un lot pousse l'autre, les deux couleurs suivent ---------- */
-.desserts{--v:50px;--rang:92px;height:max(107svh,740px);overflow:hidden;background:var(--fond);color:#fff;user-select:none;-webkit-user-select:none;transition:background-color .7s .1s}
+.desserts{--rang:92px;height:max(107svh,740px);overflow:hidden;background:var(--fond);color:#fff;user-select:none;-webkit-user-select:none;transition:background-color .7s .1s}
 .desserts__fond{position:absolute;inset:0;background:var(--coin);transition:background-color .7s .1s;clip-path:polygon(63% 0,61.4% 7%,62.2% 13%,58.6% 21%,59.4% 29%,55.4% 38%,56% 45%,51.6% 55%,52.4% 63%,48% 73%,48.6% 81%,45% 91%,44% 100%,100% 100%,100% 0)}
 .desserts__loin,.desserts__pres,.desserts__toile,.desserts__main{position:absolute;inset:0;width:100%;height:100%}
 .desserts__loin,.desserts__pres,.desserts__toile{pointer-events:none}.desserts__loin,.desserts__pres{overflow:hidden}
@@ -108,7 +109,7 @@ section{position:relative}
 .desserts__infos h2{font-size:var(--t-titre)}
 
 /* ---------- La carte ---------- */
-.carte{padding:var(--serre) var(--marge) calc(var(--air) + 95px);background:repeating-linear-gradient(118deg,transparent 0 120px,#1c0f0a08 120px 190px),var(--creme);color:var(--noir)}
+.carte{padding:var(--serre) var(--marge) calc(var(--air) + 95px);background:linear-gradient(var(--creme),#f3ece000 260px),repeating-linear-gradient(118deg,transparent 0 120px,#1c0f0a08 120px 190px),var(--creme);color:var(--noir)}
 .carte h2{font-size:var(--t-titre)}
 /* même largeur pour tous, du début du titre au bout du prix */
 .familles{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:12px;margin:22px 0 calc(var(--air)*.6)}
@@ -143,7 +144,7 @@ section{position:relative}
 .fiche em{font:400 17px/1 Passion,sans-serif;letter-spacing:.02em;color:#c8141d}
 
 /* ---------- Venir ---------- */
-.venir{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(40px,7vw,130px);align-items:start;padding:var(--air) var(--marge) max(var(--air),env(safe-area-inset-bottom));background:radial-gradient(70% 90% at 76% 40%,#b3151f,transparent),var(--rouge);color:#fff}
+.venir{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(40px,7vw,130px);align-items:start;padding:var(--air) var(--marge) max(var(--air),env(safe-area-inset-bottom));background:linear-gradient(var(--rouge),#8f0f1c00 420px),radial-gradient(70% 90% at 76% 55%,#a9131e,#8f0f1c00),var(--rouge);color:#fff}
 .carte>.pinceau,.charte>.pinceau{font-size:var(--t-main)}.carte>.pinceau{color:#c8141d}
 .venir h2,.venir h3 .geant{font-size:clamp(34px,min(4.4vw,9svh),76px);font-weight:400}
 .venir h3{display:grid;font-weight:400}.venir h3 .pinceau{font-size:var(--t-main);color:#ffb347}
@@ -168,15 +169,16 @@ section{position:relative}
   .pied{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 14px}
   .pied__prix{display:contents}.pied__prix strong{grid-area:1/2;align-self:end;line-height:1.25}.pied__prix .papier{grid-column:1/-1;height:58px;font-size:24px;margin-top:var(--choix)}
   .choix{left:var(--marge);right:var(--marge);bottom:calc(var(--bas) + 58px + var(--serre));translate:none;justify-items:stretch}.grill .choix .pinceau{display:none}
-  .grill{--choix:calc(90px + var(--serre)*2)}.desserts{--choix:calc(66px + var(--serre)*2);--rang:0px}.shakes{--choix:calc(66px + var(--serre)*2);--scene-haut:118px;--scene-bas:316px;height:max(108svh,740px)}.shakes,.desserts{--bas:78px}.shakes__phrase{top:92px;font-size:clamp(20px,5.600vw,34px)}
+  .grill{--choix:calc(98px + var(--serre)*2)}.desserts{--choix:calc(66px + var(--serre)*2);--rang:0px}.shakes{--choix:calc(66px + var(--serre)*2);--scene-haut:118px;--scene-bas:316px;height:max(108svh,740px)}.shakes,.desserts{--bas:78px}.shakes__phrase{top:92px;font-size:clamp(20px,5.600vw,34px)}
   .desserts__infos h2{font-size:8.800vw}
   .shakes__geant span{top:42%;font-size:calc(136vw/var(--n))}
-  .vignettes{justify-content:space-between}.vignettes:not(.vignettes--woopper){--v:clamp(36px,11.4vw,48px);gap:6px}#dessert-choix{--v:clamp(33px,9.600vw,46px);gap:3px}.vignettes .est-lot{margin-left:5px}.vignettes--woopper{justify-content:space-around}.vignettes--woopper img{width:clamp(56px,16vw,64px)}
+  .vignettes{justify-content:space-between}.vignettes:not(.vignettes--woopper){--v:clamp(36px,11.4vw,48px);gap:6px}.vignettes .est-lot{margin-left:5px}.vignettes--woopper{justify-content:space-around}.vignettes--woopper img{width:clamp(66px,19vw,84px)}
   .desserts{height:max(104svh,740px)}.desserts__infos{top:92px}
   .familles{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:16px 0 26px}.familles button{height:50px;border-radius:15px;font-size:clamp(14px,4vw,22px);letter-spacing:.01em}
   .carte__corps,.venir{grid-template-columns:minmax(0,1fr)}.carte__corps{grid-template-rows:clamp(210px,34svh,380px) minmax(0,1fr);gap:18px;height:clamp(620px,96svh,1000px)}#plats{padding-right:12px}.fiche{padding-right:0}
   #plats button{column-gap:14px}#plats b{font-size:min(var(--t-ligne),calc((100vw - 174px)/var(--n)/.70))}
 }
+@media (max-width:759px){.boissons{min-height:calc(57svh + 198px + 22.600vw)}}
 @media (max-width:380px){.venir .papier{padding:0 18px;font-size:20px}}
 @media (max-width:340px){.barre .papier{font-size:18px;padding:0 14px}}
 @media (prefers-reduced-motion:reduce){.gobelet img{animation:none}}

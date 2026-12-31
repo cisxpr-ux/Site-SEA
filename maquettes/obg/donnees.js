@@ -27,11 +27,11 @@ window.OBG = {
   ],
   /* Les boissons en 3D : leur nom dans ../../boissons, leur prix, la couleur des bandes. */
   canettes: 'pepsi:2.7:#1f6fd1, 7up-cherry:2.7:#c2247c, orangina:2.7:#e5670c, 7up:2.7:#17924a, oasis-tropical:2.7:#d99400, pepsi-max:2.7:#5a6673, perrier:2.7:#6fa52b, caprisun:1.5, cristaline:1.5:#2f8fc9',
-  /* Les desserts arrivent par lots ; prix et noms viennent de la carte. fond, coin : les deux couleurs de la zone. plat : une part, elle reste de face. */
+  /* Les desserts en pot arrivent par lots ; prix et noms viennent de la carte. fond, coin : les deux couleurs de la zone. La Tarte au Daim n'est pas en bocal : elle reste dans la carte. */
   desserts: [
     { fond: '#ef8c1f', coin: '#bf171d', morceaux: ['speculoos', 'chantilly'], plats: [{ nom: 'Tiramisu Nutella Spéculoos' }, { nom: 'Tiramisu Oreo' }, { nom: 'Tiramisu Caramel Spéculoos' }] },
-    { fond: '#d8232b', coin: '#f09a1c', morceaux: ['fraise', 'mangue'], plats: [{ nom: 'Fraisier' }, { nom: 'Framboisier' }, { nom: 'Manguier' }] },
-    { fond: '#d9731a', coin: '#5b1f10', morceaux: ['noisettes', 'speculoos'], plats: [{ nom: 'Tarte au Daim', plat: true, taille: .98 }, { nom: 'Paris-Brest' }] }
+    { fond: '#d8232b', coin: '#f09a1c', morceaux: ['fraise', 'chantilly'], plats: [{ nom: 'Fraisier' }, { nom: 'Framboisier' }] },
+    { fond: '#d9731a', coin: '#5b1f10', morceaux: ['mangue', 'noisettes'], plats: [{ nom: 'Manguier' }, { nom: 'Paris-Brest' }] }
   ],
   /* Ce qu'on choisit avec un plat ; un nombre : ce qu'il ajoute au prix. `dit` : combien on en prend. */
   choix: {
