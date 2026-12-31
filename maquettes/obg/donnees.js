@@ -8,18 +8,22 @@ window.OBG = {
   /* du dimanche au samedi, en minutes ; une fermeture après minuit dépasse 1440 */
   heures: [[690, 1560], [690, 1560], [690, 1560], [690, 1560], [690, 1560], [795, 1680], [690, 1680]],
   mot: ['GOÛT', 'FUMÉ'],   /* au fer rouge, derrière le burger */
+/* La famille Woopper, allumée en néon comme sur leur affiche ; les répliques viennent de leurs posts. */
   woopper: [
-    { nom: 'Woopper', prix: 10.5, img: 'woopper', taille: .84 },
-    { nom: 'Double Woopper', prix: 11.5, img: 'double-woopper', taille: .88 },
-    { nom: 'Triple Woopper', prix: 12.5, img: 'triple-woopper', taille: .94 },
-    { nom: 'Quadruple Woopper', prix: 13.5, img: 'quadruple-woopper', taille: 1 }
+    { nom: 'Woopper', combien: 'Simple', dit: 'Les vrais savent…', prix: 10.5, img: 'woopper', taille: .84 },
+    { nom: 'Double Woopper', combien: 'Double', dit: 'J\'vous avais dit quoi ?', prix: 11.5, img: 'double-woopper', taille: .88 },
+    { nom: 'Triple Woopper', combien: 'Triple', dit: '3 fois plus de plaisir', prix: 12.5, img: 'triple-woopper', taille: .94 },
+    { nom: 'Quadruple Woopper', combien: 'Quadruple', dit: 'Dur de le mettre KO', prix: 13.5, img: 'quadruple-woopper', taille: 1 }
   ],
+  /* Un parfum : sa photo, le mot géant derrière, deux couleurs, et les morceaux qui sortent du gobelet (img/m-…). */
   milkshakes: [
-    { nom: 'L\'Exotique', mot: 'Exotique', img: 'exotique', quoi: 'Mangue et passion', mention: 'Édition limitée', fond: '#e08a00', halo: '#ffc53d' },
-    { nom: 'Fraise', mot: 'Fraise', img: 'fraise', quoi: 'Chantilly et coulis', prix: 7, fond: '#b3122a', halo: '#ea4a5a' },
-    { nom: 'Pistache', mot: 'Pistache', img: 'pistache', quoi: 'Chantilly et pistache', prix: 7, fond: '#4d7a22', halo: '#93c257' },
-    { nom: 'Bueno', mot: 'Bueno', img: 'bueno', quoi: 'Chantilly et chocolat', prix: 7, fond: '#6b3315', halo: '#b8713d' },
-    { nom: 'Country', mot: 'Country', img: 'country', quoi: 'Chantilly et coulis de chocolat', prix: 7, fond: '#a35a12', halo: '#e9a94a' }
+    { nom: 'L\'Exotique', mot: 'Exotique', img: 'exotique', quoi: 'Mangue et passion', mention: 'Édition limitée', fond: '#d97f00', halo: '#ffbe32', morceaux: ['mangue', 'passion'] },
+    { nom: 'Fraise', mot: 'Fraise', img: 'fraise', quoi: 'Coulis et chantilly', prix: 7, fond: '#b3122a', halo: '#ec4a5c', morceaux: ['fraise', 'demi-fraise'] },
+    { nom: 'Pistache', mot: 'Pistache', img: 'pistache', quoi: 'Pistache et chantilly', prix: 7, fond: '#456f1d', halo: '#8fbd50', morceaux: ['pistaches', 'chantilly'] },
+    { nom: 'Bueno', mot: 'Bueno', img: 'bueno', quoi: 'Chocolat et noisette', prix: 7, fond: '#6b3315', halo: '#bb7540', morceaux: ['barre', 'noisettes'] },
+    { nom: 'Bueno White', mot: 'White', img: 'bueno-white', quoi: 'Chocolat blanc et noisette', prix: 7, fond: '#a9702f', halo: '#e3b46c', morceaux: ['barre-blanche', 'noisettes'] },
+    { nom: 'Country', mot: 'Country', img: 'country', quoi: 'Chocolat et céréales', prix: 7, fond: '#8a2f12', halo: '#d9692c', morceaux: ['cereales', 'lait'] },
+    { nom: 'Vanille', mot: 'Vanille', img: 'vanille', quoi: 'Caramel et spéculoos', prix: 7, fond: '#b8690c', halo: '#f0a83c', morceaux: ['speculoos', 'chantilly'] }
   ],
   /* Les boissons en 3D : leur nom dans ../../boissons, leur prix, la couleur des bandes. */
   canettes: 'pepsi:2.7:#1f6fd1, 7up-cherry:2.7:#c2247c, orangina:2.7:#e5670c, 7up:2.7:#17924a, oasis-tropical:2.7:#d99400, pepsi-max:2.7:#5a6673, perrier:2.7:#6fa52b, caprisun:1.5, cristaline:1.5:#2f8fc9',
@@ -120,9 +124,9 @@ window.OBG = {
       { nom: 'Paris-Brest', prix: 5.5, img: 'paris-brest' },
     ] },
     { nom: 'Milkshakes', plats: [
-      { nom: 'Vanille', prix: 7, img: 'logo' },
+      { nom: 'Vanille', prix: 7, img: 'vanille' },
       { nom: 'Bueno', prix: 7, img: 'bueno' },
-      { nom: 'Bueno White', prix: 7, img: 'bueno' },
+      { nom: 'Bueno White', prix: 7, img: 'bueno-white' },
       { nom: 'Country', prix: 7, img: 'country' },
       { nom: 'Fraise', prix: 7, img: 'fraise' },
       { nom: 'Pistache', prix: 7, img: 'pistache' },

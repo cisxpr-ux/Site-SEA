@@ -1,6 +1,7 @@
-@font-face{font-family:Dela;src:url(polices/dela.woff2) format("woff2");font-display:block}
-@font-face{font-family:Anton;src:url(polices/anton.woff2) format("woff2");font-display:block}
+@font-face{font-family:Titan;src:url(polices/titan.woff2) format("woff2");font-display:block}
+@font-face{font-family:Passion;src:url(polices/passion.woff2) format("woff2");font-display:block}
 @font-face{font-family:Kaushan;src:url(polices/kaushan.woff2) format("woff2");font-display:block}
+@font-face{font-family:Neon;src:url(polices/neon.woff2) format("woff2");font-display:block}
 @font-face{font-family:Figtree;src:url(polices/figtree.woff2) format("woff2");font-weight:300 900;font-display:swap}
 /* Une taille par rôle, partout la même ; une marge, un air. Les tailles suivent aussi la hauteur : une zone tient sur un écran. */
 :root{--noir:#170d0a;--rouge:#8f0f1c;--orange:#f0890f;--creme:#f3ece0;
@@ -16,16 +17,16 @@ a{color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
 img{display:block;user-select:none;-webkit-user-select:none;-webkit-user-drag:none}
 :focus-visible{outline:3px solid var(--orange);outline-offset:4px}
 section{position:relative}
-.geant{font-family:Dela,sans-serif;font-weight:400;text-transform:uppercase;line-height:1.05;letter-spacing:-.02em;white-space:nowrap}
+.geant{-webkit-mask:url(img/usure.webp) 0 0/7em;mask:url(img/usure.webp) 0 0/7em;font-family:Titan,sans-serif;font-weight:400;text-transform:uppercase;line-height:1.05;letter-spacing:-.02em;white-space:nowrap}
 .pinceau{font-family:Kaushan,cursive;font-weight:400;color:var(--orange);white-space:nowrap;line-height:1.2}
 .allumage{position:fixed;z-index:50;inset:0;width:100%;height:100%;pointer-events:none}
 .maquette{height:var(--barre);font-size:13px;line-height:var(--barre);text-align:center;background:#000;white-space:nowrap}
 
 .barre{position:absolute;z-index:6;top:var(--barre);left:0;right:0;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:14px var(--marge)}
 .barre__logo img{width:92px;height:auto}
-.barre nav{display:flex;gap:36px;font:400 20px/1 Anton,sans-serif;letter-spacing:.03em;text-transform:uppercase}
+.barre nav{display:flex;gap:36px;font:400 20px/1 Passion,sans-serif;letter-spacing:.03em;text-transform:uppercase}
 /* Le bouton d'OBG : un bout de papier déchiré, comme le numéro de leurs affiches. */
-.papier{position:relative;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;gap:12px;height:64px;padding:0 30px;color:#c9560b;font:400 25px/1 Anton,sans-serif;letter-spacing:.03em;white-space:nowrap;border:0;transition:rotate .35s var(--elan),scale .2s}
+.papier{position:relative;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;gap:12px;height:64px;padding:0 30px;color:#c9560b;font:400 25px/1 Passion,sans-serif;letter-spacing:.03em;white-space:nowrap;border:0;transition:rotate .35s var(--elan),scale .2s}
 .papier::before{content:"";position:absolute;z-index:-1;inset:0;background:#f8f2e6;clip-path:var(--dechire)}
 .papier::after{content:"";position:absolute;z-index:-2;inset:-3px -2px -4px;background:#2a130a;clip-path:var(--dechire)}
 .papier svg{width:24px;height:24px;fill:var(--rouge)}
@@ -39,11 +40,15 @@ section{position:relative}
 .grill h1{position:absolute;z-index:2;left:var(--marge);bottom:calc(100% - var(--mot,30%));font-size:clamp(28px,3.1vw,54px);rotate:-4deg;transform-origin:0 100%;color:#ffc14d}
 .muet{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .tenir{position:absolute;z-index:3;left:50%;bottom:22%;translate:-50% 0;width:min(46vw,70svh);height:56%;cursor:grab;touch-action:pan-y}.tenir:active{cursor:grabbing}
-.combien{position:absolute;z-index:5;left:50%;bottom:var(--bas);translate:-50% 0;text-align:center}
-.combien p{font:400 20px/1.2 Anton,sans-serif;letter-spacing:.03em;text-transform:uppercase;margin-bottom:12px}
-.steaks{display:flex;gap:10px}
-.steaks button{display:grid;place-items:center;width:clamp(56px,4.8vw,76px);height:64px;border-radius:18px;background:#0b0605c9;font:400 26px/1 Dela,sans-serif;transition:background-color .3s,color .3s}
-.steaks [aria-pressed=true]{background:var(--orange);color:var(--noir)}
+/* le steak qui grille : le toucher le fait sauter dans le burger */
+.ajoute{position:absolute;z-index:5;left:50%;bottom:var(--bas);translate:-50% 0;display:grid;justify-items:center;text-align:center}
+.ajoute .pinceau{font-size:var(--t-main);color:#ffc14d}
+.ajoute img{width:clamp(124px,10.4vw,170px);margin:2px 0 4px;animation:gresille 1.9s ease-in-out infinite}
+.ajoute b{font:400 clamp(21px,1.7vw,27px)/1.1 Passion,sans-serif;letter-spacing:.02em;text-transform:uppercase;white-space:nowrap}
+.ajoute:active img{scale:.94}
+@keyframes gresille{0%,86%,100%{transform:none}89%{transform:translateY(-3px) rotate(-1.2deg)}93%{transform:translateY(1px) rotate(1deg)}96%{transform:translateY(-1.500px)}}
+/* leur enseigne : la famille Woopper est écrite en néon */
+.neon{font:400 calc(var(--t-nom)*1.2)/1 Neon,sans-serif;letter-spacing:.02em;text-transform:uppercase;white-space:nowrap;color:#fff3ea;text-shadow:0 0 .06em #fff,0 0 .18em #ff5a4a,0 0 .42em #ff2a1c,0 0 .8em #d3120a}
 
 /* là où la zone d'après déchire le bas, tout remonte d'autant */
 .shakes,.desserts{--bas:clamp(84px,11svh,104px)}
@@ -51,12 +56,11 @@ section{position:relative}
 /* ---------- Le pied d'une zone : le nom à gauche, le prix et le bouton à droite, posés sur la même ligne ---------- */
 .pied{position:absolute;z-index:4;left:var(--marge);right:var(--marge);bottom:var(--bas);display:flex;align-items:flex-end;justify-content:space-between;gap:24px;pointer-events:none}
 .pied a,.pied button{pointer-events:auto}
-.pied .pinceau{font-size:var(--t-main);color:#ffc14d}.shakes .pied .pinceau,.desserts .pinceau{color:#fff}
-.pied h2{font:400 var(--t-nom)/1.25 Dela,sans-serif;white-space:nowrap}
+.pied .pinceau{font-size:var(--t-main);color:#fff}
+.pied h2{font:400 calc(var(--t-nom)*1.14)/1.15 Titan,sans-serif;letter-spacing:.005em;text-transform:uppercase;white-space:nowrap}
 .pied__note{font-size:var(--t-texte);font-weight:600}
-.grill .pied h2{line-height:64px}
 .pied__prix{display:flex;align-items:center;gap:clamp(18px,2vw,34px)}
-.pied strong{font:400 var(--t-prix)/64px Anton,sans-serif;letter-spacing:.01em;white-space:nowrap}
+.pied strong{font:400 var(--t-prix)/64px Passion,sans-serif;letter-spacing:.01em;white-space:nowrap}
 
 .pied strong.est-mot{font-size:calc(var(--t-prix)*.56)}
 
@@ -68,21 +72,23 @@ section{position:relative}
 .bord--rouge{bottom:calc(100% - 1px);background-image:url(img/bord-rouge.webp)}
 
 /* ---------- Les milkshakes ---------- */
-.shakes{height:max(110svh,740px);overflow:hidden;background:#e08a00;color:#fff;user-select:none;-webkit-user-select:none;touch-action:pan-y}
+.shakes{height:max(107svh,740px);overflow:hidden;background:#e08a00;color:#fff;user-select:none;-webkit-user-select:none;touch-action:pan-y}
 .shakes__fond{position:absolute;inset:0;width:100%;height:100%}
-/* le parfum en haut, le gobelet dessous : rien ne touche un titre */
-.shakes{--mot:min(calc(108vw/var(--n)),14svh)}
-.shakes__mot{position:absolute;left:0;right:0;top:92px;display:flex;justify-content:center;font:400 var(--mot)/1.15 Dela,sans-serif;text-transform:uppercase;color:#fff;overflow:hidden}
-.gobelet{position:absolute;z-index:2;left:50%;top:calc(92px + var(--mot)*1.15 + 14px);bottom:calc(var(--bas) + 92px);aspect-ratio:.78;translate:-50% 0;cursor:grab}
-.gobelet:active{cursor:grabbing}
-.gobelet canvas{width:100%;height:100%;pointer-events:none}
+.shakes{--scene-haut:112px;--scene-bas:200px}
+.shakes__geant{position:absolute;inset:0;overflow:hidden}
+/* le parfum, ton sur ton : un décor, pas un titre ; le vrai nom est en bas, seul */
+.shakes__geant span{position:absolute;left:0;right:0;top:calc(50% - 16px);translate:0 -50%;text-align:center;font:400 min(calc(150vw/var(--n)),62svh)/1 Titan,sans-serif;text-transform:uppercase;white-space:nowrap;color:#ffffff24}
+.shakes__loin,.shakes__pres,.shakes__main,.shakes__toile{position:absolute;inset:0;width:100%;height:100%}
+.shakes__loin,.shakes__pres,.shakes__toile,.shakes__phrase{pointer-events:none}.shakes__loin,.shakes__pres{overflow:hidden}
+.shakes__toile{z-index:1}.shakes__pres{z-index:2}.shakes__main{z-index:3;cursor:grab;touch-action:pan-y}.shakes__main:active{cursor:grabbing}
+.shakes__loin img,.shakes__pres img{position:absolute;left:0;top:0;height:auto;max-width:none;will-change:transform}
+.shakes__phrase{position:absolute;z-index:4;left:var(--marge);top:104px;font-size:calc(var(--t-main)*1.15);color:#fff;rotate:-3deg;transform-origin:0 50%}
 .roule{overflow:hidden;white-space:nowrap}.roule>span{display:block;width:max-content}
 .shakes__choix{position:absolute;z-index:5;left:50%;bottom:var(--bas);translate:-50% 0;display:flex;align-items:center;gap:16px}
 #vignettes{display:flex;gap:12px}
-#vignettes button{width:68px;height:68px;border-radius:50%;background:#00000038;transition:background-color .4s}
-#vignettes [aria-pressed=true]{background:#fff}
-#vignettes img{width:100%;height:122%;margin-top:-22%;object-fit:contain;transition:scale .5s var(--elan);transform-origin:50% 100%}
-#vignettes [aria-pressed=true] img{scale:1.16}
+#vignettes button{width:62px;height:62px;border-radius:50%;background:#00000030;transition:background-color .4s,translate .5s var(--elan)}
+#vignettes [aria-pressed=true]{background:#fff;translate:0 -10px}
+#vignettes img{width:100%;height:128%;margin-top:-30%;object-fit:contain}
 .fleche{display:grid;place-items:center;width:52px;height:52px}
 .fleche svg{width:34px;height:34px;fill:none;stroke:#fff;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}
 
@@ -90,12 +96,12 @@ section{position:relative}
 #canettes{-webkit-mask:linear-gradient(transparent,#000 5% 93%,transparent);mask:linear-gradient(transparent,#000 5% 93%,transparent)}
 
 /* ---------- Les desserts : l'orange et le rouge de leurs photos ---------- */
-.desserts{height:max(112svh,780px);overflow:hidden;background:#ef8c1f;color:#fff;user-select:none;-webkit-user-select:none}
+.desserts{height:max(107svh,740px);overflow:hidden;background:#ef8c1f;color:#fff;user-select:none;-webkit-user-select:none}
 .desserts__fond{position:absolute;inset:0;background:linear-gradient(200deg,#d3261d,#a51219);clip-path:polygon(63% 0,61.4% 7%,62.2% 13%,58.6% 21%,59.4% 29%,55.4% 38%,56% 45%,51.6% 55%,52.4% 63%,48% 73%,48.6% 81%,45% 91%,44% 100%,100% 100%,100% 0)}
 .desserts canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:pan-y}.desserts canvas:active{cursor:grabbing}
 .desserts__infos{position:absolute;z-index:2;left:var(--marge);right:var(--marge);top:104px;text-align:center;pointer-events:none}
 .desserts__infos .pinceau{font-size:var(--t-main);margin-bottom:8px}
-.desserts h2{font-size:min(var(--t-titre),calc(106vw/var(--n)))}
+.desserts__infos h2{font-size:var(--t-titre)}
 .desserts__choix{display:flex;gap:14px}
 .desserts .fleche{width:64px;height:64px;border-radius:50%;background:#1c0f0a}
 
@@ -104,7 +110,7 @@ section{position:relative}
 .carte h2{font-size:var(--t-titre)}
 /* même largeur pour tous, du début du titre au bout du prix */
 .familles{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:12px;margin:22px 0 calc(var(--air)*.6)}
-.familles button{height:56px;border-radius:18px;background:#1c0f0a14;font:400 clamp(17px,1.4vw,22px)/1 Anton,sans-serif;letter-spacing:.02em;text-transform:uppercase;white-space:nowrap;transition:background-color .3s,color .3s}
+.familles button{height:56px;border-radius:18px;background:#1c0f0a14;font:400 clamp(17px,1.4vw,22px)/1 Passion,sans-serif;letter-spacing:.02em;text-transform:uppercase;white-space:nowrap;transition:background-color .3s,color .3s}
 .familles [aria-selected=true]{background:var(--rouge);color:#fff}
 .carte__corps{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(30px,5vw,90px);align-items:start}
 .assiette{position:sticky;top:12svh;display:grid;grid-template:100%/100%;place-items:center;aspect-ratio:1/.92}
@@ -114,37 +120,38 @@ section{position:relative}
 .est-menu .assiette__canette{width:30%;height:66%;translate:-46% -10%}.est-menu .assiette__frites{width:44%;height:44%;translate:-56% 42%}.est-menu .assiette__plat{width:58%;height:62%;translate:30% 20%}
 #plats{overflow-anchor:none;list-style:none;padding:0;display:grid}
 #plats button{display:grid;grid-template-columns:minmax(0,1fr) auto 26px;column-gap:20px;align-items:center;width:100%;padding:12px 0;text-align:left}
-#plats b{font:400 var(--t-ligne)/1.3 Dela,sans-serif;letter-spacing:-.01em;white-space:nowrap}
-#plats strong{font:400 calc(var(--t-ligne)*1.14)/1.3 Anton,sans-serif;text-align:right}
+#plats b{font:400 var(--t-ligne)/1.3 Titan,sans-serif;letter-spacing:.005em;text-transform:uppercase;white-space:nowrap}
+#plats strong{font:400 calc(var(--t-ligne)*1.14)/1.3 Passion,sans-serif;text-align:right}
 #plats button i{position:relative;width:20px;height:20px;justify-self:end}
 #plats button i::before,#plats button i::after{content:"";position:absolute;left:0;right:0;top:50%;height:4px;margin-top:-2px;border-radius:2px;background:currentColor}
 #plats li:not(.est-ouvert) button i::after{rotate:90deg}#plats button i::after{transition:rotate .35s}
 .est-ouvert>button{color:#c8141d}
 .fiche{display:none;padding:4px 46px 30px 0}.est-ouvert .fiche{display:block}
 .fiche p{font-weight:600}.fiche .recette+p{margin-top:12px}
-.fiche h4{display:flex;align-items:baseline;gap:14px;margin:18px 0 10px;font:400 21px/1.2 Anton,sans-serif;letter-spacing:.03em;text-transform:uppercase}
+.fiche h4{display:flex;align-items:baseline;gap:14px;margin:18px 0 10px;font:400 21px/1.2 Passion,sans-serif;letter-spacing:.03em;text-transform:uppercase}
 .fiche small{font:600 var(--t-note)/1.2 Figtree,sans-serif;letter-spacing:0;text-transform:none;opacity:.66}
 .fiche ul{list-style:none;padding:0}.fiche h4+ul{display:flex;flex-wrap:wrap;gap:8px}
 .recette{columns:2;column-gap:28px}.recette li{padding:3px 0;break-inside:avoid;line-height:1.35}
 .fiche h4+ul li{display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 15px;border-radius:13px;background:#1c0f0a12;font-weight:600;font-size:16px;white-space:nowrap}
-.fiche em{font:400 17px/1 Anton,sans-serif;letter-spacing:.02em;color:#c8141d}
+.fiche em{font:400 17px/1 Passion,sans-serif;letter-spacing:.02em;color:#c8141d}
 
 /* ---------- Venir ---------- */
 .venir{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(40px,7vw,130px);align-items:start;padding:var(--air) var(--marge) max(var(--air),env(safe-area-inset-bottom));background:radial-gradient(70% 90% at 76% 40%,#b3151f,transparent),var(--rouge);color:#fff}
+.carte>.pinceau,.charte>.pinceau{font-size:var(--t-main)}.carte>.pinceau{color:#c8141d}
 .venir h2,.venir h3 .geant{font-size:clamp(34px,min(4.4vw,9svh),76px);font-weight:400}
 .venir h3{display:grid;font-weight:400}.venir h3 .pinceau{font-size:var(--t-main);color:#ffb347}
 .charte ol{list-style:none;padding:0;margin:26px 0 36px;display:grid;gap:18px}
-.charte b{display:block;font:400 28px/1.2 Anton,sans-serif;letter-spacing:.03em;text-transform:uppercase;color:#ffb347}
+.charte b{display:block;font:400 28px/1.2 Passion,sans-serif;letter-spacing:.03em;text-transform:uppercase;color:#ffb347}
 .venir__liens{display:flex;flex-wrap:wrap;gap:22px}
 .adresse{display:flex;flex-wrap:wrap;gap:6px 28px;margin-top:30px;font-weight:600}
 .adresse a{text-decoration:underline;text-underline-offset:4px}
 .credits{margin-top:14px;font-size:14px;opacity:.7}
-#heures{display:grid;gap:4px;margin-top:20px;font:400 clamp(25px,2.7vw,40px)/1.36 Anton,sans-serif;letter-spacing:.02em;text-transform:uppercase}
+#heures{display:grid;gap:4px;margin-top:20px;font:400 clamp(25px,2.7vw,40px)/1.36 Passion,sans-serif;letter-spacing:.02em;text-transform:uppercase}
 #heures div{display:flex;justify-content:space-between;white-space:nowrap}
 #heures dd{font-variant-numeric:tabular-nums}
 #heures .est-ici{color:#ffb347}
 
-@media (max-width:1240px){.pied .papier{height:58px;font-size:21px;padding:0 22px}.pied strong{line-height:58px}.pied__prix{gap:16px}.steaks{gap:8px}.steaks button{width:52px;height:58px}#vignettes{gap:8px}#vignettes button{width:48px;height:48px}.shakes__choix{gap:6px}.shakes .fleche{width:38px}}
+@media (max-width:1340px){.pied .papier{height:58px;font-size:21px;padding:0 22px}.pied strong{line-height:58px}.pied__prix{gap:16px}#vignettes{gap:6px}#vignettes button{width:42px;height:42px}.shakes__choix{gap:6px}}
 /* ---------- Tablette et téléphone : tout s'empile depuis le bas. Le nom et le prix sur une ligne, les choix, puis le bouton sur toute la largeur. ---------- */
 @media (max-width:900px){
   :root{--t-nom:clamp(17px,5vw,38px);--t-prix:clamp(32px,8vw,52px);--t-main:clamp(21px,5vw,32px);--t-titre:clamp(44px,12.4vw,104px);--t-ligne:clamp(17px,4.9vw,26px)}
@@ -153,17 +160,18 @@ section{position:relative}
   .grill h1{font-size:clamp(26px,7.4vw,52px)}.tenir{width:88vw;bottom:34%;height:42%}
   .pied{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 14px}
   .pied__prix{display:contents}.pied__prix strong{grid-area:1/2;align-self:end;line-height:1.25}.pied__prix .papier{grid-column:1/-1;height:58px;font-size:24px;margin-top:var(--choix)}
-  .combien,.shakes__choix{left:var(--marge);right:var(--marge);bottom:calc(var(--bas) + 58px + var(--serre));translate:none}
-  .combien p{display:none}.steaks button{flex:1;width:auto;height:58px}
-  .grill{--choix:calc(58px + var(--serre)*2)}.shakes{--choix:calc(62px + var(--serre)*2)}.desserts{--choix:var(--serre)}
-  .shakes{height:max(108svh,740px)}.shakes__mot{top:88px}
-  .gobelet{top:calc(88px + var(--mot)*1.15 + 10px);bottom:calc(var(--bas) + 246px)}
-  .shakes,.desserts{--bas:78px}
-  .shakes__choix{justify-content:space-between;gap:0}#vignettes{gap:clamp(6px,1.8vw,16px)}#vignettes button{width:clamp(44px,12.4vw,62px);height:clamp(44px,12.4vw,62px)}.fleche{width:36px;height:62px}.shakes .fleche:first-child svg{margin-left:-14px}.shakes .fleche:last-child svg{margin-right:-14px}
-  .desserts{height:max(104svh,700px)}.desserts__infos{top:92px}.desserts h2{font-size:min(var(--t-titre),calc(108vw/var(--n)))}.desserts .fleche{width:58px;height:58px}
+  .shakes__choix{left:var(--marge);right:var(--marge);bottom:calc(var(--bas) + 58px + var(--serre));translate:none}
+  .ajoute{bottom:calc(var(--bas) + 58px + 74px);grid-template-columns:auto auto;gap:0 12px;align-items:center;justify-content:center;width:max-content}.ajoute .pinceau{display:none}.ajoute img{width:92px;margin:0}.ajoute b{font-size:22px}
+  .grill{--choix:var(--serre)}.desserts{--choix:var(--serre)}.shakes{--choix:calc(66px + var(--serre)*2);--scene-haut:118px;--scene-bas:316px;height:max(108svh,740px)}.shakes,.desserts{--bas:78px}.shakes__phrase{top:92px;font-size:clamp(20px,5.600vw,34px)}
+  .desserts__infos h2{font-size:8.800vw}.desserts__choix{margin-top:10px}
+  .shakes__geant span{top:42%;font-size:calc(136vw/var(--n))}
+  #vignettes{flex:1;justify-content:space-between;gap:6px}#vignettes button{width:clamp(38px,11.4vw,62px);height:clamp(38px,11.4vw,62px)}
+  .desserts{height:max(104svh,700px)}.desserts__infos{top:92px}.desserts .fleche{width:58px;height:58px}
   .familles{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:16px 0 26px}.familles button{height:50px;border-radius:15px;font-size:clamp(14px,4vw,22px);letter-spacing:.01em}
   .carte__corps,.venir{grid-template-columns:minmax(0,1fr)}.assiette{position:relative;top:0;aspect-ratio:1/.7;margin:4px auto 20px;max-width:560px}.fiche{padding-right:0}
-  #plats button{column-gap:14px}#plats b{font-size:min(var(--t-ligne),calc((100vw - 162px)/var(--n)/.67))}
+  #plats button{column-gap:14px}#plats b{font-size:min(var(--t-ligne),calc((100vw - 162px)/var(--n)/.70))}
 }
+@media (min-width:480px) and (max-width:900px){.ajoute{left:63%}}
+@media (max-width:380px){.venir .papier{padding:0 18px;font-size:20px}}
 @media (max-width:340px){.barre .papier{font-size:18px;padding:0 14px}}
 @media (prefers-reduced-motion:reduce){.gobelet img{animation:none}}

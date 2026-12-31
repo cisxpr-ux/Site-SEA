@@ -17,63 +17,42 @@
   });
 
   /* ---------- Le gril : un steak de plus, le burger saute, tourne et retombe dans les flammes ---------- */
-  const braises = Feu.braises($('braises')); let steaks = 3, gril = null;
-  function dit(n) { [...$('steaks').children].forEach((b, i) => b.setAttribute('aria-pressed', i === n)); $('woopper-nom').textContent = D.woopper[n].nom; $('woopper-prix').textContent = euros(D.woopper[n].prix); }
-  function grille(n) { if (n === steaks) return; steaks = n; dit(n); joue($('woopper-prix'), [{ transform: 'translateY(40%)', opacity: 0 }, { transform: 'none', opacity: 1 }], 420, DOUX, 260); gril?.sert(n, false, braises.souffle); }
-  $('steaks').append(...D.woopper.map((w, i) => { const b = bouton(i + 1, () => grille(i)); b.setAttribute('aria-label', `${i + 1} steak${i ? 's' : ''}, ${w.nom}`); return b; })); dit(steaks);
+  const braises = Feu.braises($('braises')), steak = $('ajoute'); let steaks = 3, gril = null;
+  function dit(n) { const w = D.woopper[n]; $('woopper-combien').textContent = w.combien; $('woopper-nom').setAttribute('aria-label', w.nom); $('woopper-prix').textContent = euros(w.prix); $('replique').textContent = w.dit; steak.lastChild.textContent = n < 3 ? 'Rajoute un steak' : 'On recommence ?'; }
+  /* On touche le steak qui grille : il saute dans le burger. À quatre, on repart d'un seul. */
+  function rajoute() {
+    if (!gril || steak.dataset.vole) return; steak.dataset.vole = 1; const n = (steaks + 1) % 4, i = steak.querySelector('img'), a = i.getBoundingClientRect(), z = $('gril').getBoundingClientRect(), dx = z.left + z.width / 2 - a.left - a.width / 2, dy = z.top + z.height * .46 - a.top;
+    const vol = n ? joue(i, [{ transform: 'none' }, { transform: `translate(${dx * .5}px,${dy * 1.25}px) rotate(-200deg) scale(1.15)`, offset: .5 }, { transform: `translate(${dx}px,${dy}px) rotate(-360deg) scale(1)`, offset: .92, opacity: 1 }, { transform: `translate(${dx}px,${dy}px) rotate(-360deg) scale(.7)`, opacity: 0 }], 620, 'cubic-bezier(.3,.1,.5,1)') : joue(i, [{ transform: 'none' }, { transform: 'scale(.9,.8)' }, { transform: 'none' }], 300, 'ease');
+    setTimeout(() => { steaks = n; gril.sert(n, false, () => { dit(n); braises.souffle(); joue($('woopper-combien'), [{ opacity: 0 }, { opacity: 1 }, { opacity: .15 }, { opacity: 1 }, { opacity: .4 }, { opacity: 1 }], 520, 'steps(6,end)'); joue($('replique'), [{ clipPath: 'inset(-20% 100% -20% -5%)' }, { clipPath: 'inset(-20% -5% -20% -5%)' }], 520, DOUX); joue($('woopper-prix'), [{ transform: 'translateY(40%)', opacity: 0 }, { transform: 'none', opacity: 1 }], 420, DOUX); }); }, calme ? 0 : n ? 330 : 60);
+    vol.finished.then(() => { vol.cancel(); joue(i, [{ transform: 'translateY(-26px) scale(.8)', opacity: 0 }, { transform: 'translateY(4px) scale(1.04)', opacity: 1, offset: .7 }, { transform: 'none' }], 420, 'ease-out'); delete steak.dataset.vole; });
+  }
+  steak.onclick = rajoute; dit(steaks);
   const papier = Feu.brulure($('allumage'), { trame: 0 }); papier.couvre(['#f6efe1', '#e6d9c1']);
   /* L'allumage : la page est un papier qui prend feu, et le gril est dessous. Le reste des images se charge après. */
   Gril($('gril'), { mot: D.mot, burgers: D.woopper, calme, entete: () => document.querySelector('.barre').offsetHeight + $('grill-titre').offsetHeight + 12 }).then(async g => {
     gril = g; const brule = papier.passe(['#f6efe1', '#e6d9c1'], null, { x: .5, y: .78, temps: 1500 }); g?.pret[3].then(() => setTimeout(() => g.sert(3, true, braises.souffle), calme ? 0 : 420)); await brule; $('allumage').remove(); suite();
   });
-  { const z = $('tenir'); let x = null, v = 0, q = 0;
-    z.addEventListener('pointerdown', e => { x = e.clientX; v = 0; q = e.timeStamp; z.setPointerCapture(e.pointerId); });
-    addEventListener('pointermove', e => { if (e.pointerType === 'mouse') gril?.regarde(e.clientX / innerWidth * 2 - 1, e.clientY / innerHeight * 2 - 1); if (x === null) return; const d = e.clientX - x; v = d / Math.max(1, e.timeStamp - q); x = e.clientX; q = e.timeStamp; gril?.tient(d); }, { passive: true });
-    for (const f of ['pointerup', 'pointercancel']) z.addEventListener(f, () => { if (x !== null) { x = null; gril?.lache(v); } }); }
+  { const z = $('tenir'); let x = null, v = 0, q = 0, total = 0;
+    z.addEventListener('pointerdown', e => { x = e.clientX; v = total = 0; q = e.timeStamp; z.setPointerCapture(e.pointerId); });
+    addEventListener('pointermove', e => { if (e.pointerType === 'mouse') gril?.regarde(e.clientX / innerWidth * 2 - 1, e.clientY / innerHeight * 2 - 1); if (x === null) return; const d = e.clientX - x; v = d / Math.max(1, e.timeStamp - q); x = e.clientX; q = e.timeStamp; total += Math.abs(d); gril?.tient(d); }, { passive: true });
+    for (const f of ['pointerup', 'pointercancel']) z.addEventListener(f, () => { if (x !== null) { x = null; total < 5 && f === 'pointerup' ? rajoute() : gril?.lache(v); } }); }
 
-  /* ---------- Les milkshakes : le verre qu'on pousse, le fond qui brûle ---------- */
-  const M = D.milkshakes, verre = $('gobelet'), roules = [...document.querySelectorAll('.shakes .roule>span')], fond = Feu.brulure($('fond'));
-  const teintes = m => [m.fond, m.halo]; let ici = 0, tour = 0, allume = null, gobelet = 0, vire = 0, elan = 0;
-  function textes(m) { $('shake-nom').textContent = m.nom; $('shake-quoi').textContent = m.quoi; $('shake-prix').textContent = m.prix ? euros(m.prix) : m.mention; $('shake-prix').parentNode.classList.toggle('est-mot', !m.prix); gobelet = M.indexOf(m); }
-  function mot(m, sens) {
-    $('milkshakes').style.setProperty('--n', Math.max(7.4, m.mot.length)); $('shake-mot').replaceChildren(...[...m.mot].map(l => Object.assign(document.createElement('span'), { textContent: l })));
-    const l = [...$('shake-mot').children]; if (sens < 0) l.reverse(); l.forEach((s, i) => joue(s, [{ transform: 'translateY(105%) rotate(7deg)' }, { transform: 'none' }], 700, DOUX, i * 36));
-  }
-  const marque = () => [...$('vignettes').children].forEach((b, i) => b.setAttribute('aria-pressed', i === ici));
-  const pose = x => `translateX(${x}px) rotate(${x * .045}deg)`, retour = x => joue(verre, [{ transform: pose(x) }, { transform: 'none' }], 700, ARRIVE);
-  async function va(i, sens = 1, depuis = 0) {
-    i = (i + M.length) % M.length; if (i === ici) return retour(depuis);
-    const moi = ++tour, m = M[i], large = Math.max(verre.offsetWidth * 1.2, innerWidth * .36), de = allume || teintes(M[ici]); ici = i; allume = teintes(m); marque();
-    elan = sens * 9; fond.passe(de, teintes(m), { x: sens > 0 ? .86 : .14, y: .6, temps: 1150 });
-    roules.forEach((r, n) => joue(r, [{ transform: 'none' }, { transform: 'translateY(-110%)' }], 280, PART, n * 24));
-    [...$('shake-mot').children].forEach((s, n) => joue(s, [{ transform: 'none' }, { transform: 'translateY(-105%)' }], 330, PART, n * 16));
-    await joue(verre, [{ transform: pose(depuis), opacity: 1 }, { opacity: 1, offset: .6 }, { transform: `translateX(${-sens * large}px) rotate(${-sens * 16}deg) scale(.9)`, opacity: 0 }], 430 * (1 - Math.min(Math.abs(depuis) / large, .7)), PART).finished;
-    if (moi !== tour) return; textes(m); mot(m, sens);
-    joue(verre, [{ transform: `translateX(${sens * large * 1.15}px) rotate(${sens * 20}deg) scale(.9)`, opacity: 0 }, { opacity: 1, offset: .22 }, { transform: 'none', opacity: 1 }], 950, ARRIVE);
-    roules.forEach((r, n) => joue(r, [{ transform: 'translateY(110%)' }, { transform: 'none' }], 750, DOUX, 60 + n * 55));
-  }
-  let debut = null, ecart = 0;
-  verre.addEventListener('pointerdown', e => { debut = e.clientX; ecart = 0; verre.setPointerCapture(e.pointerId); });
-  verre.addEventListener('pointermove', e => { if (debut === null) return; vire += (e.clientX - debut - ecart) * .012; ecart = e.clientX - debut; verre.getAnimations().forEach(a => a.cancel()); verre.style.transform = pose(ecart); });
-  const lache = () => { if (debut === null) return; debut = null; verre.style.transform = ''; const s = ecart < 0 ? 1 : -1; if (Math.abs(ecart) > 60) va(ici + s, s, ecart); else if (ecart) retour(ecart); };
-  verre.addEventListener('pointerup', lache); verre.addEventListener('pointercancel', lache);
-  $('avant').onclick = () => va(ici - 1, -1); $('apres').onclick = () => va(ici + 1, 1);
-  addEventListener('keydown', e => { const s = { ArrowLeft: -1, ArrowRight: 1 }[e.key], b = $('milkshakes').getBoundingClientRect(); if (s && b.top < innerHeight / 2 && b.bottom > innerHeight / 2) va(ici + s, s); });
-  $('vignettes').append(...M.map((m, i) => { const b = bouton(`<img src="${img(m.img)}" alt="" draggable="false">`, () => va(i, i > ici ? 1 : -1)); b.setAttribute('aria-label', m.nom); return b; }));
-  fond.pose(teintes(M[0])); textes(M[0]); mot(M[0], 1); marque();
-  /* Le gobelet : leur photo, en volume ; il tourne sur lui-même quand on le pousse. */
-  { const t = $('shake-toile'), gl = t.getContext('webgl2', { alpha: true, antialias: true }), V = gl && Volume(gl), verres = [];
-    if (V) { suites.push(() => M.forEach((m, i) => Volume.image(m.img).then(im => { verres[i] = V.charger(im); })));
-      Volume.boucle(t, (s, dt, l, H, d) => { if (debut === null) { vire += elan * dt; elan *= Math.exp(-dt * 2.3); if (Math.abs(elan) < 1.6) vire += (Math.round(vire / 6.2832) * 6.2832 - vire) * (1 - Math.exp(-dt * 3.4)); }
-        gl.viewport(0, 0, t.width, t.height); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); const o = verres[gobelet]; if (!o) return; const h = Math.min(H * .94, l * .74 / o.ratio), a = calme ? 0 : Math.sin(s * .9);
-        V.pose(o, { x: l / 2 * d, y: (H * .03 + (a + 1) * 5) * d, h: h * d, tour: vire + a * .20, penche: .03, roule: a * .012, clair: .84, lueur: .10, feu: [1, .8, .5], torche: [Math.sin(s * .6) * .9, .5, .9], l: t.width, H: t.height }); }); } }
+  /* ---------- Les milkshakes : l'un pousse l'autre, le papier de la nouvelle couleur brûle derrière lui ---------- */
+  { const M = D.milkshakes, roules = [...document.querySelectorAll('.shakes .roule>span')], fond = Feu.brulure($('fond')), teintes = m => [m.fond, m.halo]; let ici = 0, peint = 0, tour = 0, shakes = null;
+    const textes = m => { $('shake-nom').textContent = m.nom; $('shake-quoi').textContent = m.quoi; $('shake-prix').textContent = m.prix ? euros(m.prix) : m.mention; $('shake-prix').parentNode.classList.toggle('est-mot', !m.prix); };
+    const marque = () => [...$('vignettes').children].forEach((b, i) => b.setAttribute('aria-pressed', i === ici));
+    async function change(i) { ici = i; marque(); const moi = ++tour; await Promise.all(roules.map((r, n) => joue(r, [{ transform: 'none' }, { transform: 'translateY(-110%)' }], 220, PART, n * 24).finished)); if (moi !== tour) return; textes(M[i]); roules.forEach((r, n) => joue(r, [{ transform: 'translateY(110%)' }, { transform: 'none' }], 700, DOUX, 60 + n * 45)); }
+    const couleur = (i, sens) => { fond.passe(teintes(M[peint]), teintes(M[i]), { x: sens > 0 ? .62 : .38, y: .55, temps: 900 }); peint = i; };
+    $('vignettes').append(...M.map((m, i) => { const b = bouton(`<img src="${img(m.img)}" alt="" draggable="false">`, () => shakes?.va(i, i > ici ? 1 : -1)); b.setAttribute('aria-label', m.nom); return b; }));
+    addEventListener('keydown', e => { const s = { ArrowLeft: -1, ArrowRight: 1 }[e.key], b = $('milkshakes').getBoundingClientRect(); if (s && b.top < innerHeight / 2 && b.bottom > innerHeight / 2) shakes?.suivant(s); });
+    fond.pose(teintes(M[0])); textes(M[0]); marque(); suites.push(() => { shakes = Milkshakes($('milkshakes'), M, { change, couleur, calme }); }); }
 
   /* ---------- Les boissons : le module de SEA, avec la DA d'OBG ---------- */
   { const b = $('canettes'), s = document.createElement('script'); b.dataset.boissons = D.canettes; if (D.commande) b.dataset.action = D.commande; s.src = 'boire/boissons.js'; suites.push(() => document.body.append(s)); }
 
   /* ---------- Les desserts, sur la plaque ---------- */
   { const doux = D.carte.find(f => f.nom === 'Desserts').plats, P = D.plaque.map(q => ({ ...doux.find(p => p.nom === q.nom), ...q })); let plaque = null;
-    const change = i => { const [, sorte, nom] = P[i].nom.match(/^(Tiramisu )?(.*)/); $('dessert-sorte').textContent = sorte || 'Dessert'; $('dessert-nom').textContent = nom; $('dessert-nom').style.setProperty('--n', Math.max(12, nom.length)); $('dessert-prix').textContent = euros(P[i].prix); for (const e of [$('dessert-nom'), $('dessert-prix')]) joue(e, [{ transform: 'translateY(26%)', opacity: 0 }, { transform: 'none', opacity: 1 }], 380, DOUX); };
+    const change = i => { const [, sorte, nom] = P[i].nom.match(/^(Tiramisu )?(.*)/); $('dessert-sorte').textContent = sorte || 'Dessert'; $('dessert-nom').textContent = nom; $('dessert-prix').textContent = euros(P[i].prix); for (const e of [$('dessert-nom'), $('dessert-prix')]) joue(e, [{ transform: 'translateY(26%)', opacity: 0 }, { transform: 'none', opacity: 1 }], 380, DOUX); };
     change(0); suites.push(() => Desserts($('plaque'), P, { change, calme }).then(p => { plaque = p; })); $('dessert-avant').onclick = () => plaque?.va(-1); $('dessert-apres').onclick = () => plaque?.va(1); }
 
   /* ---------- La carte : toucher un plat ouvre sa fiche ; au téléphone, sa photo vient dedans ---------- */

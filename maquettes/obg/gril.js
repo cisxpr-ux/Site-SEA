@@ -50,14 +50,14 @@ window.Gril = async (toile, { mot, burgers, calme, entete }) => {
   const sol = (l, H) => l < 900 ? Math.min(.5, 336 / H) : Math.max(.36, 270 / H), forme = () => (volumes[3] || { ratio: 1.04 }).ratio;
   const largeur = (l, H) => l < 900 ? Math.min(l * .84, (H * (1 - sol(l, H) + avance(l, H)) - plafond - 14) * forme()) : Math.min(l * .38, H * (.87 - sol(l, H) + avance(l, H)) * forme());
   function ecrire(l, H, d) {
-    const cle = [l, H, d] + ''; if (cle === ecrit) return; ecrit = cle; const etroit = l < 900, deux = etroit && H >= 720, marge = parseFloat(getComputedStyle(toile.parentNode).paddingLeft), nom = deux ? 'Dela' : 'Anton', lignes = etroit && !deux ? [mot.join(' ')] : mot;
+    const cle = [l, H, d] + ''; if (cle === ecrit) return; ecrit = cle; const etroit = l < 900, deux = etroit && H >= 720, marge = parseFloat(getComputedStyle(toile.parentNode).paddingLeft), nom = deux ? 'Titan' : 'Passion', lignes = etroit && !deux ? [mot.join(' ')] : mot;
     const place = etroit ? l - marge * 2 : l / 2 - marge - largeur(l, H) / 2 - l * GARDE, c = document.createElement('canvas'), x = c.getContext('2d'); x.font = `400 100px ${nom}`; const t = Math.min(...lignes.map(m => place / x.measureText(m).width * 100), H * (etroit ? .14 : .42));
     const inter = deux ? t * 1.02 : 0, cap = deux ? .98 : 1.10, bas = t * (cap + .16), haut = inter + bas + t * .24; c.width = Math.round(l * d); c.height = Math.round(haut * d); x.scale(d, d); x.font = `400 ${t}px ${nom}`; x.fillStyle = '#000'; x.fillRect(0, 0, l, haut); x.globalCompositeOperation = 'lighter';
     const trace = () => lignes.forEach((m, i) => { x.textAlign = etroit ? 'center' : i ? 'right' : 'left'; x.fillText(m, etroit ? l / 2 : i ? l - marge : marge, inter * i + bas); }); x.fillStyle = '#0f0'; x.shadowColor = '#0f0'; x.shadowBlur = t * .18 * d; trace(); x.shadowBlur = 0; x.shadowColor = 'transparent'; x.fillStyle = '#f00'; trace();
     gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, lettres); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, c);
     const libre = entete(), debut = etroit ? libre - t * .16 : Math.max(libre - t * .16, H * .47 - haut * .5); plafond = debut + bas + inter; boite = [0, (H - debut - haut) * d, l * d, haut * d]; toile.parentNode.style.setProperty('--mot', debut + t * .16 + 'px'); }
 
-  await Promise.all(['Dela', 'Anton'].map(p => document.fonts.load(`400 100px ${p}`, mot.join('')))); let ici = -1, suite = -1, vie = 9, coup = 0, tour = 0, elan = 0, tenu = false, secousse = 0; const oeil = { x: 0, y: 0, sx: 0, sy: 0 };
+  await Promise.all(['Titan', 'Passion'].map(p => document.fonts.load(`400 100px ${p}`, mot.join('')))); let ici = -1, suite = -1, vie = 9, coup = 0, tour = 0, elan = 0, tenu = false, secousse = 0; const oeil = { x: 0, y: 0, sx: 0, sy: 0 };
   const pret = burgers.map((b, i) => Volume.image(b.img).then(im => { volumes[i] = V.charger(im); if (i === 3) ecrit = ''; }));
   function image(t, dt, l, H, d) {
     ecrire(l, H, d); const etroit = l < 900, bas = sol(l, H); vie += dt; coup *= Math.exp(-dt * 2.2); secousse *= Math.exp(-dt * 7);
@@ -74,7 +74,7 @@ window.Gril = async (toile, { mot, burgers, calme, entete }) => {
     gl.uniform1i(tout.u('feu'), 0); gl.uniform1i(tout.u('mot'), 1); gl.uniform2f(tout.u('r'), toile.width, toile.height); gl.uniform1f(tout.u('t'), t % 900); gl.uniform1f(tout.u('coup'), coup); gl.uniform1f(tout.u('sol'), bas); gl.uniform1f(tout.u('dpr'), d); gl.uniform4fv(tout.u('boite'), boite);
     const pl2 = plaques[etroit ? 'etroit' : 'large'], ph2 = burgers[ici < 0 ? 3 : ici]; gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, pl2 ? pl2.x : null); gl.uniform1i(tout.u('grille'), 2);
     { const b = etroit ? BORD.etroit : BORD.large, e = pl2 ? Math.max(toile.width / pl2.l * 1.02, toile.height * bas / (pl2.h * (1 - b)) * 1.01) : 1; gl.uniform3f(tout.u('vue'), pl2 ? pl2.l * e : 1, pl2 ? pl2.h * e : 1, b); }   /* la photo couvre la largeur, son bord arrière à la hauteur du sol */
-    gl.uniform2f(tout.u('bas'), bas - (etroit ? 200 : 158) / H, bas - (etroit ? 90 : 96) / H); gl.uniform3f(tout.u('pied'), bas - avance(l, H) + .012, largeur(l, H) * ph2.taille * .47 / H, ici < 0 ? 0 : Math.max(0, 1 - y * 2.4)); gl.drawArrays(gl.TRIANGLES, 0, 3); const o = volumes[ici]; if (!o) return;
+    gl.uniform2f(tout.u('bas'), bas - (etroit ? 142 + l * .11 : 196) / H, bas - (etroit ? 78 + l * .06 : 122) / H); gl.uniform3f(tout.u('pied'), bas - avance(l, H) + .012, largeur(l, H) * ph2.taille * .47 / H, ici < 0 ? 0 : Math.max(0, 1 - y * 2.4)); gl.drawArrays(gl.TRIANGLES, 0, 3); const o = volumes[ici]; if (!o) return;
     const b = burgers[ici], large = largeur(l, H) * b.taille, vac = .5 + .22 * Math.sin(t * 9.1) + .16 * Math.sin(t * 23.7 + 1.) + .12 * Math.sin(t * 5.3);
     V.pose(o, { x: l / 2 * d, y: (H * (bas - avance(l, H)) + y * H) * d, h: large / o.ratio * d, tour: tour + vire + (calme ? 0 : Math.sin(t * .8) * .13) + oeil.sx * .30, penche: .035 + oeil.sy * .05, sx, sy, clair: .92, lueur: .42 + vac * .30 + coup * .32, torche: [oeil.sx * 1.3, .55 - oeil.sy * .6, .9], l: toile.width, H: toile.height });
   }

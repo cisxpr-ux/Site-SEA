@@ -14,8 +14,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="apple-touch-icon" href="icone.png">
 <link rel="icon" href="icone.png">
-<link rel="preload" as="font" type="font/woff2" href="polices/dela.woff2" crossorigin>
-<link rel="preload" as="font" type="font/woff2" href="polices/anton.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="polices/titan.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="polices/passion.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="polices/kaushan.woff2" crossorigin>
 <link rel="preload" as="image" href="img/quadruple-woopper.webp">
 <link rel="preload" as="image" href="img/gril-large.webp" media="(min-width:900px)">
@@ -38,12 +38,9 @@
   <canvas class="braises" id="braises" aria-hidden="true"></canvas>
   <h1 id="grill-titre" class="pinceau">L'inimitable<span class="muet"> burger au goût fumé</span></h1>
   <div class="tenir" id="tenir"></div>
-  <div class="combien">
-    <p id="combien">Combien de steaks ?</p>
-    <div class="steaks" id="steaks" role="group" aria-labelledby="combien"></div>
-  </div>
+  <button type="button" class="ajoute" id="ajoute"><span class="pinceau" id="replique" aria-live="polite"></span><img src="img/steak.webp" alt="" draggable="false"><b>Rajoute un steak</b></button>
   <div class="pied">
-    <div class="pied__nom" aria-live="polite"><h2 id="woopper-nom"></h2></div>
+    <div class="pied__nom" aria-live="polite"><p class="neon" id="woopper-combien"></p><h2 id="woopper-nom">Woopper</h2></div>
     <div class="pied__prix"><strong id="woopper-prix"></strong><a class="papier papier--orange" data-commande target="_blank" rel="noopener">Commander</a></div>
   </div>
 </section>
@@ -51,20 +48,21 @@
 <section class="shakes" id="milkshakes" aria-labelledby="shake-nom">
   <i class="bord bord--braise" aria-hidden="true"></i>
   <canvas class="shakes__fond" id="fond" aria-hidden="true"></canvas>
-  <div class="shakes__mot" id="shake-mot" aria-hidden="true"></div>
-  <div class="gobelet" id="gobelet"><canvas id="shake-toile" aria-hidden="true"></canvas></div>
+  <div class="shakes__geant" aria-hidden="true"></div>
+  <div class="shakes__loin" aria-hidden="true"></div>
+  <canvas class="shakes__toile" aria-hidden="true"></canvas>
+  <div class="shakes__pres" aria-hidden="true"></div>
+  <div class="shakes__main"></div>
+  <p class="shakes__phrase pinceau">Tu viens, tu commandes, tu fonds</p>
   <div class="pied">
     <div class="pied__nom" aria-live="polite">
-      <p class="roule pinceau"><span>Milkshake</span></p>
       <h2 class="roule"><span id="shake-nom"></span></h2>
       <p class="roule pied__note"><span id="shake-quoi"></span></p>
     </div>
     <div class="pied__prix"><strong class="roule"><span id="shake-prix"></span></strong><a class="papier papier--orange" data-commande target="_blank" rel="noopener">Commander</a></div>
   </div>
   <div class="shakes__choix">
-    <button type="button" class="fleche" id="avant" aria-label="Milkshake d'avant"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6 8.5 12l6 6"/></svg></button>
     <div id="vignettes"></div>
-    <button type="button" class="fleche" id="apres" aria-label="Milkshake d'après"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg></button>
   </div>
 </section>
 
@@ -77,8 +75,9 @@
   <i class="desserts__fond" aria-hidden="true"></i>
   <i class="bord bord--braise" aria-hidden="true"></i>
   <canvas id="plaque" aria-hidden="true"></canvas>
-  <div class="desserts__infos" aria-live="polite"><p class="pinceau" id="dessert-sorte"></p><h2 id="dessert-nom" class="geant"></h2></div>
+  <div class="desserts__infos"><h2 class="geant">L'amour en bocal</h2></div>
   <div class="pied">
+  <div class="pied__nom" aria-live="polite"><p class="pinceau" id="dessert-sorte"></p><h2 id="dessert-nom"></h2></div>
   <div class="desserts__choix">
     <button type="button" class="fleche" id="dessert-avant" aria-label="Dessert d'avant"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6 8.5 12l6 6"/></svg></button>
     <button type="button" class="fleche" id="dessert-apres" aria-label="Dessert d'après"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg></button>
@@ -89,6 +88,7 @@
 
 <section class="carte" id="carte" aria-labelledby="carte-titre">
   <i class="bord bord--papier" aria-hidden="true"></i>
+  <p class="pinceau">Quoi ? T'as pas encore goûté ?</p>
   <h2 id="carte-titre" class="geant">La carte</h2>
   <div class="familles" id="familles" role="tablist" aria-label="Familles de la carte"></div>
   <div class="carte__corps">
@@ -100,7 +100,7 @@
 <section class="venir" id="venir" aria-labelledby="venir-titre">
   <i class="bord bord--rouge" aria-hidden="true"></i>
   <div class="charte">
-    <h2 class="geant" id="venir-titre">Depuis 2016</h2>
+    <p class="pinceau">Depuis 2016</p><h2 class="geant" id="venir-titre">La charte OBG</h2>
     <ol>
       <li><b>Pur bœuf</b><span>Un steak 100 % bœuf, grillé.</span></li>
       <li><b>Goût fumé</b><span>La même recette d'épices depuis le début.</span></li>
@@ -121,6 +121,7 @@
 <script src="volume.js"></script>
 <script src="gril.js"></script>
 <script src="desserts.js"></script>
+<script src="milkshakes.js"></script>
 <script src="obg.js"></script>
 </body>
 </html>
