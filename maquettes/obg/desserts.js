@@ -23,7 +23,8 @@ window.Desserts = (zone, lots, { change, couleur, calme }) => {
     const g = G[i]; g.jet = g.vj = 0; g.pots.forEach((p, k) => { if (Math.abs(p.x) > .9) { p.x = sens; p.vx = 0; } p.but = 0; p.attend = .14 + ((k - n + g.pots.length) % g.pots.length) * .13; if (calme) p.x = 0; });
   }
   function va(i, sens, n = 0) {
-    i = rang(i); const g = G[i]; charge(i); if (i === ici) { tourne(g, n); return dit(); }
+    i = rang(i); const g = G[i]; if (i === ici && n === g.devant) return;   /* déjà devant : rien ne se rejoue */
+    charge(i); if (i === ici) { tourne(g, n); return dit(); }
     G[ici].pots.forEach((p, k) => { p.but = -sens; p.attend = k * .05; if (calme) p.x = -sens; }); tourne(g, n); if (g.pots.every(p => Math.abs(p.x) > .9)) g.tour = g.vers; ici = i; entre(i, sens, n); couleur(i); dit();
   }
   let mesure = '', haut = 0, bas = 0;

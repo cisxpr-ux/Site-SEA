@@ -41,7 +41,7 @@ window.Milkshakes = (zone, liste, { change, couleur, calme }) => {
   });
   const main = $('.shakes__main'); main.addEventListener('pointerdown', e => { doigt = { x: e.clientX, t: e.timeStamp, bouge: false }; main.setPointerCapture(e.pointerId); });
   addEventListener('pointermove', e => { if (e.pointerType === 'mouse') { souris.x = e.clientX / innerWidth * 2 - 1; souris.y = e.clientY / innerHeight * 2 - 1; } if (!doigt) return; const dx = e.clientX - doigt.x; if (Math.abs(dx) > 6) doigt.bouge = true; if (doigt.bouge) vues[ici].x = Math.max(-.45, Math.min(.45, dx / zone.clientWidth)); }, { passive: true });
-  const lache = e => { if (!doigt) return; const f = doigt, dx = e.clientX - f.x; doigt = null; if (!f.bouge) return void Object.assign(vues[ici], { jet: .1, vj: 0 }); if (e.type === 'pointerup' && (Math.abs(dx) > zone.clientWidth * .13 || (Math.abs(dx) > 26 && e.timeStamp - f.t < 320))) va(ici - Math.sign(dx), -Math.sign(dx)); };   /* un appui : les ingrédients rejaillissent */
+  const lache = e => { if (!doigt) return; const f = doigt, dx = e.clientX - f.x; doigt = null; if (!f.bouge) return; if (e.type === 'pointerup' && (Math.abs(dx) > zone.clientWidth * .13 || (Math.abs(dx) > 26 && e.timeStamp - f.t < 320))) va(ici - Math.sign(dx), -Math.sign(dx)); };   /* un appui sur celui qu'on voit ne rejoue rien : le geste ne part que quand on change (Clément, 31/12/2026, 14 h 15) */
   main.addEventListener('pointerup', lache); main.addEventListener('pointercancel', lache);
   return { charge, pret: () => V?.pret(), va, suivant: s => va(ici + s, s) };
 };
