@@ -7,12 +7,13 @@
 
   Curseur('.shakes__main,.desserts__main,.sauces__main,.bx-scene');
   /* Chaque bout de papier a sa propre déchirure. */
-  const dechire = (k, n = 26) => {
+  /* k : quelle déchirure ; n : points en haut et en bas, m : sur les côtés ; haut, cote : la profondeur, en pour cent */
+  const dechire = (k, n = 26, m = 5, haut = 13, cote = 2.2) => {
     const h = i => (Math.sin((i + 1) * 12.9898 + k * 78.233) * 43758.5453 % 1 + 1) % 1, pts = [];
-    for (let i = 0; i <= n; i++) pts.push(`${i / n * 100}% ${h(i) * 13}%`);
-    for (let i = 1; i < 5; i++) pts.push(`${100 - h(i + 40) * 2.2}% ${i * 20}%`);
-    for (let i = n; i >= 0; i--) pts.push(`${i / n * 100}% ${100 - h(i + 80) * 13}%`);
-    for (let i = 4; i > 0; i--) pts.push(`${h(i + 120) * 2.2}% ${i * 20}%`);
+    for (let i = 0; i <= n; i++) pts.push(`${i / n * 100}% ${h(i) * haut}%`);
+    for (let i = 1; i < m; i++) pts.push(`${100 - h(i + 40) * cote}% ${i / m * 100}%`);
+    for (let i = n; i >= 0; i--) pts.push(`${i / n * 100}% ${100 - h(i + 80) * haut}%`);
+    for (let i = m - 1; i > 0; i--) pts.push(`${h(i + 120) * cote}% ${i / m * 100}%`);
     return `polygon(${pts.join()})`;
   };
   ['a', 'b'].forEach((l, k) => document.documentElement.style.setProperty('--bout-' + l, dechire(k + 50, 9)));   /* les chevrons, partout */

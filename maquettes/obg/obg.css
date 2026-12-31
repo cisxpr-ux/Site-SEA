@@ -2,7 +2,6 @@
 @font-face{font-family:Passion;src:url(polices/passion.woff2) format("woff2");font-display:block}
 @font-face{font-family:Kaushan;src:url(polices/kaushan.woff2) format("woff2");font-display:block}
 @font-face{font-family:Neon;src:url(polices/neon.woff2) format("woff2");font-display:block}
-@font-face{font-family:Figtree;src:url(polices/figtree.woff2) format("woff2");font-weight:300 900;font-display:swap}
 /* Une taille par rôle, partout la même ; une marge, un air. Les tailles suivent aussi la hauteur : une zone tient sur un écran. */
 :root{--noir:#170d0a;--rouge:#8f0f1c;--orange:#f0890f;--creme:#f3ece0;
   --marge:max(clamp(20px,4.6vw,88px),env(safe-area-inset-left),env(safe-area-inset-right));--air:clamp(56px,min(6vw,9svh),104px);--serre:clamp(12px,1.2vw,18px);--bas:max(clamp(24px,4.4svh,44px),env(safe-area-inset-bottom));
@@ -11,11 +10,13 @@
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-body{background:var(--noir);color:var(--creme);font:500 17px/1.5 Figtree,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+body{background:var(--noir);color:var(--creme);font:400 19px/1.4 Passion,sans-serif;letter-spacing:.03em;-webkit-font-smoothing:antialiased;overflow-x:clip}
 /* le curseur de CIS, rouge et orange, à la taille du Mac (../../site-film/curseur.mjs) ; il ne change sur rien. La main, seulement pendant qu'on fait glisser (curseur.js) : règle de Clément, 31/12/2026, 16 h 48 */
 html{cursor:-webkit-image-set(url(img/curseur.png) 4x) 3 2,auto;cursor:image-set(url(img/curseur.png) 4x) 3 2,auto}
 html.est-glisse{cursor:grabbing}
 a,button,dialog,label{cursor:inherit}
+/* les petits textes : la police de leurs affiches, en majuscules (Clément, 31/12/2026, 17 h 18) */
+.maquette,#shake-quoi,.charte li span,.adresse,.credits,.recette:not(.recette--photos) ul,.choisir small{font-family:Passion,sans-serif;font-weight:400;letter-spacing:.03em;text-transform:uppercase}
 button{font:inherit;color:inherit;border:0;background:none;padding:0;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 a{color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
 img{display:block;user-select:none;-webkit-user-select:none;-webkit-user-drag:none}
@@ -215,23 +216,26 @@ section{position:relative}
 .filtre{height:46px;padding:0 18px 0 15px;gap:10px;color:var(--noir);font-size:21px}
 .filtre svg{fill:none;stroke:#c8141d;stroke-width:2.2;stroke-linecap:round}
 /* le panneau du filtre : posé sur la fiche, opaque, de bord à bord */
-.reglages{position:absolute;z-index:3;left:0;right:0;top:calc(100% + 10px);display:grid;gap:2px;padding:26px 18px 6px 20px;border-radius:22px;background:var(--noir);color:var(--creme);animation:tombe .3s cubic-bezier(.2,.9,.3,1.2)}
+.reglages{position:absolute;z-index:3;left:-6px;right:-6px;top:calc(100% + 8px);display:grid;gap:2px;padding:34px 24px 14px 26px;color:var(--creme);animation:tombe .3s cubic-bezier(.2,.9,.3,1.2)}
+.reglages::before{content:"";position:absolute;z-index:-1;inset:0;background:var(--noir);clip-path:var(--dechire)}
 .reglages button{display:flex;align-items:center;gap:12px;width:100%;height:72px;text-align:left}
 .reglages b{font:400 22px/1 Passion,sans-serif;letter-spacing:.03em;white-space:nowrap}.reglages em{font:400 20px/1 Passion,sans-serif;color:#ffb347;white-space:nowrap}
-/* l'interrupteur : le rail d'un vrai interrupteur, un steak rond pour bouton ; allumé, il brûle (img/flamme.webp : 24 images côte à côte) */
-.bascule{flex:none;margin-left:auto;width:78px;height:44px;border-radius:22px;background:#5a4a42;transition:background-color .35s}
+/* l'interrupteur : un rail en papier déchiré, un steak rond pour bouton ; allumé, le papier rougit et le steak brûle (img/flamme.webp : 24 images côte à côte) */
+.bascule{position:relative;isolation:isolate;flex:none;margin-left:auto;width:84px;height:46px;padding:1px 3px}
+.bascule::before,.bascule::after{content:"";position:absolute;clip-path:var(--dechire);transition:background-color .35s}
+.bascule::before{z-index:-1;inset:0;background:#d9cbb6}.bascule::after{z-index:-2;inset:-3px -2px -4px;background:#8a6f5c}
+[aria-checked=true] .bascule::before{background:var(--rouge)}[aria-checked=true] .bascule::after{background:var(--creme)}
 .bascule__bouton{position:relative;display:block;width:44px;height:44px;transition:transform .45s cubic-bezier(.3,1.35,.5,1)}
 .bascule img{position:absolute;inset:2px;width:40px;height:40px;transition:rotate .45s}
 .flamme{position:absolute;left:50%;bottom:-2px;width:84px;height:104px;margin-left:-42px;background:url(img/flamme.webp) 0 0/2400% 100%;transform-origin:50% 100%;scale:1 0;opacity:0;transition:scale .4s .12s,opacity .3s .12s;pointer-events:none}
 .flamme--devant{scale:.8 0;-webkit-mask:linear-gradient(#000 52%,#0000 84%);mask:linear-gradient(#000 52%,#0000 84%)}
-[aria-checked=true] .bascule{background:var(--rouge)}
 [aria-checked=true] .bascule__bouton{transform:translateX(34px)}[aria-checked=true] .bascule img{rotate:200deg}
 [aria-checked=true] .flamme{scale:1 1;opacity:1;animation:brule 1s steps(24) infinite}[aria-checked=true] .flamme--devant{scale:.8 .74;opacity:.9;animation-delay:-.42s}
 @keyframes brule{to{background-position:104.348% 0}}
 .fiche__montant{font:400 40px/1 Passion,sans-serif;white-space:nowrap}
 .choisir{flex:1;min-height:0;display:flex;flex-direction:column;margin:18px 0 16px}
-.choisir small{font:600 var(--t-note)/1 Figtree,sans-serif;white-space:nowrap}
-.choisir .pages{gap:6px;height:34px;margin-left:auto;font-size:18px}.choisir .pages button{--fond:var(--case);width:40px;height:34px}.choisir .pages span{min-width:2.6em}.choisir .pages svg{width:19px}
+.choisir small{margin-left:auto;font-size:19px;line-height:1;color:#c8141d;white-space:nowrap}
+.choisir .pages{gap:6px;height:34px;font-size:18px}.choisir .pages.est-seule{display:none}.choisir .pages button{--fond:var(--case);width:40px;height:34px}.choisir .pages span{min-width:2.6em}.choisir .pages svg{width:19px}
 .fiche nav{display:grid;grid-template-columns:repeat(var(--rayons),minmax(0,auto));gap:6px;margin-bottom:8px;font:400 19px/1 Passion,sans-serif;letter-spacing:.03em}
 .fiche nav button{--fond:var(--case);height:44px;padding:0 6px;white-space:nowrap}.fiche nav [aria-pressed=true]{--fond:#c8141d;color:#fff}
 .choisir ul{flex:1;min-height:0;display:grid;grid-template-columns:repeat(var(--colonnes),minmax(0,1fr));grid-template-rows:repeat(var(--rangs),minmax(0,1fr));gap:8px;overflow-x:clip;touch-action:pan-y}
@@ -264,7 +268,7 @@ section{position:relative}
 .charte ol{list-style:none;padding:0;margin:26px 0 36px;display:grid;gap:18px}
 .charte b{display:block;font:400 28px/1.2 Passion,sans-serif;letter-spacing:.03em;text-transform:uppercase;color:#ffb347}
 .venir__liens{display:flex;flex-wrap:wrap;gap:22px}
-.adresse{display:flex;flex-wrap:wrap;gap:6px 28px;margin-top:30px;font-weight:600}
+.adresse{display:flex;flex-wrap:wrap;gap:6px 28px;margin-top:30px}
 .adresse a{text-decoration:underline;text-underline-offset:4px}
 .credits{margin-top:14px;font-size:14px;opacity:.7}
 #heures{display:grid;gap:4px;margin-top:20px;font:400 clamp(25px,2.7vw,40px)/1.36 Passion,sans-serif;letter-spacing:.02em;text-transform:uppercase}
@@ -287,7 +291,7 @@ section{position:relative}
   .shakes__geant span{top:42%;font-size:calc(136vw/var(--n))}
   .vignettes{justify-content:space-between}.vignettes:not(.vignettes--woopper){--v:clamp(36px,11.4vw,48px);gap:6px}.vignettes.vignettes--sauces{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px 4px}.vignettes--sauces button{width:100%;height:40px}.vignettes--sauces img{width:100%;object-fit:contain;object-position:50% 100%}.vignettes--sauces{margin-bottom:8px}.sauces .est-long{font-size:clamp(15px,4.600vw,32px)}.vignettes.vignettes--sauces .est-lot{margin:0}.vignettes .est-lot{margin-left:5px}.vignettes--woopper{justify-content:space-around}.vignettes--woopper img{width:clamp(66px,19vw,84px)}
   .desserts,.sauces{height:max(104svh,740px)}.desserts__infos{top:92px}.sauces__infos{top:64px}
-  .familles{gap:6px;margin:12px 0 22px}.familles button{grid-template-rows:74px 38px}.familles img{height:74px}.familles span{padding:0 11px;font-size:clamp(17px,4.700vw,22px);line-height:38px}.carte__tete .pages button{width:46px}.carte__tete .pages{gap:6px}.carte__tete .pages span{display:none}
+  .familles{gap:6px;margin:12px 0 22px}.familles button{grid-template-rows:74px 38px}.familles img{height:74px}.familles span{padding:0 11px;font-size:clamp(17px,4.700vw,22px);line-height:38px}.carte__tete .pages button{width:46px}.carte__tete .pages{gap:6px}.carte__tete .pages span,.choisir .pages span{display:none}
   .carte__corps,.venir{grid-template-columns:minmax(0,1fr)}.carte__corps{height:auto}.assiette{display:none}
   /* le sac s'efface, chaque ligne porte sa petite affiche ; le nom en haut, le prix dessous */
   #plats{flex:none;grid-template-rows:repeat(6,104px)}#plats button{grid-template-columns:80px minmax(0,1fr);grid-template-rows:1fr 1fr;column-gap:16px}
