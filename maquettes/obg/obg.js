@@ -65,6 +65,7 @@
     change(S[0], 0); Paquets.zone(z, async souffle => { const s = Sauces(z, S, { change, calme }); await s.pret(); await s.charge(0); sauces = s; Paquets.zone(z, async souffle => { for (let i = 1; i < S.length; i++) { await souffle(); await s.charge(i); } }); }); }
 
   /* ---------- La carte et la fiche d'un plat : carte.js ; leurs images chargées d'avance, trois par trois ---------- */
+  Merci($('merci'), MERCI, { calme, dossier: 'merci/' });
   { const { images } = Carte(D, { img, euros, joue, calme, dechire }); Paquets.zone($('carte'), souffle => Paquets.images(['pepsi', 'frites', ...images], souffle)); }
 
   /* ---------- Venir ---------- */

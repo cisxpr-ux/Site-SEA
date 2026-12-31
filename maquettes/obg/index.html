@@ -22,6 +22,7 @@
 <link rel="preload" as="image" href="img/gril-large.webp" media="(min-width:900px)">
 <link rel="preload" as="image" href="img/gril-etroit.webp" media="(max-width:899px)">
 <link rel="stylesheet" href="obg.css">
+<link rel="stylesheet" href="merci.css">
 </head>
 <body>
 <canvas class="allumage" id="allumage" aria-hidden="true"></canvas>
@@ -30,7 +31,7 @@
 
 <header class="barre">
   <a href="#grill" class="barre__logo" aria-label="OBG, retour en haut"><img src="img/logo.webp" alt="OBG Roubaix" draggable="false"></a>
-  <nav aria-label="Sections"><a href="#milkshakes">Milkshakes</a><a href="#boissons">Boissons</a><a href="#desserts">Desserts</a><a href="#sauces">Sauces</a><a href="#carte">La carte</a><a href="#venir">Venir</a></nav>
+  <nav aria-label="Sections"><a href="#milkshakes">Milkshakes</a><a href="#boissons">Boissons</a><a href="#desserts">Desserts</a><a href="#sauces">Sauces</a><a href="#carte">La carte</a><a href="#merci">Merci</a><a href="#venir">Venir</a></nav>
   <a class="papier papier--tel" data-tel><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.2 9 3a1 1 0 0 1 1 .7l1 3.300a1 1 0 0 1-.3 1L9.1 9.600a13 13 0 0 0 5.3 5.300l1.6-1.600a1 1 0 0 1 1-.3l3.3 1a1 1 0 0 1 .7 1l-.2 2.400a3 3 0 0 1-3.2 2.700A16 16 0 0 1 3.9 6.400a3 3 0 0 1 2.7-3.200z"/></svg><span></span></a>
 </header>
 
@@ -111,6 +112,22 @@
   </div>
 </section>
 
+<section class="merci" id="merci" aria-labelledby="merci-titre">
+  <i class="bord bord--noir" aria-hidden="true"></i>
+  <div class="merci__fond" aria-hidden="true"><i class="merci__sac"></i></div>
+  <div class="merci__mots">
+    <p class="pinceau">Petite visite chez OBG</p>
+    <h2 class="geant" id="merci-titre">Merci</h2>
+  </div>
+  <div class="merci__scene"><div class="merci__plan"><div class="merci__mur" role="group" aria-label="Ils sont passés chez OBG"></div></div></div>
+  <div class="merci__pages"></div>
+  <a class="merci__suivre" href="https://www.instagram.com/original_burger_grill/" target="_blank" rel="noopener">
+    <span class="merci__logo"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.4"/><circle cx="12" cy="12" r="4.1"/><circle class="point" cx="17.1" cy="6.9" r="1.25"/></svg></span>
+    <span class="merci__compte">original_burger_grill</span>
+    <span class="papier papier--orange">Suivre</span>
+  </a>
+</section>
+
 <section class="venir" id="venir" aria-labelledby="venir-titre">
   <i class="bord bord--rouge" aria-hidden="true"></i>
   <div class="charte">
@@ -130,6 +147,22 @@
   </div>
 </section>
 </main>
+
+<dialog class="merci-vue" id="merci-vue" tabindex="-1" aria-labelledby="merci-nom">
+  <div class="merci-vue__cadre">
+    <div class="merci-vue__film"><div class="merci-vue__image"></div></div>
+    <div class="merci-vue__texte">
+      <p class="pinceau">Merci</p>
+      <h3 id="merci-nom" aria-live="polite"></h3>
+      <div class="merci-vue__pages"></div>
+      <div class="merci-vue__gestes">
+        <button type="button" class="papier papier--orange merci-vue__son" aria-pressed="false"></button>
+        <a class="papier" href="https://www.instagram.com/stories/highlights/17842870733147418/" target="_blank" rel="noopener">Voir la story</a>
+      </div>
+    </div>
+    <button type="button" class="merci-vue__fermer" aria-label="Fermer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+  </div>
+</dialog>
 
 <dialog class="fiche" id="fiche" tabindex="-1" aria-labelledby="fiche-nom">
   <button type="button" class="fermer" aria-label="Fermer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
@@ -154,6 +187,8 @@
 <script src="milkshakes.js"></script>
 <script src="sauces.js"></script>
 <script src="carte.js"></script>
+<script src="donnees-merci.js"></script>
+<script src="merci.js"></script>
 <script src="obg.js"></script>
 </body>
 </html>
