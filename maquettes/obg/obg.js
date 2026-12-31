@@ -14,6 +14,7 @@
     for (let i = 4; i > 0; i--) pts.push(`${h(i + 120) * 2.2}% ${i * 20}%`);
     return `polygon(${pts.join()})`;
   };
+  ['a', 'b'].forEach((l, k) => document.documentElement.style.setProperty('--bout-' + l, dechire(k + 50, 9)));   /* les chevrons, partout */
   document.querySelectorAll('.papier').forEach((p, k) => p.style.setProperty('--dechire', dechire(k)));
 
   /* La rangée où l'on choisit : la photo de chacun, et son mot dessous quand il en a un. */

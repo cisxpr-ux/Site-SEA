@@ -59,7 +59,7 @@ window.OBG = {
     plat: { nom: 'Plat', dit: '1 au choix', liste: ['Hamburger', '4 nuggets'] }
   },
   carte: [
-    { nom: 'Burgers', plats: [
+    { nom: 'Burgers', photo: 'woopper', plats: [
       { nom: 'Woopper', prix: 7.5, enMenu: 10, choix: ['aussi'], quoi: 'Pain aux graines de sésame, 1 steak de bœuf, salade, tomates, oignons rouges, cornichons, cheddar et sauce barbecue.', img: 'woopper' },
       { nom: 'Double Woopper', prix: 8.5, enMenu: 11, choix: ['aussi'], quoi: 'Pain aux graines de sésame, 2 steaks de bœuf, salade, tomates, oignons rouges, cornichons, cheddar et sauce barbecue.', img: 'double-woopper' },
       { nom: 'Triple Woopper', prix: 9.5, enMenu: 12, choix: ['aussi'], quoi: 'Pain aux graines de sésame, 3 steaks de bœuf, salade, tomates, oignons rouges, cornichons, cheddar et sauce barbecue.', img: 'triple-woopper' },
@@ -82,7 +82,7 @@ window.OBG = {
       { nom: 'Smash Grill', choix: ['aussi'], quoi: 'Pain brioché, sauce mythique, 1 steak smashé et grillé, cheddar, salade, tomate et oignons rouges.', img: 'smash-simple' },
       { nom: 'Double Smash Grill', choix: ['aussi'], quoi: 'Pain brioché, sauce mythique, 2 steaks smashés et grillés, cheddar, salade, tomate et oignons rouges.', img: 'smash' },
     ] },
-    { nom: 'Petites faims', plats: [
+    { nom: 'Petites faims', photo: 'nuggets', plats: [
       { nom: 'Hamburger', prix: 2.5, choix: ['aussi'], quoi: 'Steak de bœuf, salade et sauce biggy burger.', img: 'hamburger' },
       { nom: 'Cheeseburger', prix: 3.5, choix: ['aussi'], quoi: 'Steak de bœuf, salade, cheddar et sauce biggy burger.', img: 'cheeseburger' },
       { nom: 'Double Cheese', prix: 4.5, choix: ['aussi'], quoi: '2 steaks de bœuf, salade, double cheddar et sauce biggy burger.', img: 'double-cheese' },
@@ -94,22 +94,22 @@ window.OBG = {
       { nom: 'Menu Kids Grill', prix: 6, choix: ['plat', 'boisson'], quoi: 'Hamburger ou 4 nuggets, frites, boisson, dessert et surprise.', img: 'kids' },
       { nom: 'Riz Crousty', choix: ['aussi'], quoi: 'Riz, poulet croustillant, sauce, oignons frits et ciboulette.', img: 'crousty' },
     ] },
-    { nom: 'Wraps', plats: [
+    { nom: 'Wraps', photo: 'wrap-spicy', plats: [
       { nom: 'Wrap Beef', prix: 7.5, enMenu: 10, choix: ['saucesWrap'], quoi: 'Galette, 2 steaks, salade, tomates, cheddar et sauce au choix.', img: 'wrap-beef' },
       { nom: 'Wrap Tenders', prix: 7.5, enMenu: 10, choix: ['saucesWrap'], quoi: 'Galette, blanc de poulet épicé, salade, tomates, cheddar et sauce au choix.', img: 'wrap-spicy' },
     ] },
-    { nom: 'Salades', plats: [
+    { nom: 'Salades', photo: 'salade-chicken', plats: [
       { nom: 'Salade Grill poulet', prix: 8.5, choix: ['aussi'], quoi: 'Salade, tomates, oignons rouges, cornichons, bacon de dinde et blanc de poulet épicé.', img: 'salade-chicken' },
       { nom: 'Salade Grill bœuf', prix: 8.5, choix: ['aussi'], quoi: 'Salade, tomates, oignons rouges, cornichons, bacon de dinde et bœuf.', img: 'salade-beef' },
     ] },
-    { nom: 'Frites', plats: [
+    { nom: 'Frites', photo: 'frites', plats: [
       { nom: 'Petite frite', prix: 2.5, choix: ['fromage'], img: 'frites' },
       { nom: 'Grande frite', prix: 3, choix: ['fromage'], img: 'frites' },
       { nom: 'Potatoes', prix: 3, choix: ['fromage'], img: 'potatoes' },
       { nom: 'Frites Cheddar Bacon', prix: 4.5, quoi: 'Petite frite, sauce cheddar et bacon de dinde.', img: 'frites-bacon' },
       { nom: 'Frites Cheddar Jalapeños', prix: 5, quoi: 'Petite frite, sauce cheddar et jalapeños.', img: 'frites-jalapenos' },
     ] },
-    { nom: 'Mojitos', plats: [
+    { nom: 'Mojitos', photo: 'mojito-fraise', plats: [
       { nom: 'Menthe', prix: 5, quoi: 'Menthe fraîche et citron vert.', img: 'mojito-menthe' },
       { nom: 'Fraise', prix: 5, quoi: 'Fraise, menthe et citron vert.', img: 'mojito-fraise' },
       { nom: 'Framboise', prix: 5, quoi: 'Framboise, menthe et citron vert.', img: 'mojito-framboise' },
@@ -118,7 +118,7 @@ window.OBG = {
       { nom: 'Ananas', prix: 5, quoi: 'Ananas, menthe et citron vert.', img: 'mojito-ananas' },
       { nom: 'Violette', quoi: 'Violette, menthe et citron vert. Édition limitée.', img: 'mojito-violette' },
     ] },
-    { nom: 'Desserts', plats: [
+    { nom: 'Desserts', photo: 'tiramisu-oreo', plats: [
       { nom: 'Tiramisu Caramel Spéculoos', img: 'tiramisu-speculoos' },
       { nom: 'Tiramisu Nutella Spéculoos', img: 'tiramisu-nutella' },
       { nom: 'Tiramisu Oreo', img: 'tiramisu-oreo' },
@@ -128,7 +128,7 @@ window.OBG = {
       { nom: 'Framboisier', img: 'framboisier' },
       { nom: 'Paris-Brest', img: 'paris-brest' },
     ] },
-    { nom: 'Milkshakes', plats: [
+    { nom: 'Milkshakes', photo: 'fraise', plats: [
       { nom: 'Vanille', prix: 5, img: 'vanille' },
       { nom: 'Bueno', prix: 5, img: 'bueno' },
       { nom: 'Bueno White', prix: 5, img: 'bueno-white' },
@@ -136,7 +136,7 @@ window.OBG = {
       { nom: 'Fraise', prix: 5, img: 'fraise' },
       { nom: 'Pistache', prix: 5, img: 'pistache' },
     ] },
-    { nom: 'Boissons', plats: [
+    { nom: 'Boissons', photo: 'pepsi', plats: [
       { nom: 'Pepsi', prix: 1.9, quoi: 'Canette 33 cl. Aux extraits végétaux.', img: 'pepsi' },
       { nom: '7up Cherry', prix: 1.9, quoi: 'Canette 33 cl. Aux extraits végétaux et arôme cerise.', img: '7up-cherry' },
       { nom: 'Pepsi Max', prix: 1.9, quoi: 'Canette 33 cl. Aux extraits végétaux, avec édulcorants. Contient une source de phénylalanine.', img: 'pepsi-max' },

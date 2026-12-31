@@ -130,12 +130,18 @@ section{position:relative}
 /* ---------- La carte ---------- */
 .carte{padding:var(--serre) var(--marge) calc(var(--air) + 95px);background:linear-gradient(var(--creme),#f3ece000 260px),repeating-linear-gradient(118deg,transparent 0 120px,#1c0f0a08 120px 190px),var(--creme);color:var(--noir)}
 .carte h2{font-size:var(--t-titre)}
-/* même largeur pour tous, du début du titre au bout du prix */
-.familles{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:10px;margin:22px 0 calc(var(--air)*.6)}
-.familles button{height:56px;border-radius:18px;background:#1c0f0a14;font:400 clamp(15px,1.3vw,21px)/1 Passion,sans-serif;letter-spacing:.02em;text-transform:uppercase;white-space:nowrap;transition:background-color .3s,color .3s}
-.familles [aria-selected=true]{background:var(--rouge);color:#fff}
+/* la capsule d'OBG : un bout de papier déchiré (--fond : sa couleur). Jamais un rectangle gris arrondi */
+.bout,.pages button{position:relative;isolation:isolate}
+.bout::before,.pages button::before{content:"";position:absolute;z-index:-1;inset:0;background:var(--fond);clip-path:var(--dechire)}
+.pages button{--fond:#1c0f0a1f;--dechire:var(--bout-a)}.pages button:last-child{--dechire:var(--bout-b)}
+.carte__tete{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.familles{display:grid;grid-template-columns:repeat(var(--lot,9),minmax(0,1fr));gap:10px;margin:14px 0 calc(var(--air)*.5);touch-action:pan-y}
+.familles button{display:grid;grid-template-rows:66px 36px;gap:8px;justify-items:center;align-items:end;min-width:0}.familles [hidden]{display:none}
+.familles img{height:66px;width:100%;object-fit:contain;object-position:50% 100%;scale:.72;transform-origin:50% 100%;transition:scale .5s var(--elan)}
+.familles span{--fond:transparent;padding:0 14px;font:400 clamp(17px,1.45vw,22px)/36px Passion,sans-serif;letter-spacing:.02em;text-transform:uppercase;white-space:nowrap}
+.familles [aria-selected=true] img{scale:1}.familles [aria-selected=true] span{--fond:var(--rouge);color:#fff}
 /* une hauteur fixe : tourner une page ou changer de famille ne bouge jamais la page (Clément, 31/12/2026, 3 h 46) */
-.carte__corps{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(30px,5vw,90px);height:clamp(430px,calc(100svh - 332px),720px)}
+.carte__corps{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(30px,5vw,90px);height:clamp(430px,calc(100svh - 378px),720px)}
 /* leur sac noir imprimé, percé d'un trou brûlé (outils/cadre.py) ; le produit au milieu, dans un cercle plus petit que le trou */
 .assiette{container-type:size;position:relative;min-height:0}
 .assiette>*{--g:min(100cqh,90.900cqw);position:absolute;left:50%;top:50%;translate:-50% -50%;max-width:none}
@@ -156,7 +162,7 @@ section{position:relative}
 .pages{display:flex;align-items:center;justify-content:center;gap:16px;height:46px;font:400 22px/1 Passion,sans-serif;letter-spacing:.04em}
 .pages.est-seule{visibility:hidden}
 .pages span{min-width:3.2em;text-align:center;font-variant-numeric:tabular-nums}
-.pages button{display:grid;place-items:center;width:56px;height:46px;border-radius:15px;background:#1c0f0a14}
+.pages button{display:grid;place-items:center;width:56px;height:46px}
 .pages button:active{scale:.94}
 .pages svg{width:24px;fill:none;stroke:currentColor;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
 
@@ -187,9 +193,6 @@ section{position:relative}
 .recette{padding:12px 14px 14px;border-radius:20px;background:var(--case)}
 .recette header,.choisir header{display:flex;align-items:center;gap:12px;height:34px;margin-bottom:10px}
 .recette header{justify-content:space-between}
-.recette__noms{display:none;height:32px;padding:0 14px;border-radius:12px;background:var(--creme);font:400 17px/1 Passion,sans-serif;letter-spacing:.03em}
-.recette--photos .recette__noms{display:block}
-.recette__noms[aria-pressed=true],.fiche nav [aria-pressed=true],.fiche__formule [aria-pressed=true]{background:#c8141d;color:#fff}
 .recette:not(.recette--photos) ul{display:grid;gap:4px;font-weight:600;line-height:1.35}
 .recette--photos ul{display:grid;grid-template-columns:repeat(var(--rang),minmax(0,96px));justify-content:space-between;gap:12px 8px}
 .recette--photos li{position:relative;display:grid;grid-template-columns:minmax(0,1fr);gap:6px;min-width:0;font:400 16px/1.1 Passion,sans-serif;letter-spacing:.02em;text-align:center;white-space:nowrap;animation:tombe .42s cubic-bezier(.2,.9,.3,1.35) backwards}
@@ -198,19 +201,31 @@ section{position:relative}
 .pile[data-n="2"] img{scale:.84}.pile[data-n="2"] img:first-child{translate:9% 11%}.pile[data-n="2"] img:last-child{translate:-7% -11%}
 .pile[data-n="3"] img{scale:.78}.pile[data-n="3"] img:first-child{translate:13% 17%}.pile[data-n="3"] img:last-child{translate:-10% -17%}
 /* les photos seules, plus grandes ; un appui dit le nom */
-.recette--seules li{cursor:pointer}.recette--seules .pile{height:82px}
-.recette--seules span{position:absolute;left:50%;bottom:0;translate:-50% 5px;padding:5px 10px;border-radius:9px;background:var(--noir);color:#fff;opacity:0;transition:opacity .18s,translate .18s;pointer-events:none}
-.recette--seules .dit span{opacity:1;translate:-50% 0}
+.sans-ingredients .recette--photos li,.sans-produits .choisir li{cursor:pointer}.sans-ingredients .recette--photos .pile{height:82px}
+.sans-ingredients .recette--photos span{position:absolute;left:50%;bottom:0;translate:-50% 5px;padding:5px 10px;border-radius:9px;background:var(--noir);color:#fff;opacity:0;transition:opacity .18s,translate .18s;pointer-events:none}
+.sans-ingredients .recette--photos .dit span{opacity:1;translate:-50% 0}
 .fiche__texte{display:flex;flex-direction:column;min-width:0;min-height:0;padding:10px 12px 6px 0}
 .fiche__prix{display:flex;align-items:center;justify-content:space-between;gap:16px}
-.fiche__formule{display:flex;gap:8px;font:400 21px/1 Passion,sans-serif;letter-spacing:.03em}
-.fiche__formule button,.fiche nav button{height:42px;padding:0 18px;border-radius:14px;background:var(--case);white-space:nowrap}
+.fiche__prix{position:relative}
+.fiche__formule{font:400 21px/1 Passion,sans-serif;letter-spacing:.03em}
+.filtre{height:46px;padding:0 18px 0 15px;gap:10px;color:var(--noir);font-size:21px}
+.filtre svg{fill:none;stroke:#c8141d;stroke-width:2.2;stroke-linecap:round}
+/* le panneau du filtre : posé sur la fiche, opaque, de bord à bord */
+.reglages{position:absolute;z-index:3;left:0;right:0;top:calc(100% + 10px);display:grid;gap:2px;padding:10px 12px 10px 20px;border-radius:22px;background:var(--noir);color:var(--creme);animation:tombe .3s cubic-bezier(.2,.9,.3,1.2)}
+.reglages button{display:flex;align-items:center;gap:12px;width:100%;height:58px;text-align:left}
+.reglages b{font:400 22px/1 Passion,sans-serif;letter-spacing:.03em;white-space:nowrap}.reglages em{font:400 20px/1 Passion,sans-serif;color:#ffb347;white-space:nowrap}
+/* l'interrupteur : une grille, un steak ; il glisse, se retourne, les braises prennent */
+.cuisson{position:relative;flex:none;margin-left:auto;width:88px;height:44px;border-radius:14px;overflow:hidden;background:#4a382e;perspective:200px}
+.cuisson::before{content:"";position:absolute;inset:0;background:linear-gradient(#ffb02e,#e2450f);opacity:0;transition:opacity .4s}
+.cuisson::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,#0b0504 0 3px,transparent 3px 9px)}
+.cuisson img{position:absolute;z-index:1;left:2px;top:2px;width:46px;height:40px;object-fit:contain;filter:saturate(.5) brightness(1.6);transition:transform .5s cubic-bezier(.3,1.3,.5,1),filter .4s}
+[aria-checked=true] .cuisson::before{opacity:1}[aria-checked=true] .cuisson img{transform:translateX(38px) rotateX(180deg);filter:brightness(1.12)}
 .fiche__montant{font:400 40px/1 Passion,sans-serif;white-space:nowrap}
 .choisir{flex:1;min-height:0;display:flex;flex-direction:column;margin:18px 0 16px}
 .choisir small{font:600 var(--t-note)/1 Figtree,sans-serif;white-space:nowrap}
-.choisir .pages{gap:6px;height:34px;margin-left:auto;font-size:18px}.choisir .pages button{width:38px;height:34px;border-radius:12px;background:var(--case)}.choisir .pages span{min-width:2.6em}.choisir .pages svg{width:19px}
+.choisir .pages{gap:6px;height:34px;margin-left:auto;font-size:18px}.choisir .pages button{--fond:var(--case);width:40px;height:34px}.choisir .pages span{min-width:2.6em}.choisir .pages svg{width:19px}
 .fiche nav{display:grid;grid-template-columns:repeat(var(--rayons),minmax(0,auto));gap:6px;margin-bottom:8px;font:400 19px/1 Passion,sans-serif;letter-spacing:.03em}
-.fiche nav button{padding:0 6px}
+.fiche nav button{--fond:var(--case);height:44px;padding:0 6px;white-space:nowrap}.fiche nav [aria-pressed=true]{--fond:#c8141d;color:#fff}
 .choisir ul{flex:1;min-height:0;display:grid;grid-template-columns:repeat(var(--colonnes),minmax(0,1fr));grid-template-rows:repeat(var(--rangs),minmax(0,1fr));gap:8px;overflow-x:clip;touch-action:pan-y}
 /* deux étiquettes par carte : le prix fait l'angle haut droit ; le nom est un bout de papier, en bas à gauche, jamais de la couleur de son voisin */
 .choisir li{position:relative;display:grid;grid-template:minmax(0,1fr) auto/minmax(0,1fr);gap:8px;min-width:0;min-height:0;padding:28px 10px 10px;border-radius:18px;background:var(--case);overflow:hidden}
@@ -219,6 +234,8 @@ section{position:relative}
 .choisir li>span::before{content:"";position:absolute;z-index:-1;inset:0;background:#fffaf0;clip-path:var(--dechire)}
 .choisir li:nth-child(6n+2)>span,.choisir li:nth-child(6n+4)>span,.choisir li:nth-child(6n+3)>span,.choisir li:nth-child(6n+5)>span{color:#fff}
 .choisir li:nth-child(6n+2)>span::before,.choisir li:nth-child(6n+4)>span::before{background:#d9680c}.choisir li:nth-child(6n+3)>span::before,.choisir li:nth-child(6n+5)>span::before{background:var(--noir)}
+/* noms cachés : la photo prend la place, un appui le dit */
+.sans-produits .choisir li:not(.est-mot){grid-template:minmax(0,1fr)/minmax(0,1fr)}.sans-produits .choisir li:not(.est-mot)>span{position:absolute;left:10px;bottom:10px;opacity:0;translate:0 5px;transition:opacity .18s,translate .18s}.sans-produits .choisir li.dit>span{opacity:1!important;translate:0 0!important}
 .choisir li>b{position:absolute;right:0;top:0;height:26px;padding:0 12px;border-radius:0 0 0 13px;background:#c8141d;color:#fff;font:400 16px/26px Passion,sans-serif;letter-spacing:.02em;white-space:nowrap}
 .choisir li>b.inclus{background:var(--noir)}
 .choisir li.est-mot{grid-template:1fr/1fr}.est-mot>span{align-self:center;justify-self:center!important;font-size:26px!important;padding:11px 18px!important}
@@ -262,7 +279,7 @@ section{position:relative}
   .shakes__geant span{top:42%;font-size:calc(136vw/var(--n))}
   .vignettes{justify-content:space-between}.vignettes:not(.vignettes--woopper){--v:clamp(36px,11.4vw,48px);gap:6px}.vignettes.vignettes--sauces{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px 4px}.vignettes--sauces button{width:100%;height:40px}.vignettes--sauces img{width:100%;object-fit:contain;object-position:50% 100%}.vignettes--sauces{margin-bottom:8px}.sauces .est-long{font-size:clamp(15px,4.600vw,32px)}.vignettes.vignettes--sauces .est-lot{margin:0}.vignettes .est-lot{margin-left:5px}.vignettes--woopper{justify-content:space-around}.vignettes--woopper img{width:clamp(66px,19vw,84px)}
   .desserts,.sauces{height:max(104svh,740px)}.desserts__infos{top:92px}.sauces__infos{top:64px}
-  .familles{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:16px 0 26px}.familles button{height:50px;border-radius:15px;font-size:clamp(14px,4vw,22px);letter-spacing:.01em}
+  .familles{gap:6px;margin:12px 0 22px}.familles button{grid-template-rows:74px 38px}.familles img{height:74px}.familles span{padding:0 11px;font-size:clamp(17px,4.700vw,22px);line-height:38px}.carte__tete .pages button{width:46px}.carte__tete .pages{gap:6px}.carte__tete .pages span{display:none}
   .carte__corps,.venir{grid-template-columns:minmax(0,1fr)}.carte__corps{height:auto}.assiette{display:none}
   /* le sac s'efface, chaque ligne porte sa petite affiche ; le nom en haut, le prix dessous */
   #plats{flex:none;grid-template-rows:repeat(6,104px)}#plats button{grid-template-columns:80px minmax(0,1fr);grid-template-rows:1fr 1fr;column-gap:16px}

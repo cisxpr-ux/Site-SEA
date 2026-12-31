@@ -104,7 +104,7 @@
 <section class="carte" id="carte" aria-labelledby="carte-titre">
   <i class="bord bord--papier" aria-hidden="true"></i>
   <p class="pinceau">Quoi ? T'as pas encore goûté ?</p>
-  <h2 id="carte-titre" class="geant">La carte</h2>
+  <div class="carte__tete"><h2 id="carte-titre" class="geant">La carte</h2></div>
   <div class="familles" id="familles" role="tablist" aria-label="Familles de la carte"></div>
   <div class="carte__corps">
     <div class="assiette" id="assiette" aria-hidden="true"><img class="assiette__cadre" src="img/cadre.webp" alt="" draggable="false"><img class="assiette__canette" src="img/pepsi.webp" alt="" draggable="false"><img class="assiette__frites" src="img/frites.webp" alt="" draggable="false"><img class="assiette__plat" alt="" draggable="false"></div>
@@ -168,7 +168,7 @@
   <button type="button" class="fermer" aria-label="Fermer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
   <div class="fiche__plat">
     <div class="affiche" aria-hidden="true"><i class="affiche__bandes"></i><img class="affiche__canette" src="img/pepsi.webp" alt="" draggable="false"><img class="affiche__frites" src="img/frites.webp" alt="" draggable="false"><img class="affiche__plat" alt="" draggable="false"></div>
-    <div class="recette"><header><h4></h4><button type="button" class="recette__noms" aria-pressed="true">Les noms</button></header><ul></ul></div>
+    <div class="recette"><header><h4></h4></header><ul></ul></div>
   </div>
   <div class="fiche__texte">
     <h3 id="fiche-nom"></h3>
@@ -186,6 +186,7 @@
 <script src="desserts.js"></script>
 <script src="milkshakes.js"></script>
 <script src="sauces.js"></script>
+<script src="filtre.js"></script>
 <script src="carte.js"></script>
 <script src="donnees-merci.js"></script>
 <script src="merci.js"></script>
