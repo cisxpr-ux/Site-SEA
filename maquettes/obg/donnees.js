@@ -27,6 +27,22 @@ window.OBG = {
   ],
   /* Les boissons en 3D : leur nom dans ../../boissons, leur prix, la couleur des bandes. */
   canettes: 'pepsi:2.7:#1f6fd1, 7up-cherry:2.7:#c2247c, orangina:2.7:#e5670c, 7up:2.7:#17924a, oasis-tropical:2.7:#d99400, pepsi-max:2.7:#5a6673, perrier:2.7:#6fa52b, caprisun:1.5, cristaline:1.5:#2f8fc9',
+  /* Les sauces, celles des menus et des wraps ; prix : ce qu'elle ajoute, rien si elle est comprise. Deux voisines n'ont pas la même couleur. teinte : la sauce sur le tender. */
+  sauces: [
+    { nom: 'Samouraï', img: 'samourai', teinte: '#eb6709' },
+    { nom: 'Mayonnaise', img: 'mayonnaise', teinte: '#ecce8c' },
+    { nom: 'Barbecue', img: 'barbecue', teinte: '#641109' },
+    { nom: 'Algérienne', img: 'algerienne', teinte: '#e69009' },
+    { nom: 'Ketchup', img: 'ketchup', teinte: '#a80c04' },
+    { nom: 'Biggy Burger', img: 'biggy', teinte: '#e7ab78' },
+    { nom: 'Andalouse', img: 'andalouse', teinte: '#ef7f17' },
+    { nom: 'Pepper', img: 'pepper', teinte: '#ddb281' },
+    { nom: 'Spicy', img: 'spicy', teinte: '#dd6e04' },
+    { nom: 'Cheddar', img: 'cheddar', teinte: '#f7a507', prix: 2 },
+    { nom: 'Cheddar Bacon', img: 'cheddar-bacon', teinte: '#f39d07', prix: 2.5 },
+    { nom: 'Cheddar Bacon Oignons', img: 'cheddar-bacon-oignons', teinte: '#f7a007', prix: 2.5 },
+    { nom: 'Cheddar Jalapeños', img: 'cheddar-jalapenos', teinte: '#f5a205', prix: 3 }
+  ],
   /* Les desserts en pot arrivent par lots ; prix et noms viennent de la carte. fond, coin : les deux couleurs de la zone. La Tarte au Daim n'est pas en bocal : elle reste dans la carte. */
   desserts: [
     { fond: '#ef8c1f', coin: '#bf171d', morceaux: ['speculoos', 'chantilly'], plats: [{ nom: 'Tiramisu Nutella Spéculoos' }, { nom: 'Tiramisu Oreo' }, { nom: 'Tiramisu Caramel Spéculoos' }] },

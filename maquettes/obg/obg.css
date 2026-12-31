@@ -24,7 +24,7 @@ section{position:relative}
 
 .barre{position:absolute;z-index:6;top:var(--barre);left:0;right:0;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:14px var(--marge)}
 .barre__logo img{width:92px;height:auto}
-.barre nav{display:flex;gap:36px;font:400 20px/1 Passion,sans-serif;letter-spacing:.03em;text-transform:uppercase}
+.barre nav{display:flex;gap:clamp(14px,2.500vw,36px);font:400 20px/1 Passion,sans-serif;letter-spacing:.03em;text-transform:uppercase}
 /* Le bouton d'OBG : un bout de papier déchiré, comme le numéro de leurs affiches. */
 .papier{position:relative;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;gap:12px;height:64px;padding:0 30px;color:#c9560b;font:400 25px/1 Passion,sans-serif;letter-spacing:.03em;white-space:nowrap;border:0;transition:rotate .35s var(--elan),scale .2s}
 .papier::before{content:"";position:absolute;z-index:-1;inset:0;background:#f8f2e6;clip-path:var(--dechire)}
@@ -43,7 +43,7 @@ section{position:relative}
 .neon{font:400 calc(var(--t-nom)*1.2)/1 Neon,sans-serif;letter-spacing:.02em;text-transform:uppercase;white-space:nowrap;color:#fff3ea;text-shadow:0 0 .06em #fff,0 0 .18em #ff5a4a,0 0 .42em #ff2a1c,0 0 .8em #d3120a}
 
 /* là où la zone d'après déchire le bas, tout remonte d'autant */
-.shakes,.desserts{--bas:clamp(84px,11svh,104px)}
+.shakes,.desserts,.sauces{--bas:clamp(84px,11svh,104px)}
 
 /* ---------- Le pied d'une zone : le nom à gauche, le prix et le bouton à droite, posés sur la même ligne ---------- */
 .pied{position:absolute;z-index:4;left:var(--marge);right:var(--marge);bottom:var(--bas);display:flex;align-items:flex-end;justify-content:space-between;gap:24px;pointer-events:none}
@@ -104,9 +104,20 @@ section{position:relative}
 .desserts__toile{z-index:1}.desserts__pres{z-index:2}.desserts__main{z-index:3;cursor:grab;touch-action:pan-y}.desserts__main:active{cursor:grabbing}
 .desserts__loin img,.desserts__pres img{position:absolute;left:0;top:0;height:auto;max-width:none;will-change:transform}
 /* huit desserts à choisir : leur rangée passe sous le nom et le prix, comme aux boissons */
-.desserts .pied{bottom:calc(var(--bas) + var(--rang))}
+.desserts .pied,.sauces .pied{bottom:calc(var(--bas) + var(--rang))}
 .desserts__infos{position:absolute;z-index:4;left:var(--marge);right:var(--marge);top:104px;text-align:center;pointer-events:none}
 .desserts__infos h2{font-size:var(--t-titre)}
+
+/* ---------- Les sauces : un tender peint la sauce en grand sur le noir (sauces.js) ---------- */
+.sauces{--rang:74px;height:max(107svh,740px);overflow-x:clip;background:var(--noir);user-select:none;-webkit-user-select:none}
+.sauces__toile,.sauces__main{position:absolute;inset:0;width:100%;height:100%}
+.sauces__toile{pointer-events:none}.sauces__main{z-index:3;cursor:grab;touch-action:pan-y}.sauces__main:active{cursor:grabbing}
+.sauces__tender{position:absolute;z-index:2;left:0;top:0;opacity:0;pointer-events:none;will-change:transform;transform-origin:0 0}
+.sauces__tender img{height:100%;width:auto;max-width:none}.sauces__tender img+i+img{position:absolute;inset:0}
+.sauces__tender i{position:absolute;inset:0;background:var(--teinte);-webkit-mask:url(img/tender-trempe.webp) 0 0/100% 100%;mask:url(img/tender-trempe.webp) 0 0/100% 100%}
+.sauces__infos{position:absolute;z-index:4;left:var(--marge);right:var(--marge);top:84px;text-align:center;pointer-events:none}
+.sauces__infos h2{font-size:var(--t-titre)}
+.vignettes--sauces{gap:4px}.vignettes--sauces button{width:clamp(60px,5.200vw,78px);height:46px}.vignettes--sauces img{scale:.74}.vignettes--sauces [aria-pressed=true] img{scale:.96}
 
 /* ---------- La carte ---------- */
 .carte{padding:var(--serre) var(--marge) calc(var(--air) + 95px);background:linear-gradient(var(--creme),#f3ece000 260px),repeating-linear-gradient(118deg,transparent 0 120px,#1c0f0a08 120px 190px),var(--creme);color:var(--noir)}
@@ -169,11 +180,11 @@ section{position:relative}
   .pied{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 14px}
   .pied__prix{display:contents}.pied__prix strong{grid-area:1/2;align-self:end;line-height:1.25}.pied__prix .papier{grid-column:1/-1;height:58px;font-size:24px;margin-top:var(--choix)}
   .choix{left:var(--marge);right:var(--marge);bottom:calc(var(--bas) + 58px + var(--serre));translate:none;justify-items:stretch}.grill .choix .pinceau{display:none}
-  .grill{--choix:calc(98px + var(--serre)*2)}.desserts{--choix:calc(66px + var(--serre)*2);--rang:0px}.shakes{--choix:calc(66px + var(--serre)*2);--scene-haut:118px;--scene-bas:316px;height:max(108svh,740px)}.shakes,.desserts{--bas:78px}.shakes__phrase{top:92px;font-size:clamp(20px,5.600vw,34px)}
-  .desserts__infos h2{font-size:8.800vw}
+  .grill{--choix:calc(98px + var(--serre)*2)}.desserts{--choix:calc(66px + var(--serre)*2);--rang:0px}.sauces{--choix:calc(94px + var(--serre)*2);--rang:0px}.shakes{--choix:calc(66px + var(--serre)*2);--scene-haut:118px;--scene-bas:316px;height:max(108svh,740px)}.shakes,.desserts,.sauces{--bas:78px}.shakes__phrase{top:92px;font-size:clamp(20px,5.600vw,34px)}
+  .desserts__infos h2{font-size:8.800vw}.sauces__infos h2{font-size:11.200vw}
   .shakes__geant span{top:42%;font-size:calc(136vw/var(--n))}
-  .vignettes{justify-content:space-between}.vignettes:not(.vignettes--woopper){--v:clamp(36px,11.4vw,48px);gap:6px}.vignettes .est-lot{margin-left:5px}.vignettes--woopper{justify-content:space-around}.vignettes--woopper img{width:clamp(66px,19vw,84px)}
-  .desserts{height:max(104svh,740px)}.desserts__infos{top:92px}
+  .vignettes{justify-content:space-between}.vignettes:not(.vignettes--woopper){--v:clamp(36px,11.4vw,48px);gap:6px}.vignettes.vignettes--sauces{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px 4px}.vignettes--sauces button{width:100%;height:40px}.vignettes--sauces img{width:100%;object-fit:contain;object-position:50% 100%}.vignettes--sauces{margin-bottom:8px}.sauces .est-long{font-size:clamp(15px,4.600vw,32px)}.vignettes.vignettes--sauces .est-lot{margin:0}.vignettes .est-lot{margin-left:5px}.vignettes--woopper{justify-content:space-around}.vignettes--woopper img{width:clamp(66px,19vw,84px)}
+  .desserts,.sauces{height:max(104svh,740px)}.desserts__infos{top:92px}.sauces__infos{top:64px}
   .familles{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:16px 0 26px}.familles button{height:50px;border-radius:15px;font-size:clamp(14px,4vw,22px);letter-spacing:.01em}
   .carte__corps,.venir{grid-template-columns:minmax(0,1fr)}.carte__corps{grid-template-rows:clamp(210px,34svh,380px) minmax(0,1fr);gap:18px;height:clamp(620px,96svh,1000px)}#plats{padding-right:12px}.fiche{padding-right:0}
   #plats button{column-gap:14px}#plats b{font-size:min(var(--t-ligne),calc((100vw - 174px)/var(--n)/.70))}

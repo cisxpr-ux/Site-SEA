@@ -55,6 +55,11 @@
     const change = p => { marque(P.indexOf(p)); const [, sorte, nom] = p.nom.match(/^(Tiramisu )?(.*)/); $('dessert-sorte').textContent = sorte || 'Dessert'; $('dessert-nom').textContent = nom; $('dessert-prix').textContent = euros(p.prix); for (const e of [$('dessert-nom'), $('dessert-prix')]) joue(e, [{ transform: 'translateY(26%)', opacity: 0 }, { transform: 'none', opacity: 1 }], 380, DOUX); };
     couleur(0); change(P[0]); Paquets.zone(z, async souffle => { const d = Desserts(z, L, { change, couleur, calme }); await d.pret(); await d.charge(0, souffle); desserts = d; Paquets.zone(z, async souffle => { for (let i = 1; i < L.length; i++) await d.charge(i, souffle); }); }); }
 
+  /* ---------- Les sauces : le tender repasse avec celle qu'on choisit ---------- */
+  { const S = D.sauces, z = $('sauces'); let sauces = null; const marque = vignettes($('sauce-choix'), S.map(({ img, nom }) => ({ img: 's-' + img, nom })), i => sauces?.va(i)); $('sauce-choix').children[S.findIndex(s => s.prix)].classList.add('est-lot');
+    const change = (s, i) => { marque(i); $('sauce-sorte').textContent = s.prix ? 'En plus dans ton menu' : 'Dans ton menu'; $('sauce-nom').textContent = s.nom; $('sauce-nom').classList.toggle('est-long', s.nom.length > 16); $('sauce-prix').textContent = s.prix ? '+' + euros(s.prix) : 'Comprise'; for (const e of [$('sauce-nom'), $('sauce-prix')]) joue(e, [{ transform: 'translateY(26%)', opacity: 0 }, { transform: 'none', opacity: 1 }], 380, DOUX); };
+    change(S[0], 0); Paquets.zone(z, async souffle => { const s = Sauces(z, S, { change, calme }); await s.pret(); await s.charge(0); sauces = s; Paquets.zone(z, async souffle => { for (let i = 1; i < S.length; i++) { await souffle(); await s.charge(i); } }); }); }
+
   /* ---------- La carte : la zone a une hauteur fixe et sa liste défile dedans ; quoi qu'on ouvre, la page ne bouge pas ---------- */
   let rayon = -1; const assiette = $('assiette'), liste = $('plats');
   /* le produit tient dans un cercle, centré, quelle que soit sa forme : jamais au bord de la grille */

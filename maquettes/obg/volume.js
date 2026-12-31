@@ -68,7 +68,7 @@ Volume.compile = async (gl, ...programmes) => {
 /* La boucle ne tourne que quand on voit la toile ; à plus d'un écran et demi, la toile rend sa mémoire. La taille n'est lue que quand elle change. */
 Volume.boucle = (toile, dessine, fin = 1.5) => {
   let vu = false, pres = false, id = 0, avant = 0, lent = 0, l = 0, H = 0, d = Math.min(devicePixelRatio || 1, fin);
-  const taille = () => { if (pres && l && H) { const a = Math.round(l * d), b = Math.round(H * d); if (toile.width !== a) toile.width = a; if (toile.height !== b) toile.height = b; } };
+  const taille = () => { if (pres && l && H) { const a = Math.round(l * d), b = Math.round(H * d); if (toile.width !== a || toile.height !== b) { toile.width = a; toile.height = b; toile.vierge = true; } } };   /* vierge : redimensionnée, donc effacée ; qui ne redessine pas à chaque image doit la repeindre */
   const une = t => { if (pres && l && H) dessine(t / 1000, 0, l, H, toile.width / l); };
   const pas = t => {
     id = vu ? requestAnimationFrame(pas) : 0; const dt = Math.min(.05, (t - avant) / 1000); avant = t; if (!l || !H) return;
