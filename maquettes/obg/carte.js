@@ -4,6 +4,8 @@
 window.Carte = (D, { img, euros, joue, calme, dechire }) => {
   const PAR_PAGE = 6, DOUX = 'cubic-bezier(.16,1,.3,1)', $ = (q, r = document) => r.querySelector(q), $$ = (q, r = document) => [...r.querySelectorAll(q)];
   const neuf = (nom, classe, html = '') => { const e = document.createElement(nom); if (classe) e.className = classe; e.innerHTML = html; return e; }, bouton = (html, clic) => { const b = neuf('button', '', html); b.type = 'button'; b.onclick = clic; return b; };
+  /* un plat en menu : le même, avec frites et boisson. Sans prix affiché dans le restaurant, la page ne l'invente pas. */
+  const enMenu = p => p.enMenu && (p.menuFait ??= { ...p, prix: p.enMenu, enMenu: 0, menu: true, choix: ['boisson', ...(p.choix || []).filter(c => /sauces/.test(c)), ...(p.choix?.some(c => /sauces/.test(c)) ? [] : ['sauces'])] }), montant = p => p.prix ? euros(p.prix) : 'Au comptoir';
   const grand = t => t[0].toUpperCase() + t.slice(1), tous = D.carte.flatMap(f => f.plats.map(p => (p.famille = f.nom, p)));
   /* le produit tient dans un cercle, centré, quelle que soit sa forme : jamais au bord de son cadre */
   const caler = i => { const pose = () => { const r = i.naturalWidth / i.naturalHeight, c = Math.hypot(r, 1); i.style.setProperty('--l', r / c); i.style.setProperty('--h', 1 / c); }; i.complete && i.naturalWidth ? pose() : i.addEventListener('load', pose, { once: true }); return i; };
@@ -25,7 +27,7 @@ window.Carte = (D, { img, euros, joue, calme, dechire }) => {
   }
   function feuilleter(k, sens = 0) {
     const P = D.carte[rayon].plats, n = Math.ceil(P.length / PAR_PAGE); page = (k + n) % n; const vus = P.slice(page * PAR_PAGE, (page + 1) * PAR_PAGE);
-    lignes.replaceChildren(...vus.map(p => { const b = bouton(`<i class="mini"><img src="${img(p.img)}" alt="" draggable="false"></i><b style="--n:${p.nom.length}">${p.nom}</b><strong>${euros(p.prix)}</strong>`, () => ouvrir(p)); b.setAttribute('aria-haspopup', 'dialog'); b.onpointerenter = b.onfocus = () => montrer(p); caler($('img', b)); return b; }));
+    lignes.replaceChildren(...vus.map(p => { const b = bouton(`<i class="mini"><img src="${img(p.img)}" alt="" draggable="false"></i><b style="--n:${p.nom.length}">${p.nom}</b><strong${p.prix ? '' : ' class="est-mot"'}>${montant(p)}</strong>`, () => ouvrir(p)); b.setAttribute('aria-haspopup', 'dialog'); b.onpointerenter = b.onfocus = () => montrer(p); caler($('img', b)); return b; }));
     arrivent([...lignes.children], sens); montrer(vus[0]); pages.dire(page, n);
   }
   const pages = feuillets(lignes, 'Plats', pas => feuilleter(page + pas, pas)); lignes.after(pages.zone);
@@ -34,27 +36,26 @@ window.Carte = (D, { img, euros, joue, calme, dechire }) => {
 
   /* ---------- Un mot de leur recette, un nom court et sa photo (outils/ingredients.py). Le premier motif reconnu l'emporte. ---------- */
   const S = n => 'v-s-' + n, LEXIQUE = [
-    [/sauce au choix/, 'Ta sauce', S('samourai')], [/mythique/, 'Sauce mythique', S('biggy')], [/chili tha/, 'Chili thaï', 'y-chili-thai'], [/biggy/, 'Biggy Burger', S('biggy')], [/barbecue/, 'Barbecue', S('barbecue')], [/pepper/, 'Sauce Pepper', S('pepper')], [/spicy/, 'Sauce Spicy', S('spicy')],
-    [/mayo/, 'Mayonnaise', S('mayonnaise')], [/ketchup/, 'Ketchup', S('ketchup')], [/moutarde/, 'Moutarde', 'y-moutarde'], [/sarrasin/, 'Pavot sarrasin', 'y-pain-pavot'], [/fariné/, 'Pain fariné', 'y-pain-farine'], [/sans sésame/, 'Pain rond', 'y-pain-rond'], [/brioché/, 'Pain brioché', 'y-pain-rond'], [/sésame/, 'Pain sésame', 'y-pain-sesame'],
-    [/pommes? de terre/, 'Galette pommes', 'y-galette-pommes'], [/^galette/, 'Galette', 'y-tortilla'], [/steak/, 'Steak grillé', 'y-steak'], [/escalopine/, 'Escalopine', 'y-poulet'], [/poulet/, 'Poulet épicé', 'y-tenders'], [/bacon/, 'Bacon de dinde', 'y-bacon'], [/cheddar/, 'Cheddar', 'y-cheddar'],
+    [/sauce au choix/, 'Ta sauce', S('samourai')], [/mythique/, 'Sauce mythique', S('biggy')], [/chili tha/, 'Chili thaï', 'y-chili-thai'], [/secrète/, 'Sauce secrète', S('biggy')], [/fish/, 'Sauce fish', S('mayonnaise')], [/biggy/, 'Biggy Burger', S('biggy')], [/barbecue/, 'Barbecue', S('barbecue')], [/pepper/, 'Sauce Pepper', S('pepper')], [/spicy/, 'Sauce Spicy', S('spicy')],
+    [/mayo/, 'Mayonnaise', S('mayonnaise')], [/ketchup/, 'Ketchup', S('ketchup')], [/moutarde/, 'Moutarde', 'y-moutarde'], [/sarrasin/, 'Pavot sarrasin', 'y-pain-pavot'], [/fariné/, 'Pain fariné', 'y-pain-farine'], [/sans sésame/, 'Pain rond', 'y-pain-rond'], [/brioché/, 'Pain brioché', 'y-pain-rond'], [/pain rond/, 'Pain rond', 'y-pain-rond'], [/sésame/, 'Pain sésame', 'y-pain-sesame'],
+    [/pommes? de terre/, 'Galette pommes', 'y-galette-pommes'], [/^galette/, 'Galette', 'y-tortilla'], [/steak/, 'Steak grillé', 'y-steak'], [/zinger/, 'Poulet zinger', 'y-poulet'], [/poisson/, 'Poisson pané', 'y-poulet'], [/escalopine/, 'Escalopine', 'y-poulet'], [/poulet/, 'Poulet épicé', 'y-tenders'], [/bacon/, 'Bacon de dinde', 'y-bacon'], [/cheddar|fromage/, 'Cheddar', 'y-cheddar'],
     [/iceberg/, 'Iceberg', 'y-iceberg'], [/salade/, 'Salade', 'y-salade'], [/tomate/, 'Tomates', 'y-tomates'], [/oignons rouges/, 'Oignons rouges', 'y-oignons'], [/oignon/, 'Oignons', 'y-oignons'], [/cornichon/, 'Cornichons', 'y-cornichons'], [/jalape/, 'Jalapeños', 'y-jalapenos']
   ], COMBIEN = { double: 2, triple: 3 };
   const lire = mot => { const m = mot.toLowerCase(), [, nom, image] = LEXIQUE.find(([r]) => r.test(m)) ?? [], n = COMBIEN[m.split(' ')[0]] ?? +(m.match(/^\d+/)?.[0] ?? 1), pluriel = n > 1 ? { 'Steak grillé': `${n} steaks`, Cheddar: `${n} cheddars` }[nom] : 0; return image && { nom: pluriel || nom, image, n: pluriel ? Math.min(n, 3) : 1 }; };
   const phrases = p => (p.quoi || D.milkshakes.find(m => m.img === p.img)?.quoi || '').split(/(?<=\.) /).map(t => t.replace(/\.$/, '')).filter(Boolean);
   /* la recette, sans ce que la formule ajoute. Un seul mot sans photo, et la fiche garde leurs mots : jamais une image devinée. */
   function recette(p) {
-    const t = phrases(p), mots = t.filter(x => !/^avec frites/i.test(x)), l = (mots[0] ?? '').replace(/sauce (ketchup|biggy burger) et (?=moutarde|barbecue)/i, 'sauce $1, ').split(/, | et (?=sauce|oignons|surprise)/).map(lire);
+    const t = phrases(p), mots = t, l = (mots[0] ?? '').replace(/sauce (ketchup|biggy burger) et (?=moutarde|barbecue)/i, 'sauce $1, ').split(/, | et (?=sauce|oignons|surprise)/).map(lire);
     return mots.length === 1 && l.every(Boolean) ? { photos: l } : { mots: mots.flatMap(x => /^contient|^canette|^bouteille/i.test(x) ? [x] : x.split(/, | et (?=surprise)/)).map(x => grand(x.replace(/^avec une /i, ''))) };
   }
 
   /* ---------- Ce qu'on choisit avec un plat, un rayon à la fois ---------- */
   const boissons = Object.fromEntries(D.carte.find(f => f.nom === 'Boissons').plats.map(p => [p.nom, p.img])), sauces = Object.fromEntries(D.sauces.map(s => [s.nom, S(s.img)]));
-  const IMAGES = { ...boissons, ...sauces, 'Sauce cheddar': S('cheddar'), 'Sauce cheddar et bacon': S('cheddar-bacon'), Steak: 'y-steak', 'Petit steak': 'y-steak', 'Grand steak': 'y-steak', Bacon: 'y-bacon', 'Pomme de terre': 'y-galette-pommes', Potatoes: 'y-potatoes', '2 steaks': ['y-steak', 2], '3 steaks': ['y-steak', 3], Moyenne: ['frites', 1, .72], Grande: 'frites', Hamburger: 'hamburger', '4 nuggets': 'nuggets' };
-  const COURTS = { 'Cheddar Bacon Oignons': 'Bacon Oignons', 'Ajouter une boisson': 'Boisson', 'Sauce cheddar et bacon': 'Cheddar Bacon' };
-  const options = (c, titre) => D.choix[c].liste.map(x => { const [nom, plus] = Array.isArray(x) ? x : [x], [image, n = 1, taille = 1] = [IMAGES[nom === 'Cheddar' && titre === 'Suppléments' ? '' : nom] ?? (nom === 'Cheddar' ? 'y-cheddar' : null)].flat(); return { nom: COURTS[nom] ?? nom, plus, image, n, taille }; }).sort((a, b) => !!a.plus - !!b.plus);
+  const IMAGES = { ...boissons, ...sauces, Hamburger: 'hamburger', '4 nuggets': 'nuggets' };
+  const COURTS = { 'Lipton Pastèque Menthe': 'Lipton Pastèque', 'Oasis Pomme Cassis Framboise': 'Oasis Cassis' };
+  const options = c => D.choix[c].liste.map(x => { const [nom, plus] = Array.isArray(x) ? x : [x], [image, n = 1, taille = 1] = [IMAGES[nom] ?? null].flat(); return { nom: COURTS[nom] ?? nom, plus, image, n, taille }; }).sort((a, b) => !!a.plus - !!b.plus);
   const pile = (image, n = 1, taille = 1) => image ? `<i class="pile" data-n="${n}"${taille !== 1 ? ` style="scale:${taille}"` : ''}>${`<img src="${img(image)}" alt="" draggable="false">`.repeat(n)}</i>` : '';
-  /* seul ou en menu : le même plat est écrit deux fois dans leur carte ; la fiche les réunit */
-  const nu = p => p.nom.replace(/^Menu /, ''), paire = p => { const l = tous.filter(q => q !== p && nu(q) === nu(p) && !!q.menu !== !!p.menu && q.img === p.img); return l.length ? (p.menu ? [l[0], p] : [p, l[0]]) : null; };
+  let seul = null; const paire = () => seul.enMenu ? [seul, enMenu(seul)] : null;
 
   /* ---------- La fiche ---------- */
   const f = $('#fiche'), noms = $('.recette__noms', f), choisir = $('.choisir', f), cartes = $('ul', choisir), nav = $('nav', choisir), commander = $('.fiche__commander', f); let ici = null, opts = [], feuille = 0;
@@ -67,15 +68,16 @@ window.Carte = (D, { img, euros, joue, calme, dechire }) => {
   }
   const choixPages = feuillets(cartes, 'Choix', pas => tourne(feuille + pas, pas)); $('header', choisir).append(choixPages.zone);
   function sert(p, change) {
-    ici = p; const deux = paire(p); $('.affiche', f).classList.toggle('est-menu', !!p.menu); $('.fiche__montant', f).textContent = euros(p.prix); if (change) joue($('.fiche__montant', f), [{ transform: 'translateY(40%)', opacity: 0 }, { transform: 'none', opacity: 1 }], 380, DOUX);
+    ici = p; const deux = paire(); $('.affiche', f).classList.toggle('est-menu', !!p.menu); $('.fiche__montant', f).textContent = montant(p); $('.fiche__montant', f).classList.toggle('est-mot', !p.prix); if (change) joue($('.fiche__montant', f), [{ transform: 'translateY(40%)', opacity: 0 }, { transform: 'none', opacity: 1 }], 380, DOUX);
     $('.fiche__formule', f).replaceChildren(...(deux ? deux.map((q, k) => { const b = bouton(k ? 'En menu' : 'Seul', () => { if (q !== ici) sert(q, true); }); b.setAttribute('aria-pressed', q === p); return b; }) : [neuf('span', '', p.menu ? 'En menu' : /^(canette|bouteille)/i.exec(p.quoi)?.[0] ?? 'Prix')]));
     const R = p.choix || []; choisir.hidden = !R.length; nav.hidden = R.length < 2; f.classList.toggle('est-simple', !(deux ?? [p]).some(q => q.choix?.length));   /* la même taille, seul ou en menu */ nav.style.setProperty('--rayons', R.length);
-    const prend = k => { const c = D.choix[R[k]]; [...nav.children].forEach((b, i) => b.setAttribute('aria-pressed', i === k)); opts = options(R[k], c.nom); $('h4', choisir).textContent = nav.hidden ? c.nom : p.menu ? 'Ton menu' : 'Au choix'; $('small', choisir).textContent = c.dit || 'En plus'; tourne(0); };
+    const prend = k => { const c = D.choix[R[k]]; [...nav.children].forEach((b, i) => b.setAttribute('aria-pressed', i === k)); opts = options(R[k]); $('h4', choisir).textContent = nav.hidden ? c.nom : p.menu ? 'Ton menu' : 'Au choix'; $('small', choisir).textContent = c.dit || 'En plus'; tourne(0); };
     nav.replaceChildren(...R.map((c, k) => bouton(COURTS[D.choix[c].nom] ?? D.choix[c].nom, () => prend(k)))); if (R.length) prend(0); ajuster();
   }
   async function ouvrir(p) {
+    seul = p;
     const i = $('.affiche__plat', f), zone = $('.recette', f), r = recette(p); i.src = img(p.img); await Promise.race([i.decode().catch(() => {}), new Promise(ok => setTimeout(ok, 400))]); caler(i);   /* elle s'ouvre avec sa photo, jamais vide */
-    $('.affiche', f).dataset.famille = p.famille; $('h3', f).textContent = paire(p) ? nu(p) : p.nom; zone.hidden = !r.photos && !r.mots.length; zone.classList.toggle('recette--photos', !!r.photos); $('h4', zone).textContent = r.photos ? 'Ingrédients' : p.famille === 'Boissons' ? 'À savoir' : 'Dedans';
+    $('.affiche', f).dataset.famille = p.famille; $('h3', f).textContent = p.nom; zone.hidden = !r.photos && !r.mots.length; zone.classList.toggle('recette--photos', !!r.photos); $('h4', zone).textContent = r.photos ? 'Ingrédients' : p.famille === 'Boissons' ? 'À savoir' : 'Dedans';
     const n = r.photos?.length ?? 0; zone.style.setProperty('--rang', n > 6 ? Math.ceil(n / 2) : Math.max(n, 4)); zone.style.setProperty('--colonnes', [3, 5, 6, 9].includes(n) ? 3 : 4);
     $('ul', zone).replaceChildren(...(r.photos ? r.photos.map((x, k) => { const e = neuf('li', '', pile(x.image, x.n) + `<span>${x.nom}</span>`); e.style.animationDelay = k * 35 + 'ms'; e.onclick = () => e.classList.toggle('dit'); return e; }) : r.mots.map(x => neuf('li', '', x))));
     $('.fiche__dit', f).innerHTML = p.famille === 'Milkshakes' ? 'Tu viens,<br>tu commandes,<br>tu fonds' : 'Quoi ?<br>T\'as pas encore<br>goûté ?';

@@ -19,7 +19,15 @@ img{display:block;user-select:none;-webkit-user-select:none;-webkit-user-drag:no
 section{position:relative}
 .geant{-webkit-mask:url(img/usure.webp) 0 0/7em;mask:url(img/usure.webp) 0 0/7em;font-family:Titan,sans-serif;font-weight:400;text-transform:uppercase;line-height:1.05;letter-spacing:-.02em;white-space:nowrap}
 .pinceau{font-family:Kaushan,cursive;font-weight:400;color:var(--orange);white-space:nowrap;line-height:1.2}
-.allumage{position:fixed;z-index:50;inset:0;width:100%;height:100%;pointer-events:none}
+.allumage{background:#eee1ca;position:fixed;z-index:50;inset:0;width:100%;height:100%;pointer-events:none}
+/* Le chargement : leur logo marqué au fer sur le papier ; il brunit de bas en haut avec ce qui est vraiment prêt (--p), puis le papier prend feu */
+.chargement{position:fixed;z-index:51;inset:0;display:grid;place-items:center;pointer-events:none;user-select:none;-webkit-user-select:none}
+.chargement i{grid-area:1/1;width:min(62vw,46svh,430px);aspect-ratio:760/758;-webkit-mask:url(img/logo-rond.webp) 50%/100% 100%;mask:url(img/logo-rond.webp) 50%/100% 100%}
+.chargement i:first-child{background:#6b472830}
+@property --p{syntax:"<percentage>";inherits:true;initial-value:0%}
+.chargement{transition:opacity .3s ease-in .16s,--p .5s cubic-bezier(.3,.7,.3,1)}
+.chargement i:last-child{background:linear-gradient(0deg,#1d0f09 calc(var(--p) - 9%),#7a1c0c calc(var(--p) - 5%),#ff6a1a calc(var(--p) - 1.500%),#ffd27a var(--p),transparent calc(var(--p) + .400%))}
+.chargement.est-pret{opacity:0}
 .maquette{height:var(--barre);font-size:13px;line-height:var(--barre);text-align:center;background:#000;white-space:nowrap}
 
 .barre{position:absolute;z-index:6;top:var(--barre);left:0;right:0;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:14px var(--marge)}
@@ -123,8 +131,8 @@ section{position:relative}
 .carte{padding:var(--serre) var(--marge) calc(var(--air) + 95px);background:linear-gradient(var(--creme),#f3ece000 260px),repeating-linear-gradient(118deg,transparent 0 120px,#1c0f0a08 120px 190px),var(--creme);color:var(--noir)}
 .carte h2{font-size:var(--t-titre)}
 /* même largeur pour tous, du début du titre au bout du prix */
-.familles{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:12px;margin:22px 0 calc(var(--air)*.6)}
-.familles button{height:56px;border-radius:18px;background:#1c0f0a14;font:400 clamp(17px,1.4vw,22px)/1 Passion,sans-serif;letter-spacing:.02em;text-transform:uppercase;white-space:nowrap;transition:background-color .3s,color .3s}
+.familles{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:10px;margin:22px 0 calc(var(--air)*.6)}
+.familles button{height:56px;border-radius:18px;background:#1c0f0a14;font:400 clamp(15px,1.3vw,21px)/1 Passion,sans-serif;letter-spacing:.02em;text-transform:uppercase;white-space:nowrap;transition:background-color .3s,color .3s}
 .familles [aria-selected=true]{background:var(--rouge);color:#fff}
 /* une hauteur fixe : tourner une page ou changer de famille ne bouge jamais la page (Clément, 31/12/2026, 3 h 46) */
 .carte__corps{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(30px,5vw,90px);height:clamp(430px,calc(100svh - 332px),720px)}
@@ -143,6 +151,7 @@ section{position:relative}
 #plats button{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:20px;align-items:center;width:100%;text-align:left;border-bottom:2px solid #1c0f0a1f}
 #plats b{font:400 var(--t-ligne)/1.3 Titan,sans-serif;letter-spacing:.005em;text-transform:uppercase;white-space:nowrap}
 #plats strong{font:400 calc(var(--t-ligne)*1.14)/1.3 Passion,sans-serif;text-align:right}
+#plats .est-mot{font-size:calc(var(--t-ligne)*.84)}.fiche__montant.est-mot{font-size:26px}
 .mini{display:none}
 .pages{display:flex;align-items:center;justify-content:center;gap:16px;height:46px;font:400 22px/1 Passion,sans-serif;letter-spacing:.04em}
 .pages.est-seule{visibility:hidden}
@@ -163,11 +172,11 @@ section{position:relative}
 .fiche__plat{display:flex;flex-direction:column;gap:12px;min-width:0;min-height:0}
 /* l'affiche : la trame de leur sac, leurs trois bandes peintes (outils/bandes.mjs), le produit devant */
 .affiche{--a:#c8141d;--b:#f0890f;--c:#f3ece0;container-type:size;position:relative;flex:1;min-height:0;overflow:hidden;border-radius:20px;background:radial-gradient(circle,#0000002e 0 1.7px,transparent 2.2px) 0 0/13px 13px,var(--a)}
-.affiche[data-famille=Desserts]{--a:#d9731a;--b:#8f0f1c}.affiche[data-famille=Milkshakes]{--a:#b3122a;--b:#f3a3ab}.affiche[data-famille=Boissons]{--a:#1c5fb4;--b:#8fc4f2}.affiche[data-famille=Salades]{--a:#3f7a26;--b:#f0890f}.affiche[data-famille=Tex-Mex]{--a:#e0850c;--b:#8f0f1c}.affiche[data-famille=Wraps]{--a:#8f0f1c;--b:#f0890f}
+.affiche[data-famille=Desserts]{--a:#d9731a;--b:#8f0f1c}.affiche[data-famille=Mojitos]{--a:#4f8a2a;--b:#f3ece0;--c:#f0890f}.affiche[data-famille=Frites]{--a:#e0850c;--b:#8f0f1c}.affiche[data-famille="Petites faims"]{--a:#c8141d;--b:#ffb347}.affiche[data-famille=Milkshakes]{--a:#b3122a;--b:#f3a3ab}.affiche[data-famille=Boissons]{--a:#1c5fb4;--b:#8fc4f2}.affiche[data-famille=Salades]{--a:#3f7a26;--b:#f0890f}.affiche[data-famille=Wraps]{--a:#8f0f1c;--b:#f0890f}
 .affiche__bandes{position:absolute;inset:-1px 0;left:50%;width:min(66cqw,150cqh);translate:-50% 0;background:linear-gradient(90deg,var(--b) 0 40.500%,var(--c) 0 59.500%,var(--b) 0);-webkit-mask:url(img/bandes.svg) 50% 0/100% 100%;mask:url(img/bandes.svg) 50% 0/100% 100%}
 .affiche img{--g:min(100cqh,100cqw);position:absolute;left:50%;top:50%;translate:-50% -50%;max-width:none}
 .affiche .affiche__plat{width:calc(var(--g)*1.06*var(--l,.7));height:calc(var(--g)*1.06*var(--h,.7))}
-.affiche[data-famille=Milkshakes] .affiche__plat,.affiche[data-famille=Boissons] .affiche__plat,.affiche[data-famille=Desserts] .affiche__plat{width:calc(var(--g)*.92*var(--l,.7));height:calc(var(--g)*.92*var(--h,.7))}
+.affiche[data-famille=Milkshakes] .affiche__plat,.affiche[data-famille=Mojitos] .affiche__plat,.affiche[data-famille=Boissons] .affiche__plat,.affiche[data-famille=Desserts] .affiche__plat{width:calc(var(--g)*.92*var(--l,.7));height:calc(var(--g)*.92*var(--h,.7))}
 .affiche__canette,.affiche__frites{display:none}.affiche.est-menu img{display:block}
 .affiche.est-menu .affiche__plat{width:calc(var(--g)*.92*var(--l,.7));height:calc(var(--g)*.92*var(--h,.7));margin-top:calc(var(--g)*.1)}
 .affiche.est-menu .affiche__canette{height:calc(var(--g)*.66);margin:calc(var(--g)*-.04) 0 0 calc(var(--g)*-.36);rotate:-7deg}
@@ -253,7 +262,7 @@ section{position:relative}
   .shakes__geant span{top:42%;font-size:calc(136vw/var(--n))}
   .vignettes{justify-content:space-between}.vignettes:not(.vignettes--woopper){--v:clamp(36px,11.4vw,48px);gap:6px}.vignettes.vignettes--sauces{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px 4px}.vignettes--sauces button{width:100%;height:40px}.vignettes--sauces img{width:100%;object-fit:contain;object-position:50% 100%}.vignettes--sauces{margin-bottom:8px}.sauces .est-long{font-size:clamp(15px,4.600vw,32px)}.vignettes.vignettes--sauces .est-lot{margin:0}.vignettes .est-lot{margin-left:5px}.vignettes--woopper{justify-content:space-around}.vignettes--woopper img{width:clamp(66px,19vw,84px)}
   .desserts,.sauces{height:max(104svh,740px)}.desserts__infos{top:92px}.sauces__infos{top:64px}
-  .familles{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:16px 0 26px}.familles button{height:50px;border-radius:15px;font-size:clamp(14px,4vw,22px);letter-spacing:.01em}
+  .familles{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:16px 0 26px}.familles button{height:50px;border-radius:15px;font-size:clamp(14px,4vw,22px);letter-spacing:.01em}
   .carte__corps,.venir{grid-template-columns:minmax(0,1fr)}.carte__corps{height:auto}.assiette{display:none}
   /* le sac s'efface, chaque ligne porte sa petite affiche ; le nom en haut, le prix dessous */
   #plats{flex:none;grid-template-rows:repeat(6,104px)}#plats button{grid-template-columns:80px minmax(0,1fr);grid-template-rows:1fr 1fr;column-gap:16px}

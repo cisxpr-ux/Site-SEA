@@ -27,10 +27,13 @@
   });
   function dit(n) { const w = D.woopper[n]; $('woopper-combien').textContent = w.combien; $('woopper-nom').setAttribute('aria-label', w.nom); $('woopper-prix').textContent = euros(w.prix); $('replique').textContent = w.dit; }
   choisit(steaks); dit(steaks);
-  const papier = Feu.brulure($('allumage'), { trame: 0 }); papier.couvre(['#f6efe1', '#e6d9c1']);
+  const papier = Feu.brulure($('allumage'), { trame: 0 }); papier.couvre(['#f6efe1', '#e6d9c1']); $('allumage').style.background = 'none';   /* avant lui, le papier est en CSS : la page ne se voit jamais à moitié prête */
+  /* Le logo se remplit avec ce qui est vraiment prêt : les polices, les photos du héros, puis le gril. On a le temps de le voir, jamais de l'attendre. */
+  const charge = $('chargement'), debut = performance.now(), avance = p => charge.style.setProperty('--p', p + '%'), etapes = [document.fonts.ready, ...['quadruple-woopper', innerWidth < 900 ? 'gril-etroit' : 'gril-large'].map(n => { const i = new Image(); i.src = img(n); return i.decode().catch(() => {}); })];
+  let faites = 0; avance(12); etapes.forEach(e => e.then(() => avance(12 + 56 * ++faites / etapes.length))); const vu = async () => { avance(110); await new Promise(ok => setTimeout(ok, calme ? 0 : Math.max(620, 1100 - (performance.now() - debut)))); };
   /* L'allumage : la page est un papier qui prend feu, et le gril est dessous. Le reste des images se charge après. */
   Gril($('gril'), { mot: D.mot, burgers: D.woopper, calme, entete: () => document.querySelector('.barre').offsetHeight + $('grill-titre').offsetHeight + 12 }).then(async g => {
-    gril = g; const brule = papier.passe(['#f6efe1', '#e6d9c1'], null, { x: .5, y: .78, temps: 1500 }); setTimeout(() => g?.sert(3, true, braises.souffle), calme ? 0 : 420); await brule; $('allumage').remove(); Paquets.ouvre();
+    gril = g; await vu(); charge.classList.add('est-pret'); const brule = papier.passe(['#f6efe1', '#e6d9c1'], null, { x: .5, y: .56, temps: 1500 }); setTimeout(() => g?.sert(3, true, braises.souffle), calme ? 0 : 420); await brule; $('allumage').remove(); charge.remove(); Paquets.ouvre();
     if (g) Paquets.zone($('grill'), async souffle => { for (const n of [2, 1, 0]) { await g.charge(n); await souffle(); } });
   });
   addEventListener('pointermove', e => { if (e.pointerType === 'mouse') gril?.regarde(e.clientX / innerWidth * 2 - 1, e.clientY / innerHeight * 2 - 1); }, { passive: true });
@@ -53,7 +56,7 @@
   { const doux = D.carte.find(f => f.nom === 'Desserts').plats, L = D.desserts.map(g => ({ ...g, plats: g.plats.map(q => ({ ...doux.find(p => p.nom === q.nom), ...q })) })), P = L.flatMap(g => g.plats), z = $('desserts'); let desserts = null;
     const marque = vignettes($('dessert-choix'), P.map(({ img, nom }) => ({ img, nom })), i => desserts?.vers(P[i].img)); L.reduce((n, g) => { if (n) $('dessert-choix').children[n].classList.add('est-lot'); return n + g.plats.length; }, 0);
     const couleur = i => { z.style.setProperty('--fond', L[i].fond); z.style.setProperty('--coin', L[i].coin); };
-    const change = p => { marque(P.indexOf(p)); const [, sorte, nom] = p.nom.match(/^(Tiramisu )?(.*)/); $('dessert-sorte').textContent = sorte || 'Dessert'; $('dessert-nom').textContent = nom; $('dessert-prix').textContent = euros(p.prix); for (const e of [$('dessert-nom'), $('dessert-prix')]) joue(e, [{ transform: 'translateY(26%)', opacity: 0 }, { transform: 'none', opacity: 1 }], 380, DOUX); };
+    const change = p => { marque(P.indexOf(p)); const [, sorte, nom] = p.nom.match(/^(Tiramisu )?(.*)/); $('dessert-sorte').textContent = sorte || 'Dessert'; $('dessert-nom').textContent = nom; $('dessert-prix').textContent = p.prix ? euros(p.prix) : 'Au comptoir'; $('dessert-prix').classList.toggle('est-mot', !p.prix); for (const e of [$('dessert-nom'), $('dessert-prix')]) joue(e, [{ transform: 'translateY(26%)', opacity: 0 }, { transform: 'none', opacity: 1 }], 380, DOUX); };
     couleur(0); change(P[0]); Paquets.zone(z, async souffle => { const d = Desserts(z, L, { change, couleur, calme }); await d.pret(); await d.charge(0, souffle); desserts = d; Paquets.zone(z, async souffle => { for (let i = 1; i < L.length; i++) await d.charge(i, souffle); }); }); }
 
   /* ---------- Les sauces : le pinceau repasse avec celle qu'on choisit ---------- */
