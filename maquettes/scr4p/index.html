@@ -9,6 +9,7 @@
 <script>
 // Un lien privé : la clé est après le #, elle ne part jamais sur le réseau. Elle ouvre le site sur cet appareil, qui la garde ; sans elle, rien ne se lit (outils/coffre/, dans le dépôt privé de SCR4P ; la même porte que le portfolio, avec sa propre clé).
 const dit = t => { const p = document.querySelector('p'); p.textContent = t; p.style.visibility = 'visible'; };
+addEventListener('hashchange', () => location.reload());   // le lien collé alors que cette page est déjà ouverte
 const base = () => new Promise((ok, non) => { const r = indexedDB.open('scr4p', 1); r.onupgradeneeded = () => r.result.createObjectStore('cles'); r.onsuccess = () => ok(r.result); r.onerror = () => non(r.error); });
 const faire = async (mode, f) => { const b = await base(); return new Promise((ok, non) => { const t = b.transaction('cles', mode), r = f(t.objectStore('cles')); t.oncomplete = () => { b.close(); ok(r.result); }; t.onerror = () => non(t.error); }); };
 (async () => {
@@ -20,7 +21,7 @@ const faire = async (mode, f) => { const b = await base(); return new Promise((o
     const cles = { lire: await tirer('contenu', { name: 'AES-GCM', length: 256 }, ['decrypt']), nommer: await tirer('noms', { name: 'HMAC', hash: 'SHA-256', length: 256 }, ['sign']) };
     await faire('readwrite', s => s.put(cles, 'site')); history.replaceState(null, '', location.pathname + (m[2] ? `#${m[2]}` : ''));
   } else if (!await faire('readonly', s => s.get('site'))) return dit('Page privée');
-  let essais = 0; try { essais = +sessionStorage.getItem('scr4p') || 0; sessionStorage.setItem('scr4p', essais + 1); } catch { /* stockage fermé */ } if (essais > 3) { sessionStorage.removeItem('scr4p'); return dit('Page privée'); }
+  let essais = 0; try { essais = +sessionStorage.getItem('scr4p') || 0; sessionStorage.setItem('scr4p', essais + 1); } catch { /* stockage fermé */ } if (essais > 5) { sessionStorage.removeItem('scr4p'); return dit('Page privée'); }
   const r = await navigator.serviceWorker.register('gardien.js'); r.update().catch(() => {}); await navigator.serviceWorker.ready; r.active?.postMessage('cles');
   location.reload();
 })().catch(() => dit('Ce navigateur bloque la page'));
