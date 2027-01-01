@@ -1,3 +1,4 @@
+// Une page mise à jour se voit tout de suite : chaque fichier demande au serveur s'il a changé, et ne revient en entier que dans ce cas. Les polices, elles, ne bougent pas.
 // Le gardien : chaque fichier du site est chiffré sur le serveur, sous un nom qui ne dit rien ; il le déchiffre ici, sur l'appareil, avec la clé que le lien a apportée. Sans clé, il laisse passer la page « Privé ».
 const RACINE = new URL('./', self.location).href, TYPES = { html: 'text/html; charset=utf-8', js: 'text/javascript; charset=utf-8', mjs: 'text/javascript; charset=utf-8', css: 'text/css; charset=utf-8', json: 'application/json', svg: 'image/svg+xml', webp: 'image/webp', png: 'image/png', jpg: 'image/jpeg', mp4: 'video/mp4', webm: 'video/webm', woff2: 'font/woff2', glb: 'model/gltf-binary', txt: 'text/plain; charset=utf-8' };
 self.addEventListener('install', () => self.skipWaiting()); self.addEventListener('activate', e => e.waitUntil(self.clients.claim())); self.addEventListener('message', () => { cles = null; });
@@ -5,7 +6,7 @@ let cles = null; const prendre = () => cles ??= new Promise((ok, non) => { const
 const films = new Map();   // un film se lit par morceaux : les derniers déchiffrés restent là
 async function ouvrir(chemin) {
   if (films.has(chemin)) return films.get(chemin); const c = await prendre(); if (!c) return null;
-  const s = new Uint8Array(await crypto.subtle.sign('HMAC', c.nommer, new TextEncoder().encode(chemin))), nom = [...s.slice(0, 16)].map(v => v.toString(16).padStart(2, '0')).join(''), r = await fetch(`${RACINE}f/${nom}`); if (!r.ok) return undefined;
+  const s = new Uint8Array(await crypto.subtle.sign('HMAC', c.nommer, new TextEncoder().encode(chemin))), nom = [...s.slice(0, 16)].map(v => v.toString(16).padStart(2, '0')).join(''), r = await fetch(`${RACINE}f/${nom}`, { cache: chemin.startsWith('polices/') ? 'default' : 'no-cache' }); if (!r.ok) return undefined;
   const b = await r.arrayBuffer(), clair = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b.slice(0, 12), additionalData: new TextEncoder().encode(chemin) }, c.lire, b.slice(12));
   if (/\.(mp4|webm)$/.test(chemin)) { films.set(chemin, clair); if (films.size > 4) films.delete(films.keys().next().value); } return clair;
 }
