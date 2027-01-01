@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer"><title>Privé</title>
+<style>html{height:100%;background:#050506;color:#fff;color-scheme:dark}body{min-height:100svh;margin:0;display:grid;place-items:center;font:600 18px/1.4 system-ui,sans-serif}p{margin:0;padding:24px;visibility:hidden}</style>
+</head>
+<body>
+<p></p>
+<script>
+// Un lien privé : la clé est après le #, elle ne part jamais sur le réseau. Elle ouvre le site sur cet appareil, qui la garde ; sans elle, rien ne se lit (outils/coffre/, dans le dépôt privé de SCR4P ; la même porte que le portfolio, avec sa propre clé).
+const dit = t => { const p = document.querySelector('p'); p.textContent = t; p.style.visibility = 'visible'; };
+const base = () => new Promise((ok, non) => { const r = indexedDB.open('scr4p', 1); r.onupgradeneeded = () => r.result.createObjectStore('cles'); r.onsuccess = () => ok(r.result); r.onerror = () => non(r.error); });
+const faire = async (mode, f) => { const b = await base(); return new Promise((ok, non) => { const t = b.transaction('cles', mode), r = f(t.objectStore('cles')); t.oncomplete = () => { b.close(); ok(r.result); }; t.onerror = () => non(t.error); }); };
+(async () => {
+  if (!('serviceWorker' in navigator)) return dit('Ouvre ce lien dans Safari ou Chrome');
+  const m = location.hash.match(/^#([\w-]{43})(?:&(.*))?$/);
+  if (m) {
+    const brut = Uint8Array.from(atob(m[1].replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0)), k = await crypto.subtle.importKey('raw', brut, 'HKDF', false, ['deriveKey']);
+    const tirer = (info, algo, usages) => crypto.subtle.deriveKey({ name: 'HKDF', hash: 'SHA-256', salt: new Uint8Array(32), info: new TextEncoder().encode(info) }, k, algo, false, usages);
+    const cles = { lire: await tirer('contenu', { name: 'AES-GCM', length: 256 }, ['decrypt']), nommer: await tirer('noms', { name: 'HMAC', hash: 'SHA-256', length: 256 }, ['sign']) };
+    await faire('readwrite', s => s.put(cles, 'site')); history.replaceState(null, '', location.pathname + (m[2] ? `#${m[2]}` : ''));
+  } else if (!await faire('readonly', s => s.get('site'))) return dit('Page privée');
+  let essais = 0; try { essais = +sessionStorage.getItem('scr4p') || 0; sessionStorage.setItem('scr4p', essais + 1); } catch { /* stockage fermé */ } if (essais > 3) { sessionStorage.removeItem('scr4p'); return dit('Page privée'); }
+  const r = await navigator.serviceWorker.register('gardien.js'); r.update().catch(() => {}); await navigator.serviceWorker.ready; r.active?.postMessage('cles');
+  location.reload();
+})().catch(() => dit('Ce navigateur bloque la page'));
+</script>
+</body>
+</html>
