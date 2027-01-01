@@ -1,53 +1,77 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>OBG Roubaix, l'inimitable burger au goût fumé</title>
-<meta name="description" content="Original Burger Grill, 2 boulevard de Strasbourg à Roubaix : burgers grillés, milkshakes et mojitos, ouvert jusqu'à 2 h, et 4 h le Vendredi et le Samedi.">
-<meta name="robots" content="noindex,nofollow">
-<meta name="theme-color" content="#000000">
-<meta property="og:title" content="OBG Roubaix, maquette">
-<meta property="og:description" content="L'inimitable burger au goût fumé. Maquette de présentation, non officielle.">
-<meta property="og:image" content="https://cisxpr-ux.github.io/Site-SEA/maquettes/obg/partage.jpg">
-<meta property="og:locale" content="fr_FR">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="apple-touch-icon" href="icone.png">
-<link rel="icon" href="icone.png">
-<link rel="preload" as="font" type="font/woff2" href="polices/titan.woff2" crossorigin>
-<link rel="preload" as="font" type="font/woff2" href="polices/passion.woff2" crossorigin>
-<link rel="preload" as="font" type="font/woff2" href="polices/kaushan.woff2" crossorigin>
-<link rel="preload" as="image" href="img/logo-rond.webp">
-<link rel="preload" as="image" href="img/quadruple-woopper.webp">
-<link rel="preload" as="image" href="img/gril-large.webp" media="(min-width:900px)">
-<link rel="preload" as="image" href="img/gril-etroit.webp" media="(max-width:899px)">
-<link rel="stylesheet" href="obg.css">
-<link rel="stylesheet" href="merci.css">
-</head>
-<body>
-<canvas class="allumage" id="allumage" aria-hidden="true"></canvas>
+    <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>OBG Roubaix, l'inimitable burger au goût fumé</title>
+    <meta
+      name="description"
+      content="Original Burger Grill, 2 boulevard de Strasbourg à Roubaix : burgers grillés, milkshakes et mojitos, ouvert jusqu'à 2 h, et 4 h le Vendredi et le Samedi."
+    />
+    <meta name="robots" content="noindex,nofollow" />
+    <meta name="theme-color" content="#000000" />
+    <meta property="og:title" content="OBG Roubaix, maquette" />
+    <meta
+      property="og:description"
+      content="L'inimitable burger au goût fumé. Maquette de présentation, non officielle."
+    />
+    <meta property="og:image" content="https://cisxpr-ux.github.io/Site-SEA/maquettes/obg/partage.jpg" />
+    <meta property="og:locale" content="fr_FR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="apple-touch-icon" href="icone.png" />
+    <link rel="icon" href="icone.png" />
+    <link rel="preload" as="font" type="font/woff2" href="polices/titan.woff2" crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href="polices/passion.woff2" crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href="polices/kaushan.woff2" crossorigin />
+    <link rel="preload" as="image" href="img/logo-rond.webp" />
+    <link rel="preload" as="image" href="img/quadruple-woopper.webp" />
+    <link rel="preload" as="image" href="img/gril-large.webp" media="(min-width:900px)" />
+    <link rel="preload" as="image" href="img/gril-etroit.webp" media="(max-width:899px)" />
+    <link rel="stylesheet" href="obg.css" />
+  </head>
+  <body>
+    <canvas class="allumage" id="allumage" aria-hidden="true"></canvas>
 <div class="chargement" id="chargement" role="status" aria-label="Chargement"><i></i><i></i></div>
-<p class="maquette">Maquette non officielle · Propriété intellectuelle de Charles Clément</p>
+    <p class="maquette">Maquette non officielle · Propriété intellectuelle de Charles Clément</p>
 
-<header class="barre">
-  <a href="#grill" class="barre__logo" aria-label="OBG, retour en haut"><img src="img/logo.webp" alt="OBG Roubaix" draggable="false"></a>
-  <nav aria-label="Sections"><a href="#milkshakes">Milkshakes</a><a href="#boissons">Boissons</a><a href="#desserts">Desserts</a><a href="#sauces">Sauces</a><a href="#carte">La carte</a><a href="#merci">Merci</a><a href="#venir">Venir</a></nav>
-  <a class="papier papier--tel" data-tel><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.2 9 3a1 1 0 0 1 1 .7l1 3.300a1 1 0 0 1-.3 1L9.1 9.600a13 13 0 0 0 5.3 5.300l1.6-1.600a1 1 0 0 1 1-.3l3.3 1a1 1 0 0 1 .7 1l-.2 2.400a3 3 0 0 1-3.2 2.700A16 16 0 0 1 3.9 6.400a3 3 0 0 1 2.7-3.200z"/></svg><span></span></a>
+<header class="barre" id="barre">
+  <a href="#grill" class="barre__logo" aria-label="OBG, retour en haut"
+    ><img src="img/logo.webp" alt="OBG Roubaix" draggable="false"
+  /></a>
+  <nav aria-label="Sections">
+    <a href="#milkshakes">Milkshakes</a><a href="#boissons">Boissons</a><a href="#desserts">Desserts</a
+    ><a href="#sauces">Sauces</a><a href="#carte">La carte</a><a href="#merci">Merci</a><a href="#venir">Venir</a>
+  </nav>
+  <a class="papier papier--tel" data-tel
+    ><svg viewBox="0 0 24 24" aria-hidden="true">
+      <path
+        d="M6.6 3.2 9 3a1 1 0 0 1 1 .7l1 3.300a1 1 0 0 1-.3 1L9.1 9.600a13 13 0 0 0 5.3 5.300l1.6-1.600a1 1 0 0 1 1-.3l3.3 1a1 1 0 0 1 .7 1l-.2 2.400a3 3 0 0 1-3.2 2.700A16 16 0 0 1 3.9 6.400a3 3 0 0 1 2.7-3.200z"
+      /></svg
+    ><span></span
+  ></a>
 </header>
 
-<main>
-<section class="grill" id="grill" aria-labelledby="grill-titre">
+    <main>
+      <section class="grill" id="grill" aria-labelledby="grill-titre">
   <canvas class="gril" id="gril" aria-hidden="true"></canvas>
   <canvas class="braises" id="braises" aria-hidden="true"></canvas>
   <h1 id="grill-titre" class="pinceau">L'inimitable<span class="muet"> burger au goût fumé</span></h1>
-  <div class="choix"><p class="pinceau" id="replique" aria-live="polite"></p><div class="vignettes vignettes--woopper" id="woopper-choix" role="group" aria-label="Choisir son Woopper"></div></div>
+  <div class="choix">
+    <p class="pinceau" id="replique" aria-live="polite"></p>
+    <div class="vignettes vignettes--woopper" id="woopper-choix" role="group" aria-label="Choisir son Woopper"></div>
+  </div>
   <div class="pied">
-    <div class="pied__nom" aria-live="polite"><p class="neon" id="woopper-combien"></p><h2 id="woopper-nom">Woopper</h2></div>
-    <div class="pied__prix"><strong id="woopper-prix"></strong><a class="papier papier--orange" data-commande target="_blank" rel="noopener">Commander</a></div>
+    <div class="pied__nom" aria-live="polite">
+      <p class="neon" id="woopper-combien"></p>
+      <h2 id="woopper-nom">Woopper</h2>
+    </div>
+    <div class="pied__prix">
+      <strong id="woopper-prix"></strong
+      ><a class="papier papier--orange" data-commande target="_blank" rel="noopener">Commander</a>
+    </div>
   </div>
 </section>
-
-<section class="shakes" id="milkshakes" aria-labelledby="shake-nom">
+      <section class="shakes" id="milkshakes" aria-labelledby="shake-nom">
   <i class="bord bord--braise" aria-hidden="true"></i>
   <canvas class="shakes__fond" id="fond" aria-hidden="true"></canvas>
   <div class="shakes__geant" aria-hidden="true"></div>
@@ -61,19 +85,20 @@
       <h2 class="roule"><span id="shake-nom"></span></h2>
       <p class="roule pied__note"><span id="shake-quoi"></span></p>
     </div>
-    <div class="pied__prix"><strong class="roule"><span id="shake-prix"></span></strong><a class="papier papier--orange" data-commande target="_blank" rel="noopener">Commander</a></div>
+    <div class="pied__prix">
+      <strong class="roule"><span id="shake-prix"></span></strong
+      ><a class="papier papier--orange" data-commande target="_blank" rel="noopener">Commander</a>
+    </div>
   </div>
   <div class="choix">
     <div class="vignettes" id="vignettes"></div>
   </div>
 </section>
-
-<section class="boissons" id="boissons" aria-label="Les boissons">
+      <section class="boissons" id="boissons" aria-label="Les boissons">
   <i class="bord bord--noir" aria-hidden="true"></i>
   <div id="canettes"></div>
 </section>
-
-<section class="desserts" id="desserts" aria-labelledby="dessert-nom">
+      <section class="desserts" id="desserts" aria-labelledby="dessert-nom">
   <i class="desserts__fond" aria-hidden="true"></i>
   <i class="bord bord--braise" aria-hidden="true"></i>
   <div class="desserts__loin" aria-hidden="true"></div>
@@ -82,73 +107,114 @@
   <div class="desserts__main"></div>
   <div class="desserts__infos"><h2 class="geant">L'amour en bocal</h2></div>
   <div class="pied">
-  <div class="pied__nom" aria-live="polite"><p class="pinceau" id="dessert-sorte"></p><h2 id="dessert-nom"></h2></div>
-  <div class="pied__prix"><strong id="dessert-prix"></strong><a class="papier papier--orange" data-commande target="_blank" rel="noopener">Commander</a></div>
+    <div class="pied__nom" aria-live="polite">
+      <p class="pinceau" id="dessert-sorte"></p>
+      <h2 id="dessert-nom"></h2>
+    </div>
+    <div class="pied__prix">
+      <strong id="dessert-prix"></strong
+      ><a class="papier papier--orange" data-commande target="_blank" rel="noopener">Commander</a>
+    </div>
   </div>
   <div class="choix"><div class="vignettes" id="dessert-choix"></div></div>
 </section>
-
-<section class="sauces" id="sauces" aria-labelledby="sauce-nom">
+      <section class="sauces" id="sauces" aria-labelledby="sauce-nom">
   <i class="bord bord--noir" aria-hidden="true"></i>
   <canvas class="sauces__toile" aria-hidden="true"></canvas>
-  <div class="sauces__pinceau" aria-hidden="true"><img src="img/pinceau.webp" alt="" draggable="false"><i></i><img src="img/pinceau-relief.webp" alt="" draggable="false"></div>
+  <div class="sauces__pinceau" aria-hidden="true">
+    <img src="img/pinceau.webp" alt="" draggable="false" /><i></i
+    ><img src="img/pinceau-relief.webp" alt="" draggable="false" />
+  </div>
   <div class="sauces__main"></div>
   <div class="sauces__infos"><h2 class="geant">Ça va saucer</h2></div>
   <div class="pied">
-    <div class="pied__nom" aria-live="polite"><p class="pinceau" id="sauce-sorte"></p><h2 id="sauce-nom"></h2></div>
-    <div class="pied__prix"><strong id="sauce-prix"></strong><a class="papier papier--orange" data-commande target="_blank" rel="noopener">Commander</a></div>
+    <div class="pied__nom" aria-live="polite">
+      <p class="pinceau" id="sauce-sorte"></p>
+      <h2 id="sauce-nom"></h2>
+    </div>
+    <div class="pied__prix">
+      <strong id="sauce-prix"></strong
+      ><a class="papier papier--orange" data-commande target="_blank" rel="noopener">Commander</a>
+    </div>
   </div>
   <div class="choix"><div class="vignettes vignettes--sauces" id="sauce-choix"></div></div>
 </section>
-
-<section class="carte" id="carte" aria-labelledby="carte-titre">
+      <section class="carte" id="carte" aria-labelledby="carte-titre">
   <i class="bord bord--papier" aria-hidden="true"></i>
   <p class="pinceau">Quoi ? T'as pas encore goûté ?</p>
   <div class="carte__tete"><h2 id="carte-titre" class="geant">La carte</h2></div>
   <div class="familles" id="familles" role="tablist" aria-label="Familles de la carte"></div>
   <div class="carte__corps">
-    <div class="assiette" id="assiette" aria-hidden="true"><img class="assiette__cadre" src="img/cadre.webp" alt="" draggable="false"><img class="assiette__canette" src="img/pepsi.webp" alt="" draggable="false"><img class="assiette__frites" src="img/frites.webp" alt="" draggable="false"><img class="assiette__plat" alt="" draggable="false"></div>
+    <div class="assiette" id="assiette" aria-hidden="true">
+      <img class="assiette__cadre" src="img/cadre.webp" alt="" draggable="false" /><img
+        class="assiette__canette"
+        src="img/pepsi.webp"
+        alt=""
+        draggable="false"
+      /><img class="assiette__frites" src="img/frites.webp" alt="" draggable="false" /><img
+        class="assiette__plat"
+        alt=""
+        draggable="false"
+      />
+    </div>
     <div class="carte__liste"><div id="plats" role="tabpanel"></div></div>
   </div>
 </section>
-
-<section class="merci" id="merci" aria-labelledby="merci-titre">
+      <section class="merci" id="merci" aria-labelledby="merci-titre">
   <i class="bord bord--noir" aria-hidden="true"></i>
   <div class="merci__fond" aria-hidden="true"><i class="merci__sac"></i></div>
   <div class="merci__mots">
     <p class="pinceau">Petite visite chez OBG</p>
     <h2 class="geant" id="merci-titre">Merci</h2>
   </div>
-  <div class="merci__scene"><div class="merci__plan"><div class="merci__mur" role="group" aria-label="Ils sont passés chez OBG"></div></div></div>
+  <div class="merci__scene">
+    <div class="merci__plan"><div class="merci__mur" role="group" aria-label="Ils sont passés chez OBG"></div></div>
+  </div>
   <div class="merci__pages"></div>
   <a class="merci__suivre" href="https://www.instagram.com/original_burger_grill/" target="_blank" rel="noopener">
-    <span class="merci__logo"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.4"/><circle cx="12" cy="12" r="4.1"/><circle class="point" cx="17.1" cy="6.9" r="1.25"/></svg></span>
+    <span class="merci__logo"
+      ><svg viewBox="0 0 24 24" aria-hidden="true">
+        <rect x="3" y="3" width="18" height="18" rx="5.4" />
+        <circle cx="12" cy="12" r="4.1" />
+        <circle class="point" cx="17.1" cy="6.9" r="1.25" /></svg
+    ></span>
     <span class="merci__compte">original_burger_grill</span>
     <span class="papier papier--orange">Suivre</span>
   </a>
 </section>
-
-<section class="venir" id="venir" aria-labelledby="venir-titre">
+      <section class="venir" id="venir" aria-labelledby="venir-titre">
   <i class="bord bord--rouge" aria-hidden="true"></i>
   <div class="charte">
-    <p class="pinceau">Depuis 2016</p><h2 class="geant" id="venir-titre">La charte OBG</h2>
+    <p class="pinceau">Depuis 2016</p>
+    <h2 class="geant" id="venir-titre">La charte OBG</h2>
     <ol>
       <li><b>Pur bœuf</b><span>Un steak 100 % bœuf, grillé.</span></li>
       <li><b>Goût fumé</b><span>La même recette d'épices depuis le début.</span></li>
       <li><b>Pain toasté</b><span>Et une salade qui croque.</span></li>
     </ol>
-    <div class="venir__liens"><a class="papier" id="plan" target="_blank" rel="noopener">Y aller</a><a class="papier papier--orange" data-commande target="_blank" rel="noopener">Commander</a></div>
+    <a class="note" id="note" target="_blank" rel="noopener"
+      ><b>Avis Google</b><i class="note__etoiles" aria-hidden="true"></i><span></span
+    ></a>
+    <div class="venir__liens">
+      <a class="papier" id="plan" target="_blank" rel="noopener">Y aller</a
+      ><a class="papier papier--orange" data-commande target="_blank" rel="noopener">Commander</a>
+    </div>
     <p class="adresse"><span id="adresse"></span><a id="insta" target="_blank" rel="noopener">Instagram</a></p>
     <p class="credits">Photo Cristaline : Open Food Facts, CC BY-SA</p>
   </div>
   <div class="horaires">
-    <h3><span class="geant">Horaires</span><span class="pinceau" id="ouvert"></span></h3>
+    <h3><span class="geant">Horaires</span> <span class="pinceau" id="ouvert"></span></h3>
     <dl id="heures"></dl>
   </div>
 </section>
-</main>
+    </main>
 
-<dialog class="merci-vue" id="merci-vue" tabindex="-1" aria-labelledby="merci-nom">
+    <div class="pouce" id="pouce" inert>
+  <i class="bord bord--noir" aria-hidden="true"></i>
+  <a class="papier" data-tel><span></span></a>
+  <a class="papier papier--orange" data-commande target="_blank" rel="noopener">Commander</a>
+</div>
+    <dialog class="merci-vue" id="merci-vue" tabindex="-1" aria-labelledby="merci-nom">
   <div class="merci-vue__cadre">
     <div class="merci-vue__film"><div class="merci-vue__image"></div></div>
     <div class="merci-vue__texte">
@@ -157,40 +223,56 @@
       <div class="merci-vue__pages"></div>
       <div class="merci-vue__gestes">
         <button type="button" class="papier papier--orange merci-vue__son" aria-pressed="false"></button>
-        <a class="papier" href="https://www.instagram.com/stories/highlights/17842870733147418/" target="_blank" rel="noopener">Voir la story</a>
+        <a
+          class="papier"
+          href="https://www.instagram.com/stories/highlights/17842870733147418/"
+          target="_blank"
+          rel="noopener"
+          >Voir la story</a
+        >
       </div>
     </div>
-    <button type="button" class="merci-vue__fermer" aria-label="Fermer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+    <button type="button" class="merci-vue__fermer" aria-label="Fermer">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" /></svg>
+    </button>
   </div>
 </dialog>
-
-<dialog class="fiche" id="fiche" tabindex="-1" aria-labelledby="fiche-nom">
-  <button type="button" class="fermer" aria-label="Fermer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+    <dialog class="fiche" id="fiche" tabindex="-1" aria-labelledby="fiche-nom">
+  <button type="button" class="fermer" aria-label="Fermer">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" /></svg>
+  </button>
   <div class="fiche__plat">
-    <div class="affiche" aria-hidden="true"><i class="affiche__bandes"></i><img class="affiche__canette" src="img/pepsi.webp" alt="" draggable="false"><img class="affiche__frites" src="img/frites.webp" alt="" draggable="false"><img class="affiche__plat" alt="" draggable="false"></div>
-    <div class="recette"><header><h4></h4></header><ul></ul></div>
+    <div class="affiche" aria-hidden="true">
+      <i class="affiche__bandes"></i><img class="affiche__canette" src="img/pepsi.webp" alt="" draggable="false" /><img
+        class="affiche__frites"
+        src="img/frites.webp"
+        alt=""
+        draggable="false"
+      /><img class="affiche__plat" alt="" draggable="false" />
+    </div>
+    <div class="recette">
+      <header><h4></h4></header>
+      <ul></ul>
+    </div>
   </div>
   <div class="fiche__texte">
     <h3 id="fiche-nom"></h3>
     <p class="fiche__dit pinceau" aria-hidden="true"></p>
-    <div class="fiche__prix"><div class="fiche__formule"></div><strong class="fiche__montant" aria-live="polite"></strong></div>
-    <div class="choisir"><header><h4></h4><small></small></header><nav aria-label="Rayons"></nav><ul></ul></div>
+    <div class="fiche__prix">
+      <div class="fiche__formule"></div>
+      <strong class="fiche__montant" aria-live="polite"></strong>
+    </div>
+    <div class="choisir">
+      <header>
+        <h4></h4>
+        <small></small>
+      </header>
+      <nav aria-label="Rayons"></nav>
+      <ul></ul>
+    </div>
     <a class="papier papier--orange fiche__commander" target="_blank" rel="noopener">Commander</a>
   </div>
 </dialog>
-<script src="donnees.js"></script>
-<script src="curseur.js"></script>
-<script src="feu.js"></script>
-<script src="volume.js"></script>
-<script src="paquets.js"></script>
-<script src="gril.js"></script>
-<script src="desserts.js"></script>
-<script src="milkshakes.js"></script>
-<script src="sauces.js"></script>
-<script src="filtre.js"></script>
-<script src="carte.js"></script>
-<script src="donnees-merci.js"></script>
-<script src="merci.js"></script>
-<script src="obg.js"></script>
-</body>
+    <script src="obg.js"></script>
+  </body>
 </html>
