@@ -1,7 +1,7 @@
 // Le gardien : chaque fichier du site est chiffré sur le serveur, sous un nom qui ne dit rien ; il le déchiffre ici, sur l'appareil, avec la clé que le lien a apportée. Sans clé, il laisse passer la page « Privé ».
 // Il garde sur l'appareil une version entière du site. À l'ouverture, il demande s'il y en a une plus neuve ; il prend ce qui a changé, vérifie tout, puis bascule d'un coup.
 // Jamais un mélange de deux versions, jamais une page blanche parce qu'un fichier s'est perdu : au pire, c'est la version d'avant qui s'ouvre.
-const RACINE = new URL('./', self.location).href, COFFRE = 'scr4p-versions', TYPES = { html: 'text/html; charset=utf-8', js: 'text/javascript; charset=utf-8', mjs: 'text/javascript; charset=utf-8', css: 'text/css; charset=utf-8', json: 'application/json', svg: 'image/svg+xml', webp: 'image/webp', png: 'image/png', jpg: 'image/jpeg', woff2: 'font/woff2', txt: 'text/plain; charset=utf-8' };
+const RACINE = new URL('./', self.location).href, COFFRE = 'scr4p-versions', TYPES = { html: 'text/html; charset=utf-8', js: 'text/javascript; charset=utf-8', mjs: 'text/javascript; charset=utf-8', css: 'text/css; charset=utf-8', json: 'application/json', svg: 'image/svg+xml', webp: 'image/webp', png: 'image/png', jpg: 'image/jpeg', mp4: 'video/mp4', woff2: 'font/woff2', txt: 'text/plain; charset=utf-8' };
 self.addEventListener('install', () => self.skipWaiting()); self.addEventListener('activate', e => e.waitUntil(self.clients.claim())); self.addEventListener('message', () => { cles = null; clairs.clear(); });
 
 // ---- La clé ----
@@ -26,7 +26,8 @@ async function recevoir(coffre, nom, h) {
 const mettreAJour = () => recherche ??= (async () => {
   const coffre = await caches.open(COFFRE), r = await demander(`${RACINE}version.json`, 6000, { cache: 'no-store' }); if (!r.ok) throw new Error('version');
   const neuve = await r.json(), ancienne = await lireActuelle(); if (ancienne?.version === neuve.version) return;
-  const file = Object.entries(neuve.fichiers); await Promise.all(Array.from({ length: 10 }, async () => { for (let x; (x = file.pop());) await recevoir(coffre, ...x); }));
+  const apart = new Set(neuve.apart), file = Object.entries(neuve.fichiers).filter(([nom]) => !apart.has(nom));   // les films viennent à la demande (ouvrir)
+  await Promise.all(Array.from({ length: 10 }, async () => { for (let x; (x = file.pop());) await recevoir(coffre, ...x); }));
   await coffre.put(`${RACINE}version.json`, new Response(JSON.stringify(neuve))); actuelle = neuve; clairs.clear();
   const utiles = new Set([`${RACINE}version.json`, ...Object.entries(neuve.fichiers).map(x => adresse(...x))]); for (const k of await coffre.keys()) if (!utiles.has(k.url)) await coffre.delete(k);
 })().finally(() => { recherche = null; });
@@ -47,6 +48,9 @@ self.addEventListener('fetch', e => {
     if (!chemin || chemin.endsWith('/')) chemin += 'index.html'; await suite;
     let d; try { d = await ouvrir(chemin); } catch { d = null; }
     if (!d && page && chemin === 'index.html') return fetch(RACINE, { cache: 'no-store' });   // pas de clé, ou plus la bonne : la page privée, qui sait en prendre une neuve
+    // Un film se lit par morceaux : sans cette réponse-là, Safari ne le joue pas.
+    const m = d && e.request.headers.get('range')?.match(/bytes=(\d+)-(\d*)/);
+    if (m) { const de = +m[1], a = Math.min(m[2] ? +m[2] : Infinity, d.byteLength - 1); return new Response(d.slice(de, a + 1), { status: 206, headers: { 'Content-Type': TYPES[chemin.split('.').pop()] ?? 'application/octet-stream', 'Content-Range': `bytes ${de}-${a}/${d.byteLength}`, 'Accept-Ranges': 'bytes', 'Content-Length': a - de + 1 } }); }
     return d ? new Response(d, { headers: { 'Content-Type': TYPES[chemin.split('.').pop()] ?? 'application/octet-stream', 'Content-Length': d.byteLength, 'Cache-Control': 'no-store' } }) : new Response('', { status: d === null ? 503 : 404 });
   })());
 });
